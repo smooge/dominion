@@ -27,21 +27,22 @@
    that more than one of these can be defined simultaneously.
 */
 
-/* this section that tries to do automatic definitino of BSD or SYSV;
+/* this section that tries to do automatic definition of BSD or SYSV;
  * note that for some weird versions of UNIX you still need to add
  * some the defines listed here.
  */
 #undef BSD
 #undef SYSV
 #if defined(linux) || defined(_AIX) || defined(sun) || defined(NeXT) || defined(__convex__) || defined(__osf__) || defined(__bsdi__)
-# define BSD
-# undef SYSV
+/* # define BSD */
+/* # undef SYSV */
 #else
 # if defined(__sgi) || defined(__hpux)
-#  define SYSV
-#  undef BSD
+/* #  define SYSV */
+/* #  undef BSD */
 # else
-PLEASE_DEFINE_BSD_OR_SYSV_IN_dom_config_h /* this should cause a syntax error!! */
+/* this should cause a syntax error!! */
+/* #error PLEASE_DEFINE_BSD_OR_SYSV_IN_dom_config_h */
 #endif /* on the #else */
 #endif /* UNIX version definitions */
 

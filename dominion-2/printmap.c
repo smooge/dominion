@@ -25,7 +25,7 @@
 #include "misc.h"
 #include "army.h"
 #include <stdio.h>
-#include <signal.h>
+/* #include <signal.h> */
 #include <math.h>
 #include <stdlib.h>
 

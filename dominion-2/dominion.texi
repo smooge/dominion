@@ -151,10 +151,10 @@ updates is called a @emph{thon}.
 @chapter Getting and installing Dominion
 
 Dominion is available by anonymous ftp from
-@samp{max.physics.sunysb.edu}, in the directory @file{/pub/dominion}.
+@samp{alpha.gnu.org}, in the directory @file{/gnu/}.
 As I write, the latest version there is
 @file{dominion-@value{VERSION}.tar.gz}. The URL for that is
-@url{ftp://max.physics.sunysb.edu/pub/dominion/} and you should check
+@url{ftp://alpha.gnu.org/gnu/} and you should check
 which the most recent version is in that directory.
 
 @c You might also want to get the latexinfo package, in case you want to do
