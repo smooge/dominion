@@ -2,6 +2,8 @@ Sat Dec 28 20:07:00 1996  Mark Galassi  <rosalia@papageno.lanl.gov>
 
 	* configure.in (curses): added a check for ncurses, so things will
 	work with red hat linux 4.0.
+	(VERSION): upped to 2.6, in case 2.5 has already been used.
+	Preparing for a release.
 
 	* Created a CVS repository on the GNU computers.
 
