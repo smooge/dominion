@@ -1,11 +1,11 @@
 #!/bin/sh
 #
 # Copyright (C) 1990 Free Software Foundation, Inc.
-# Written by the SBW project.
+# Written by the Dominion project.
 #
 # This file is part of Dominion.
 #
-# SBW is free software; you can redistribute it and/or
+# Dominion is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License as published
 # by the Free Software Foundation; either version 1, or (at your option)
 # any later version.
