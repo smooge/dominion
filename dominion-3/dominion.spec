@@ -5,8 +5,6 @@ Packager: rosalia@galassi.org
 %define release 0
 Version: %{version}
 Release: %{release}
-Prereq: 
-Requires: 
 Vendor: The Dominion Team
 Distribution: games
 Copyright: Copyright (C) 1988-2003 The Dominion Team, GPL
