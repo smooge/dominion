@@ -4,6 +4,8 @@ bin_PROGRAMS = dominion dom_make dom_add dom_update dom_print
 
 bin_SCRIPTS = addnews.sh make-new-world.sh
 
+info_TEXINFOS = dominion.texi
+
 dominion_SOURCES = dominion.c world.c nation.c user.c ext.c file.c misc.c \
 	init.c budget.c techno.c commands.c help.c menus.c diplomacy.c \
 	reports.c spy.c army.c armylib.c mail.c diplolib.c maglib.c \
@@ -64,22 +66,22 @@ gm.info: gm.tex
 	echo "You cannot make gm.info from this Makefile"
 	echo "Please contact the Dominion authors, or get the latexinfo"
 	echo "package."
-dominion.info: dominion.tex
-	echo "You cannot make dominion.info from this Makefile"
-	echo "Please contact the Dominion authors, or get the latexinfo"
-	echo "package."
+#dominion.info: dominion.tex
+#	echo "You cannot make dominion.info from this Makefile"
+#	echo "Please contact the Dominion authors, or get the latexinfo"
+#	echo "package."
 
 gm.dvi: gm.tex
 	latex gm.tex
 	latex gm.tex		# run latex twice to get the indices right
-dominion.dvi: dominion.tex
-	latex dominion.tex
-	latex dominion.tex	# run latex twice to get the indices right
+#dominion.dvi: dominion.tex
+#	latex dominion.tex
+#	latex dominion.tex	# run latex twice to get the indices right
 
 gm.ps: gm.dvi
 	dvips gm.dvi
-dominion.ps: dominion.dvi
-	dvips dominion.dvi
+#dominion.ps: dominion.dvi
+#	dvips dominion.dvi
 
 # this rule makes a new world; [FIXME] it should be replaced with a
 # shell script eventually
