@@ -1,7 +1,7 @@
 from Tkinter import *
 from ScrolledText import ScrolledText
 from socket import *
-from time import sleep
+#from time import sleep
 
 sock = socket(AF_INET, SOCK_STREAM)
 
@@ -9,7 +9,7 @@ sock = socket(AF_INET, SOCK_STREAM)
 # (at the end of its text) the characters 'OK\n'.
 def get_serv_string():
     serv_data = sock.recv(1024)
-    sleep(1)
+    #sleep(1)
     while 1:
 	if (len(serv_data) > 3):
 	    if (serv_data[-3:] == 'OK\n'):
@@ -39,16 +39,23 @@ def quit():
 
 def play():
     msg('Beginning to play\n')
+    sock.send('HELP\n')
+    serv_data = get_serv_string()
+    msg(serv_data)
 
 def send_commands():
     sock.send('HELP\n')
-    sleep(2)
+    #sleep(2)
     data = sock.recv(1024)
     msg(data)
 
-control_win = Frame()
-control_win.pack()
-Label(control_win, text='Dominion -- Python client').pack(side = TOP)
+main_rame = Frame()
+main_frame.pack()
+top_frame = Frame(main_frame)
+top_frame.pack(side=TOP)
+Label(top_frame, text='Dominion -- Python client').pack(side = TOP)
+serv_host_text = Text(top_frame)
+serv_host_text.
 Button(control_win, text='connect', command=start_connection).pack(side = LEFT)
 Button(control_win, text='play', command=play).pack(side = RIGHT)
 Button(control_win, text='quit', command=quit).pack(side = RIGHT)
