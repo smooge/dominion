@@ -204,7 +204,29 @@ File: dom3-design.info,  Node: Terrain file,  Next: Nation file,  Up: Dominion w
 Terrain file
 ============
 
-  This contains physical information about the world.
+  This contains physical information about the world.  This is a
+description of its format.
+
+  The major organization is that it contains a list of all the sectors
+in the world, arranged by matrix order *(0, 0)*, *(0, 1)*, and so forth.
+
+  Integer-type data is stored in network order on the server machine.
+
+  Here is a list of what goes in the file.
+
+*world.topology*
+     The world topology type.
+
+*world.xsize*
+*world.ysize*
+     The size of the world.
+
+*world.sectors[0][0]*
+*world.sectors[0][1]*
+*world.sectors[0][world.ysize-1]*
+*world.sectors[1][0]*
+*world.sectors[world.xsize-1][world.ysize-1]*
+     The individual sectors.
 
 
 File: dom3-design.info,  Node: Nation file,  Next: Armies file,  Prev: Terrain file,  Up: Dominion world files
@@ -503,17 +525,17 @@ Node: How you can help3696
 Node: Design goals4037
 Node: Dominion world files6070
 Node: Terrain file6571
-Node: Nation file6747
-Node: Armies file6893
-Node: Dominion server data structures7018
-Node: Internet Dominion Playing Protocol - IDPP8101
-Node: Plan of work10286
-Node: Useful references11873
-Node: Dominion authors12285
-Node: Bibliography12917
-Node: Concept Index14177
-Node: Procedure and Macro Index14584
-Node: Variable Index15945
-Node: Type Index16247
+Node: Nation file7326
+Node: Armies file7472
+Node: Dominion server data structures7597
+Node: Internet Dominion Playing Protocol - IDPP8680
+Node: Plan of work10865
+Node: Useful references12452
+Node: Dominion authors12864
+Node: Bibliography13496
+Node: Concept Index14756
+Node: Procedure and Macro Index15163
+Node: Variable Index16524
+Node: Type Index16826
 
 End Tag Table

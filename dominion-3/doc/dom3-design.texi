@@ -269,7 +269,36 @@ These files typicallly store the standard Dominion structures structures
 @node Terrain file
 @section Terrain file
 
-This contains physical information about the world.
+This contains physical information about the world.  This is a
+description of its format.
+
+The major organization is that it contains a list of all the sectors in
+the world, arranged by matrix order @emph{(0, 0)}, @emph{(0, 1)}, and so
+forth.
+
+Integer-type data is stored in network order on the server machine.
+
+Here is a list of what goes in the file.
+
+@table @emph
+
+@item world.topology
+The world topology type.
+
+@item world.xsize
+@itemx world.ysize
+The size of the world.
+
+@item world.sectors[0][0]
+@itemx world.sectors[0][1]
+@itemx world.sectors[0][world.ysize-1]
+@itemx world.sectors[1][0]
+@itemx world.sectors[world.xsize-1][world.ysize-1]
+The individual sectors.
+
+
+@end table
+
 
 
 @node Nation file
