@@ -23,6 +23,7 @@
 
 #include <stdio.h>
 #include <time.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "misc.h"

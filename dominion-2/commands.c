@@ -24,6 +24,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -736,12 +737,14 @@ void mail_write()
 	statline2_err("Press space to return","write_mail");
 	clear();
       } else {
+        int fd;
 	strcpy(tmp_fname, "/usr/tmp/domedXXXXXX");
-	if (mktemp(tmp_fname) == NULL) {
+	if ((fd = mkstemp(tmp_fname)) == -1) {
 	  fprintf(stderr,"Error getting temp file name\n");
 	  fflush(stderr);
 	  return;
 	}
+        close(fd);
 	mvprintw(4,0,"Mail %s; Subject: ", world.nations[id].name);
 	refresh();
 	wget_name(stdscr, subject);

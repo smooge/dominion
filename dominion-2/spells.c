@@ -21,11 +21,12 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdio.h>
+#include <string.h>
+
 #include "dominion.h"
 #include "misc.h"
 #include "army.h"
-
-#include <stdio.h>
 
   /* how many new move points the haste spall gives you */
 /* #define HASTE_POINTS 8 */

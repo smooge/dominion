@@ -21,12 +21,13 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#include "dominion.h"
-#include "misc.h"
 #include <stdio.h>
 #include <math.h>
 #include <unistd.h>
+#include <string.h>
 
+#include "dominion.h"
+#include "misc.h"
 #include "army.h"
 #include "cur_stuff.h"
 

@@ -23,6 +23,7 @@
  */
 
 #include <curses.h>
+#include <string.h>
 
 #include "dominion.h"
 

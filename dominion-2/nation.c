@@ -23,14 +23,17 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#include "dominion.h"
-#include "misc.h"
-#include "army.h"
-extern Sworld world;
-extern int debug;
 #include <stdio.h>
 #include <ctype.h>
 #include <stdlib.h>
+#include <string.h>
+
+#include "dominion.h"
+#include "misc.h"
+#include "army.h"
+
+extern Sworld world;
+extern int debug;
 
 /* note: this structure will be initialized at the bottom
    so it doesn't need prototypes

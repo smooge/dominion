@@ -30,11 +30,13 @@
 /* wget_string(w, str, len) - gets a string in a curses window     */
 /* wget_number(w, p) - gets a number in a curses window            */
 
+#include <stdio.h>
+#include <unistd.h>
+#include <string.h>
+
 #include "dominion.h"
 #include "misc.h"
 #include "cur_stuff.h"
-#include <stdio.h>
-#include <unistd.h>
 
 extern Suser user;
 extern Sworld world;

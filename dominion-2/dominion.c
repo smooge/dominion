@@ -31,6 +31,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 
 /* most of these data structures are declared in ext.c */
 extern Suser user;

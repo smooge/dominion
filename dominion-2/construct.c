@@ -21,13 +21,14 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+
 #include "dominion.h"
 #include "misc.h"
 #include "army.h"
 #include "cur_stuff.h"
-
-#include <stdio.h>
-#include <math.h>
 
 extern Suser user;
 extern Sworld world;

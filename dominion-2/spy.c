@@ -21,11 +21,13 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#include "dominion.h"
-#include "misc.h"
+#include <string.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <math.h>
+
+#include "dominion.h"
+#include "misc.h"
 
   /* these macros represent the difficulty in gathering
      inteligence in various areas.

@@ -28,6 +28,7 @@
 #endif
 #include <time.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "news.h"

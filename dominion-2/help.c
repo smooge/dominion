@@ -21,9 +21,11 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdio.h>
+#include <string.h>
+
 #include "dominion.h"
 #include "cur_stuff.h"
-#include <stdio.h>
 
 void cinfo(char fname[], char tag[]);
 

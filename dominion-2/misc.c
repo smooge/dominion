@@ -55,13 +55,15 @@
 /* next_free_nation_mark() - returns the next free nation mark */
 /* hex_mark() - return the mark associated with a number, in hex */
 
+#include <stdio.h>
+#include <ctype.h>
+/* #include <signal.h> */
+#include <string.h>
+
 #include "dominion.h"
 #include "misc.h"
 #include "army.h"
 #include "cur_stuff.h"
-#include <stdio.h>
-#include <ctype.h>
-/* #include <signal.h> */
 
 extern int (*wrapx)(), (*wrapy)();
 

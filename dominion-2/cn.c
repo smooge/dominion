@@ -20,15 +20,17 @@
  * along with this software; see the file COPYING.  If not, write to
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
-#include "config.h"
-#include "dominion.h"
-#include "misc.h"
-#include "army.h"
 #include <math.h>
 #include <curses.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <signal.h>
+#include <string.h>
+
+#include "config.h"
+#include "dominion.h"
+#include "misc.h"
+#include "army.h"
 
 /* some prototypes used here */
 void init_cn(Snation *np);
@@ -442,7 +444,7 @@ void do_cn_summon(Snation *np)
     army.next = NULL;
     army.flags = this_stype.flags;
 
-  /*============ now insert it into the list ============*/
+    /***************** now insert it into the list *****************/
 
     ++np->n_armies;
     if (np->armies == NULL) { 		/* special case:  empty list */

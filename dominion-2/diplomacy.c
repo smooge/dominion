@@ -21,10 +21,12 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#include "dominion.h"
-#include "misc.h"
 #include <stdio.h>
 #include <ctype.h>
+#include <string.h>
+
+#include "dominion.h"
+#include "misc.h"
 
 extern Sworld world;
 extern Suser user;

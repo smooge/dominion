@@ -27,6 +27,7 @@
 #include <signal.h>
 #include <time.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "cur_stuff.h"

@@ -6,8 +6,6 @@
 #ifndef _COMMON_H
 #define _COMMON_H
 
-#include <string.h>
-
 /* get the control char corresponding to char c; checking if c is
    lower case or upper before converting.  NOTE: will probably only
    work for ascii. */
