@@ -50,11 +50,11 @@ play_docdir = $(libdir)/dominion/doc
 # the next rule is to create certain subdirectories that don't really get
 # any files put in them by default
 install-data-local:
-	-mkinstalldirs $(libdir)/dominion/exec
-	-mkinstalldirs $(libdir)/dominion/options
-	-mkinstalldirs $(libdir)/dominion/params
-	-mkinstalldirs $(libdir)/dominion/mail
-	-mkinstalldirs $(libdir)/dominion/news
+	-$(mkinstalldirs) $(libdir)/dominion/exec
+	-$(mkinstalldirs) $(libdir)/dominion/options
+	-$(mkinstalldirs) $(libdir)/dominion/params
+	-$(mkinstalldirs) $(libdir)/dominion/mail
+	-$(mkinstalldirs) $(libdir)/dominion/news
 
 man_MANS = dominion.6
 EXTRA_DIST = MACHINES TASKS dominion.tex gm.tex dominion.info gm.info \

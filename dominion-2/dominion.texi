@@ -475,7 +475,7 @@ Icefolk, Hobbit, Gnome, Harpy, Ogre, Walrus, Algae, and Squid.
 
 @menu
 * Race parameters::             
-* Race Types::                  
+* Race table::                  
 * Land-water interaction::      
 @end menu
 
@@ -537,22 +537,17 @@ technology.
 your metal and jewel mines produce this percentage more than their basic
 productivity.  This will increase during the game as you acquire new
 technology.
-
 @end table
 
 
-Table @ref{Races} below shows the parameters for each race available in
-dominion.
+The parameters for each race available in dominion can be found in
+@ref{Race table} below.
 
-@menu
-* Race Types::                  
-@end menu
 
-@node Race Types
-@subsection Race Types
+@node Race table
+@subsection Race table
 
-@c @multitable @columnfractions .20 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04
-@multitable {xxxxxxxxxx} {Str} {Rep} {Mort} {Intel} {Spdxx} {Stl} {Alt} {Veg} {Temp} {Mag} {Farm} {Mine}
+@multitable {xxxxxxxx} {Str} {Rep} {Mort} {Intel} {Spdxx} {Stl} {Alt} {Veg} {Temp} {Mag} {Farm} {Mine}
 @item Race     @tab Str @tab Rep @tab Mort @tab Intel @tab Spd @tab Stl @tab Alt @tab Veg @tab Temp @tab Mag @tab Farm @tab Mine
 @item Human    @tab  80 @tab  11 @tab    8 @tab    50 @tab  65 @tab   4 @tab   2 @tab   3 @tab    7 @tab  30 @tab    0 @tab    0
 @item Elf      @tab  70 @tab   8 @tab    5 @tab    70 @tab  80 @tab   8 @tab   2 @tab   5 @tab    7 @tab  55 @tab   10 @tab  -15
@@ -568,10 +563,10 @@ dominion.
 @item Algae    @tab  15 @tab  11 @tab    6 @tab    50 @tab  60 @tab   7 @tab  -2 @tab  -1 @tab    3 @tab  45 @tab   80 @tab    0
 @item Squid    @tab  40 @tab   9 @tab    8 @tab    25 @tab 110 @tab   8 @tab  -2 @tab  -1 @tab    5 @tab  40 @tab   50 @tab   15
 @end multitable
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
+
+@menu
+* Land-water interaction::      
+@end menu
 
 @node Land-water interaction
 @subsection Land-water interaction
@@ -931,21 +926,26 @@ they produce per capita, how much money they cost to maintain, the
 minimum employment (not used in all cases), and how many people can be
 employed in that sector.
 
-@page
+@menu
+* Designation table::           
+@end menu
 
-@multitable {Designation} {mark} {desigx} {revenuexx} {per turn} {people} {unemployed}
+@node Designation table
+@subsection Designation table
+
+@multitable {Designationxx} {markxx} {desigxxxx} {revenuexx} {per turnxx} {peoplexxx} {unemployedxx}
 @item Designation  @tab mark @tab desig  @tab  revenue  @tab  maint.  @tab  min   @tab   max    
 @item              @tab      @tab  cost  @tab  per cap. @tab per turn @tab people @tab employed
-@item None         @tab   x  @tab  1000  @tab    30     @tab     0    @tab     0  @tab     7 
-@item Farm         @tab   f  @tab  5000  @tab   100     @tab     0    @tab    10  @tab   500 
-@item Metal mine   @tab   m  @tab 10000  @tab   100     @tab     0    @tab    10  @tab   800 
-@item Jewel mine   @tab   j  @tab 10000  @tab   100     @tab     0    @tab    10  @tab   800 
-@item City         @tab   c  @tab 30000  @tab   200     @tab     0    @tab   300  @tab  5000 
-@item Town         @tab   T  @tab  8000  @tab   150     @tab     0    @tab    10  @tab   400 
-@item Capital      @tab   C  @tab 50000  @tab   300     @tab     0    @tab   500  @tab  7000 
-@item University   @tab   u  @tab 10000  @tab    30     @tab  2000    @tab   200  @tab  1000 
-@item Temple       @tab   +  @tab  5000  @tab     0     @tab     0    @tab   200  @tab  1000 
-@item Fort         @tab   !  @tab 10000  @tab    50     @tab     0    @tab    10  @tab   200 
+@item None         @tab   x  @tab  1000  @tab    30     @tab     0    @tab     0  @tab     7
+@item Farm         @tab   f  @tab  5000  @tab   100     @tab     0    @tab    10  @tab   500
+@item Metal mine   @tab   m  @tab 10000  @tab   100     @tab     0    @tab    10  @tab   800
+@item Jewel mine   @tab   j  @tab 10000  @tab   100     @tab     0    @tab    10  @tab   800
+@item City         @tab   c  @tab 30000  @tab   200     @tab     0    @tab   300  @tab  5000
+@item Town         @tab   T  @tab  8000  @tab   150     @tab     0    @tab    10  @tab   400
+@item Capital      @tab   C  @tab 50000  @tab   300     @tab     0    @tab   500  @tab  7000
+@item University   @tab   u  @tab 10000  @tab    30     @tab  2000    @tab   200  @tab  1000
+@item Temple       @tab   +  @tab  5000  @tab     0     @tab     0    @tab   200  @tab  1000
+@item Fort         @tab   !  @tab 10000  @tab    50     @tab     0    @tab    10  @tab   200
 @item Hospital     @tab   h  @tab 10000  @tab   100     @tab  4000    @tab    10  @tab   300
 @end multitable
 

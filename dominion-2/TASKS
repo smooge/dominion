@@ -16,13 +16,13 @@ move completely over to autoconf/automake.
 * Find out enough about how tables work in the latest texinfo, and see
 about re-writing the documentation with those.  Documentation will be
 largely reusable, and latexinfo is not at all supported, so it is a
-good effort.
+good effort. [DONE, Mark Galassi]
 
 
 -----------
 
 
-List of things that need to be done SOON for dominion 2.  -- Mark.
+[OLD] List of things that need to be done SOON for dominion 2.  -- Mark.
 
 -- You can put troops on intercept in cargo units, and they will intercept
         into non-owned territories or owned territories, and over any
