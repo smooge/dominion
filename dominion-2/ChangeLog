@@ -1,5 +1,8 @@
 2005-02-02  Mark Galassi  <mark@galassi.org>
 
+	* README, configure.ac, dominion.spec, NEWS: updates to prepare
+	for a 2.8.2 release.
+
 	* armylib.c (delete_army_nation): fixed another bug in the freeing
 	of armies -- the deletion of the army at the head of the list was
 	not done correctly.
@@ -20,12 +23,12 @@
 	* *.c: lots of cleanup to make it compile cleanly (almost) with
 	-Wall.
 
-2003-06-11  Mark Galassi  <rosalia@galassi.org>
+2003-06-11  Mark Galassi  <mark@galassi.org>
 
 	* update.c, cn.c, cnlib.c: fixed some bugs to the CN merging --
 	lists were not properly handled during CN army merge.
 
-2003-06-09  Mark Galassi  <rosalia@galassi.org>
+2003-06-09  Mark Galassi  <mark@galassi.org>
 
 	* configure.ac: upped version to 2.8 -- new release!
 
@@ -48,7 +51,7 @@
 	* addnation.c (setup_armies): modification to the combat bonus so
 	that relatively more weight is given to intelligence.
 
-2003-06-03  Mark Galassi  <rosalia@galassi.org>
+2003-06-03  Mark Galassi  <mark@galassi.org>
 
 	* dominion.spec: new file, an RPM spec file for dominion.
 

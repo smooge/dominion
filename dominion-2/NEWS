@@ -1,3 +1,8 @@
+* New in version 2.8.2
+
+** Fixed an important memory handling bug in the deleting of armies
+   from a nation's list.
+
 * New in version 2.8.1
 
 ** Now it should compile and work well on Cygwin; try it out!

@@ -1,7 +1,7 @@
 Summary: Dominion -- an empire-style multiplayer role playing game
 Name: dominion
-Packager: rosalia@galassi.org
-%define version 2.8.1
+Packager: mark@galassi.org
+%define version 2.8.2
 %define release 0
 Version: %{version}
 Release: %{release}

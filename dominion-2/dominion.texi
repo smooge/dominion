@@ -23,7 +23,7 @@
 
 @ifinfo
 Dominion User Manual
-Copyright (C) 1996 The Dominion Project
+Copyright (C) 1990-2005 The Dominion Project
 
 Permission is granted to make and distribute verbatim copies of
 this manual provided the copyright notice and this permission notice
@@ -55,16 +55,16 @@ by the Free Software Foundation.
 @subtitle Last updated @value{UPDATED}
 @author Mark Galassi
 @author Los Alamos National Laboratory
-@author @email{rosalia@@nis.lanl.gov}
+@author @email{mark@@galassi.org}
 @author Michael Fischer
-@author America On Lin
+@author America On Line
 @author @email{mfischer@@aol.net}
 
 @c The following two commands start the copyright page.
 @page
 @vskip 0pt plus 1filll
 @vskip 0pt plus 1filll
-Copyright @copyright{} 1996 The Dominion Project
+Copyright @copyright{} 1990-2005 The Dominion Project
 
 Permission is granted to make and distribute verbatim copies of
 this manual provided the copyright notice and this permission notice
