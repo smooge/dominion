@@ -10,7 +10,70 @@
 # and `cost' is the cost in spell points to use the power.  `duration'
 # tells how long a spell will last.
 #
-EXEC:CFARM:60
+start 0
+begin
+  
+end
+spellcasting 50
+begin 
+  NEW_ARMY_TYPE:Mage
+  CFARM:10
+  #Spirit: Dryad
+end
+Tree_Spirit 60
+begin 
+  #Spirit: Tree Spirit
+end
+Wood_Beast 100
+begin 
+  #Spirit: Wood Beast
+end
+Plantwalk 200
+begin 
+  #Spell: Hide Army
+  CFARM:10
+end
+Brambles 250
+begin 
+  #Spell: Hide Sector
+end
+Barkskin 300
+begin
+  #Spirit: Magic Trees
+  #Spell: Magic Bonus
+end
+Pollenation 400
+begin 
+  #Spell: Fly Army
+  #Spell: Fertility
+end
+Yellow_Musk 500
+begin
+  #Spirit: Yellow Musk
+end
+Tree_Friend 700
+begin 
+  #Spirit: Ent
+  CFARM:10
+end
+Swamp_Thing 900
+begin
+  #Spirit: Swamp Beast
+end
+Living_Vegetation 1000
+begin 
+  CFARM:10
+  #Spirit: Shambling Mound
+end
+Self_Pollenation 1700
+begin 
+  CFARM:10
+end
+Living_Wood 2000
+begin 
+  #Spirit: Forest
+end
+
 #
 summon_dryad 50 6
 summon_tree_spirit 60 15
@@ -22,8 +85,8 @@ summon_swamp_beast 900 75
 summon_shambling_mound 1000 105
 summon_forest 2000 155
 #
-hide_army 200 5 2
-hide_sector 250 10 8
-mag_bonus 300 4 2
-fly_army 400 8 2
-fertility 1000 9 10
+spell_hide_army 200 5 2
+spell_hide_sector 250 10 8
+spell_mag_bonus 300 4 2
+spell_fly_army 400 8 2
+spell_fertility 400 9 10

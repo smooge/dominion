@@ -46,6 +46,11 @@ Squid   :S:40: 9: 8:25:110:7:-2:-1:5:40:50:15
 #
 # now the race-specific army types
 Orc_armies:Orcs
+Orc_armies:Marauders
 Harpy_armies:Harpies
 Hobbit_armies:Hobbits
+Hobbit_armies:Slingers
 Ogre_armies:Ogres
+Elf_armies:Longbowmen
+Dwarf_armies:Miners
+Gnome_armies:Submarines

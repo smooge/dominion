@@ -11,8 +11,67 @@
 # and `cost' is the cost in spell points to use the power.  `duration'
 # tells how long a spell will last.
 #
-EXEC:CMORTALITY:1
-EXEC:NEW_ARMY_TYPE:Skeletons
+start 0
+begin
+  
+end
+spellcasting 40
+begin 
+  NEW_ARMY_TYPE:Mage
+  NEW_ARMY_TYPE:Skeletons
+  #Spirit: Ghost Ship
+end
+Ghost 50
+begin 
+  #Spirit: Ghost
+end
+Mummy 90
+begin 
+  #Spirit: Mummy
+end
+Walking_Dead 200
+begin 
+  CMORT:1
+  #Spell: Vampire Army
+  #Spell: Hide Army
+  #Spirit: Zombie
+end
+Nether_Shield 250
+begin 
+  #Spell: Hide Sector
+end
+Poltergeist 300
+begin
+  #Spirit: Poltergeist
+  #Spell: Magic Bonus
+end
+Ethereal_Plane 400
+begin 
+  #Spell: Fly Army
+end
+Wight 500
+begin
+  #Spirit: Wight
+  #Spell: Water Walk
+end
+Wraith 800
+begin 
+  #Spirit: Wraith
+  CMORT:1
+end
+Lacedon 1100
+begin 
+  #Spirit: Lacedon
+end
+Lich 2000
+begin 
+  #Spirit: Lich
+end
+Vampyre 2800
+begin 
+  #Spirit: Vampire
+end
+
 #
 summon_ghost_ship 40 7
 summon_ghost 50 7
@@ -25,9 +84,9 @@ summon_lacedon 1100 93
 summon_lich 2000 150
 summon_vampire 2800 149
 #
-vampire_army 200 5 8
-hide_army 200 5 2
-hide_sector 250 15 8
-mag_bonus 300 4 2
-fly_army 400 8 2
-water_walk 500 7 2
+spell_vampire_army 200 5 8
+spell_hide_army 200 5 2
+spell_hide_sector 250 15 8
+spell_mag_bonus 300 4 2
+spell_fly_army 400 8 2
+spell_water_walk 500 7 2
