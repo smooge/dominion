@@ -1,3 +1,8 @@
+2005-04-03  Mark Galassi  <mark@galassi.org>
+
+	* autogen.sh: fixed the order of aclocal and autoheader; works
+	now.
+
 2005-02-03  Mark Galassi  <mark@galassi.org>
 
 	* cn.c (do_cn_merge): a bit of cleanup -- put if (debug > 2) for

@@ -4,7 +4,7 @@
 ## package out from CVS you need to run ./autogen.sh before you can
 ## run ./configure
 
-autoheader
 aclocal
+autoheader
 automake -a
 autoconf
