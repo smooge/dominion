@@ -1,3 +1,8 @@
+2003-06-11  Mark Galassi  <rosalia@galassi.org>
+
+	* configure.in, configure.ac: renamed configure.in to configure.ac
+	which is the modern convention.
+
 Sun Jan 12 10:44:39 1997  Mark Galassi  <rosalia@papageno.lanl.gov>
 
 	* Makefile.am (SUBDIRS): re-arranged dominion-3 to use multiple
