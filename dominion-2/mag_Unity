@@ -9,16 +9,18 @@
 #
 # where `level' is the magical skill level at which you get the power,
 # and `cost' is the cost in spell points to use the power.
+
+EXEC:CREPRO:-1
 #
-summon_naga 50 6
-summon_centaur 90 16
-summon_werewolf 140 19
-summon_minotaur 150 21
-summon_owl_bear 400 31
-summon_gryphon 500 53
-summon_sea_lion 700 64
-summon_chimera 1100 105
-summon_sphynx 2200 172
+summon_naga 50 8
+summon_centaur 90 18
+summon_gryphon 140 22
+summon_minotaur 275 26
+summon_owl_bear 400 42
+summon_werewolf 700 57
+summon_sea_lion 900 64
+summon_chimera 1500 125
+summon_sphynx 3000 249
 #
 hide_army 400 5 2
 merge 0 00 0

@@ -11,12 +11,12 @@
 # tells how long a spell will last.
 #
 #EXEC:
-summon_imp 50 9
+summon_imp 50 7
 summon_lesser_demon 90 15
 summon_hellhound 150 25
-summon_tormented_soul 450 37
-summon_devil 500 31
-summon_major_demon 800 69
+summon_tormented_soul 600 48
+summon_devil 400 31
+summon_major_demon 800 55
 summon_balrog 1500 156
 summon_demon_lord 2500 200
 #

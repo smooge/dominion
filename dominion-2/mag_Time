@@ -9,18 +9,22 @@
 #
 # where `level' is the magical skill level at which you get the power,
 # and `cost' is the cost in spell points to use the power.
+EXEC:CSPEED:20
 #
-summon_diplodocus 50 7
-summon_brontosaurus 80 11
-summon_pleisiosaurus 90 11
+summon_velociraptor 40 7
+summon_diplodocus 70 15
+summon_pleisiosaurus 120 18
 summon_pterodactyl 150 29
-summon_stegosaurus 400 31
+summon_dilophosaurus 300 31
+summon_stegosaurus 500 42
 summon_triceratops 800 51
-summon_tyrannosaurus 2000 126
-summon_brachiosaurus 3000 210
+summon_tyrannosaurus 1000 98
+summon_brachiosaurus 1700 155
+summon_apatosaurus 2300 210
 #
-hide_army 200 5 2
-haste_army 220 5 4
+hide_army 200 5 4
+haste_army 220 5 8
 hide_sector 250 15 8
-mag_bonus 300 4 2
-water_walk 500 4 2
+mag_bonus 300 4 3
+water_walk 500 4 4
+caltitude 1000 60 6

@@ -9,12 +9,15 @@
 # where `level' is the magical skill level at which you get the power,
 # and `cost' is the cost in spell points to use the power.  `duration'
 # tells how long a spell will last.
+EXEC:CMAX_ROADS:2
+EXEC:CMAX_FORT:10
 #
 summon_pawn 40 5
-summon_knight 90 23
-summon_bishop 120 32
-summon_rook 200 48
-summon_queen 600 74
+summon_novice 50 14
+summon_knight 150 23
+summon_bishop 270 32
+summon_rook 400 48
+summon_queen 800 74
 summon_king 1000 83
 summon_master 1500 157
 summon_grandmaster 2000 217

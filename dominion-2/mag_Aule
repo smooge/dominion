@@ -11,21 +11,25 @@
 # tells how long a spell will last.
 #
 EXEC:CMINE:10
+EXEC:NEW_CONSTRUCT:Refinery
+EXEC:CMAX_FORT:20
 #
-summon_gargoyle 50 9
-summon_mole 90 15
+summon_gargoyle 40 7
+summon_mole 50 15
 summon_dust_devil 150 27
-summon_umber_hulk 250 40
-summon_stone_giant 400 51
-summon_earth_elemental 2000 173
-summon_mountain 3000 253
+summon_umber_hulk 250 35
+summon_xorn 400 47
+summon_stone_giant 800 51
+summon_purple_worm 1000 110
+summon_earth_elemental 2000 170
+summon_mountain 3000 213
 #
 hide_army 200 5 2
 hide_sector 250 15 8
 mag_bonus 300 4 2
-burrow_army 350 4 2
+burrow_army 350 4 6
 fly_army 400 8 2
-water_walk 800 3 2
+water_walk 800 8 2
 #
 cmetal 300 20 12
 cjewels 300 20 10

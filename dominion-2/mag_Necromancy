@@ -11,17 +11,18 @@
 # and `cost' is the cost in spell points to use the power.  `duration'
 # tells how long a spell will last.
 #
-EXEC:CMORTALITY:2
+EXEC:CMORTALITY:1
+EXEC:NEW_ARMY_TYPE:Skeletons
 #
 summon_ghost_ship 40 7
-summon_skeleton 50 7
-summon_wraith 80 10
-summon_zombie 90 15
-summon_poltergeist 120 18
-summon_mummy 160 18
-summon_ghost 500 40
-summon_lacedon 1400 53
-summon_lich 2000 156
+summon_ghost 50 7
+summon_mummy 90 16
+summon_zombie 200 25
+summon_poltergeist 300 37
+summon_wight 500 45
+summon_wraith 800 56
+summon_lacedon 1100 93
+summon_lich 2000 150
 summon_vampire 2800 149
 #
 vampire_army 200 5 8
@@ -29,4 +30,4 @@ hide_army 200 5 2
 hide_sector 250 15 8
 mag_bonus 300 4 2
 fly_army 400 8 2
-water_walk 500 4 2
+water_walk 500 7 2

@@ -10,9 +10,11 @@
 # and `cost' is the cost in spell points to use the power.  `duration'
 # tells how long a spell will last.
 #
-summon_efreet 50 12
-summon_phoenix 90 14
-summon_fire_giant 400 31
+summon_phoenix 40 7
+summon_efreet 50 14
+summon_pit_fiend 150 22
+summon_salamander 275 31
+summon_fire_giant 500 42
 summon_fire_drake 800 56
 summon_lava_beast 1000 98
 summon_fire_elemental 2000 162
