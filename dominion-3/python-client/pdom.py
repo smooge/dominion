@@ -1,24 +1,46 @@
 from Tkinter import *
 from ScrolledText import ScrolledText
 from socket import *
+import string 
 import sys
 #from time import sleep
 
 # set some global variables, until I learn better how to do
 # this in python (maybe via modules)
+#game_host = 'papageno.lanl.gov'
+#game_port = 4430
 sock = None
 nation = 'dude, give a nation name!'
 passwd = 'dummy_passwd'
-main_frame = None
+ptlist = None
 
-mapW_height = 300
-mapW_width = 300
+# world parameters
+world_size = [40, 40]
+nation_list = []
+
+# constants that refer to how we draw the screen
+map_quantumX = 5
+map_quantumY = 5
+
+# window stuff
+main_frame = None
 map_canvas = None
 
 sectW_height = 140
 sectW_width = 110
 sect_canvas = None
 
+# simple utility functions used to compute the desired canvas size
+def mapW_height():
+    return world_size[0]*map_quantumX
+def mapW_width():
+    return world_size[1]*map_quantumY
+
+# draws a rectangle for the given sector on the map
+def draw_map_sect(x, y, color):
+    map_canvas.create_rectangle(x*map_quantumX, y*map_quantumY,
+				(x+1)*map_quantumX, (y+1)*map_quantumY,
+				fill=color)
 
 def parse_options():
     global nation
@@ -44,18 +66,22 @@ def serv_send_get(str):
     serv_data = get_serv_string()
     return serv_data
 
+# put a message into the message window
 def msg(text):
     msg_win.insert('end', 'SERVER:\n')
     msg_win.insert('end', text)
+    # now make sure that the last part of the text is visible
+    msg_win.see('end')
 
 def start_connection():
     global sock
+    game_port = 4430
+    game_host = 'papageno.lanl.gov'
+    print game_port, game_host
     sock = socket(AF_INET, SOCK_STREAM)
-    HOST = 'sarastro.lanl.gov'
-    PORT = 4430
-    try_to_connect_msg = 'Trying to connect to host ' + HOST + ' at port ' + '%(PORT)d' % vars() + '\n'
+    try_to_connect_msg = 'Trying to connect to host ' + game_host + ' at port ' + '%(game_port)d' % vars() + '\n'
     msg(try_to_connect_msg)
-    sock.connect(HOST, PORT)
+    sock.connect(game_host, game_port)
     serv_data = get_serv_string()
     msg(serv_data)
 
@@ -68,6 +94,64 @@ def authenticate():
     serv_data = serv_send_get('PASSWD ' + passwd + '\n')
     msg(serv_data)
 
+def get_world_info():
+    global nation_list, world_size
+    # get the nation list from the server
+    serv_data = serv_send_get('GET_NATION_LIST\n')
+    print serv_data
+    msg(serv_data)
+    nation_list = string.split(serv_data)
+    del nation_list[len(nation_list)-1]
+    print 'nation list is'
+    print nation_list
+
+    # get the world dimensions from the server
+    serv_data = serv_send_get('GET_WORLD_SIZE\n')
+    print serv_data
+    msg(serv_data)
+    serv_data = string.strip(serv_data)
+    serv_data = string.split(serv_data, '\n')
+    print serv_data
+    del serv_data[0]
+    print serv_data
+    del serv_data[1]
+    print serv_data
+    world_size = map(string.atoi, string.split(serv_data[0]))
+    print 'world size is'
+    print world_size
+
+    # now resize the map canvas
+    map_canvas.configure(height=mapW_height(), width=mapW_width())
+
+# ask the server for all the information we are allowed to
+# know about our nation
+def get_my_nation_info():
+    global ptlist
+    serv_data = serv_send_get('GET_POINT_LIST\n')
+    msg(serv_data)
+    str_ptlist = string.split(string.strip(serv_data), '\n')
+    del str_ptlist[len(str_ptlist)-1]
+    del str_ptlist[0]
+    print 'str_ptlist is'
+    print str_ptlist
+    # now convert the list of strings to a list of [x, y] pairs
+    ptlist = []
+    for line in str_ptlist:
+	print line
+	ptlist.append(map(string.atoi, string.split(line, ' ')))
+    print ptlist
+
+def highlight_points():
+    for pt in ptlist:
+	print pt
+	draw_map_sect(pt[0], pt[1], 'purple')
+
+def play():
+    authenticate()
+    get_world_info()
+    get_my_nation_info()
+    highlight_points()
+
 def quit():
     print('Quitting; good bye...')
     msg('Quitting; good bye...\n')
@@ -76,18 +160,6 @@ def quit():
 	sock.shutdown(2)
     main_frame.quit()
     sys.exit(0)
-
-def play():
-    msg('Beginning to play\n')
-    sock.send('HELP\n')
-    serv_data = get_serv_string()
-    msg(serv_data)
-
-def send_commands():
-    sock.send('HELP\n')
-    #sleep(2)
-    data = sock.recv(1024)
-    msg(data)
 
 def prepare_widgets():
     global msg_win, main_frame, map_canvas, sect_canvas
@@ -104,41 +176,47 @@ def prepare_widgets():
     #serv_port_text.pack(side=RIGHT)
     #Button(control_win, text='play', command=play).pack(side = RIGHT)
     Button(top_frame, text='quit', command=quit).pack(side = RIGHT)
-    Button(top_frame, text='authenticate',
-	   command=authenticate).pack(side=RIGHT)
+    Button(top_frame, text='play',
+	   command=play).pack(side=RIGHT)
 
     mid_bot_frame = Frame(main_frame)
     mid_bot_frame.pack(side=BOTTOM)
 
     mid_frame = Frame(mid_bot_frame)
     mid_frame.pack(side=TOP)
-    map_canvas = Canvas(mid_frame, width=mapW_height, height=mapW_width)
+    map_canvas = Canvas(mid_frame, width=mapW_height(), height=mapW_width(),
+			relief='raised')
     map_canvas.pack(side=LEFT)
-    sect_canvas = Canvas(mid_frame, width=140, height=140)
+    sect_canvas = Canvas(mid_frame, width=sectW_width, height=sectW_height)
     sect_canvas.pack(side=RIGHT)
 
     bot_frame = Frame(mid_bot_frame)
     bot_frame.pack(side=BOTTOM)
     Label(bot_frame, text='messages').pack(side=TOP)
-    #msg_win = Text(bot_frame, width=80, height=10, bd=3)
-    msg_win = Text(bot_frame, height=5, bd=3)
+    msg_win = Text(bot_frame, width=80, height=5, bd=3)
     msg_win.pack(side=BOTTOM)
     
 
 parse_options()
 prepare_widgets()
 
-map_canvas.create_rectangle(0, 0, mapW_width, mapW_height, fill='black')
+map_canvas.configure(background='black')
 map_canvas.create_rectangle(0, 0, 10, 10, fill='green')
-map_canvas.create_rectangle(0, mapW_height - 10, 10, mapW_height, fill='blue')
-map_canvas.create_rectangle(mapW_width-10, 0, mapW_width, 10, fill='yellow')
-map_canvas.create_rectangle(mapW_width-10, mapW_height-10,
-			    mapW_width, mapW_height, fill='orange')
+map_canvas.create_rectangle(0, mapW_width() - 10,
+			    10, mapW_width(), fill='blue')
+map_canvas.create_rectangle(mapW_height()-10, 0,
+			    mapW_height(), 10, fill='yellow')
+map_canvas.create_rectangle(mapW_height()-10, mapW_width()-10,
+			    mapW_height(), mapW_width(), fill='orange')
 
+sect_canvas.configure(background='orange')
 sect_canvas.create_rectangle(0, 0, sectW_width, sectW_height, fill='orange')
-#sect_canvas.create_rectangle(0, 0, 10, 10, fill='red')
-#sect_canvas.create_rectangle(0, 100, 10, 110, fill='pink')
-#sect_canvas.create_rectangle(100, 0, 110, 10, fill='red')
-#sect_canvas.create_rectangle(100, 100, 110, 110, fill='orange')
+sect_canvas.create_rectangle(0, 0, 10, 10, fill='green')
+sect_canvas.create_rectangle(0, sectW_height - 10,
+			     10, sectW_height, fill='blue')
+sect_canvas.create_rectangle(sectW_width-10, 0,
+			     sectW_width, 10, fill='yellow')
+sect_canvas.create_rectangle(sectW_width-10, sectW_height-10,
+			     sectW_width, sectW_height, fill='red')
 
 main_frame.mainloop()

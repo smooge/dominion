@@ -8,8 +8,13 @@
 #include "dom_world.h"
 #include "user.h"
 
+extern Sworld world;
+
 #define CMD_NAME_LEN 100
 #define CMD_FLAG_PRIV 0x0001
+
+extern int n_nations;
+extern Snation *nation_list;
 
 static int global_done = 0;
 
@@ -34,6 +39,10 @@ void cmd_get_current_nation(int sock, char *line, Scmd *self);
 void cmd_get_sector_info(int sock, char *line, Scmd *self);
 void cmd_set_client_info(int sock, char *line, Scmd *self);
 void cmd_get_client_info(int sock, char *line, Scmd *self);
+void cmd_get_world_size(int sock, char *line, Scmd *self);
+void cmd_get_nation_list(int sock, char *line, Scmd *self);
+void cmd_get_point_list(int sock, char *line, Scmd *self);
+void cmd_get_point_list(int sock, char *line, Scmd *self);
 void cmd_get_legal_moves(int sock, char *line, Scmd *self);
 
 Scmd commands[] = {{"HELP", cmd_help, 0, 0},
@@ -48,6 +57,9 @@ Scmd commands[] = {{"HELP", cmd_help, 0, 0},
 		   {"GET_SECTOR_INFO", cmd_get_sector_info, 2, 0},
 		   {"SET_CLIENT_INFO", cmd_set_client_info, 0, 0},
 		   {"GET_CLIENT_INFO", cmd_get_client_info, 0, 0},
+		   {"GET_WORLD_SIZE", cmd_get_world_size, 0, 0},
+		   {"GET_NATION_LIST", cmd_get_nation_list, 0, 0},
+		   {"GET_POINT_LIST", cmd_get_point_list, 0, 0},
 		   {"GET_LEGAL_MOVES", cmd_get_legal_moves, 1, 0}};
 #define N_CMDS (sizeof(commands)/sizeof(Scmd))
 
@@ -203,6 +215,50 @@ void cmd_get_client_info(int sock, char *line, Scmd *self)
 {
   sock_print(sock, "sss", "Client identified itself as ",
 	     this_user.client_info, "\n");
+  sock_print_str(sock, "OK\n");
+}
+
+void cmd_get_world_size(int sock, char *line, Scmd *self)
+{
+  printf("world size is\n");
+  printf("%d %d\n", world.xsize, world.ysize);
+  sock_print_str(sock, "world size is\n");
+  sock_print(sock, "dsds", world.xsize, " ", world.ysize, "\n");
+
+  sock_print_str(sock, "OK\n");
+}
+
+void cmd_get_nation_list(int sock, char *line, Scmd *self)
+{
+  int i;
+
+  printf("nation list is\n");
+  for (i = 0; i < n_nations; ++i) {
+    printf("%s\n", nation_list[i].name);
+    sock_print_str(sock, nation_list[i].name);
+    sock_print_str(sock, "\n");
+  }
+  sock_print_str(sock, "OK\n");
+}
+
+void cmd_get_point_list(int sock, char *line, Scmd *self)
+{
+  int i;
+  Snation *np;
+  struct pt_list *ptlist;
+
+  if ((np = get_nation(this_user.nation_name)) == NULL) {
+    sock_print_str(sock, "ERROR: user not validated\n");
+  } else {
+    sock_print_str(sock, "# point list is\n");
+    printf("# point list is\n");
+    ptlist = np->ptlist;
+    while (ptlist) {
+      sock_print(sock, "dsds", ptlist->pt.x, " ", ptlist->pt.y, "\n");
+      printf("%d %d\n", ptlist->pt.x, ptlist->pt.y);
+      ptlist = ptlist->next;
+    }
+  }
   sock_print_str(sock, "OK\n");
 }
 

@@ -8,23 +8,26 @@
 extern Snation *nation_list;
 extern int n_nations;
 
-int nation_exists(char *nation)
+/* returns 1 if the nation with the given name exists; 0 otherwise */
+int nation_exists(char *name)
 {
   int i;
 
   for (i = 0; i < n_nations; ++i) {
-    if (strcmp(nation_list[i].name, nation) == 0) {
+    if (strcmp(nation_list[i].name, name) == 0) {
       return 1;
     }
   }
   return 0;
 }
 
-int passwd_is_correct(char *nation, char *passwd)
+/* returns 1 if the nation with the given name has the given password;
+   0 otherwise */
+int passwd_is_correct(char *name, char *passwd)
 {
   int i;
 
-  if (!nation_exists(nation)) {
+  if (!nation_exists(name)) {
     return 0;
   }
 
@@ -34,4 +37,18 @@ int passwd_is_correct(char *nation, char *passwd)
     }
   }
   return 0;
+}
+
+/* returns a pointer to the nation structure with the given name;
+   returns NULL if there is no such nation */
+Snation *get_nation(char *name)
+{
+  int i;
+
+  for (i = 0; i < n_nations; ++i) {
+    if (strcmp(nation_list[i].name, name) == 0) {
+      return &(nation_list[i]);
+    }
+  }
+  return NULL;
 }

@@ -84,7 +84,8 @@ struct s_world {
 typedef struct s_world Sworld;
 
 /* an API for world and nation-related information */
-int nation_exists(char *nation);
-int passwd_is_correct(char *nation, char *passwd);
+int nation_exists(char *name);
+int passwd_is_correct(char *name, char *passwd);
+Snation *get_nation(char *name);
 
 #endif /* _WORLD_H___ */
