@@ -1,5 +1,9 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* configure.ac, dominion.spec: now that a "make distcheck" works
+	well, I set version to 2.99 for tagging of the repository and an
+	initial skeleton release.
+
 	* Makefile.am, dominion.spec: added RPM spec file.
 
 	* server/server.c (parse_options): fixed an optrega() invocation

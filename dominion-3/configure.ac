@@ -1,6 +1,6 @@
 dnl Process this file with autoconf to produce a configure script.
 AC_INIT(comm/comm.c)
-AM_INIT_AUTOMAKE(dominion, 2.99+)
+AM_INIT_AUTOMAKE(dominion, 2.99)
 
 dnl things required by automake
 AC_ARG_PROGRAM
