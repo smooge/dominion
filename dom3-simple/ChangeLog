@@ -1,0 +1,10 @@
+2005-04-03  Mark Galassi  <mark@galassi.org>
+
+	* world.c: fully implemented the writer and reader for the
+	simplified world model we have here.  Used ascii format for the
+	world file -- am thinking of changing it to use the same format
+	used by the networking protocol,s o the parsers and generators can
+	all be the same.
+
+	* server.c: introduced some of the dominion-3 networking code so
+	we now have a server skeleton.
