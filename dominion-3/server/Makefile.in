@@ -47,9 +47,11 @@ bin_PROGRAMS = dserver
 
 dserver_SOURCES = server.c parselib.c
 
+noinst_HEADERS = user.h
+
 LDADD = ../comm/libcomm.a
 
-INCLUDES = -I../comm
+INCLUDES = -I$(srcdir)/../comm
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 CONFIG_CLEAN_FILES = 
 PROGRAMS =  $(bin_PROGRAMS)
@@ -66,6 +68,8 @@ dserver_LDFLAGS =
 CFLAGS = @CFLAGS@
 COMPILE = $(CC) $(DEFS) $(INCLUDES) $(CPPFLAGS) $(CFLAGS)
 LINK = $(CC) $(LDFLAGS) -o $@
+HEADERS =  $(noinst_HEADERS)
+
 DIST_COMMON =  Makefile.am Makefile.in
 
 
@@ -203,7 +207,7 @@ install: install-exec install-data all
 
 uninstall: uninstall-binPROGRAMS
 
-all: $(PROGRAMS) Makefile
+all: $(PROGRAMS) $(HEADERS) Makefile
 
 install-strip:
 	$(MAKE) INSTALL_PROGRAM='$(INSTALL_PROGRAM) -s' install

@@ -1,3 +1,8 @@
+Sun Jan 12 10:44:39 1997  Mark Galassi  <rosalia@papageno.lanl.gov>
+
+	* Makefile.am (SUBDIRS): re-arranged dominion-3 to use multiple
+	directories.
+
 Fri Jan 10 10:33:20 1997  Mark Galassi  <rosalia@sarastro.lanl.gov>
 
 	* parselib.c (cmd_set_login): added a kill of the parent.

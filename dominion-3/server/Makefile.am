@@ -2,6 +2,8 @@ bin_PROGRAMS = dserver
 
 dserver_SOURCES = server.c parselib.c
 
-LDADD = ../comm/libcomm.a
+noinst_HEADERS = user.h
 
-INCLUDES = -I../comm
+LDADD = ../comm/libcomm.a ../world/libworld.a
+
+INCLUDES = -I$(srcdir)/../comm
