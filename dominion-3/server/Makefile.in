@@ -50,6 +50,7 @@ dserver_SOURCES = server.c parselib.c
 noinst_HEADERS = user.h
 
 LDADD = ../comm/libcomm.a ../world/libworld.a
+dserver_DEPENDENCIES = ../comm/libcomm.a ../world/libworld.a
 
 INCLUDES = -I$(srcdir)/../comm -I$(srcdir)/../world -I$(srcdir)/../include
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
@@ -63,7 +64,6 @@ LDFLAGS = @LDFLAGS@
 LIBS = @LIBS@
 dserver_OBJECTS =  server.o parselib.o
 dserver_LDADD = $(LDADD)
-dserver_DEPENDENCIES =  ../comm/libcomm.a ../world/libworld.a
 dserver_LDFLAGS = 
 CFLAGS = @CFLAGS@
 COMPILE = $(CC) $(DEFS) $(INCLUDES) $(CPPFLAGS) $(CFLAGS)

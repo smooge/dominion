@@ -71,6 +71,7 @@ int parse_input(char *buf, int n_read, int msgsock)
 /*   write(msgsock, "unknown command ", strlen("unknown command ")); */
 /*   write(msgsock, buf, n_read); */
   sock_print(msgsock, "s", "unknown command\n");
+  sock_print_str(msgsock, "OK\n");
 
   return global_done;
 }
@@ -85,17 +86,20 @@ void cmd_help(int sock, char *line, Scmd *self)
     sock_print(sock, "ssds", commands[i].name, " -- [",
 	       commands[i].n_args, "] arguments\n");
   }
+  sock_print_str(sock, "OK\n");
 }
 void cmd_quit(int sock, char *line, Scmd *self)
 {
   write(sock, "received a QUIT\n", strlen("received a QUIT\n"));
   sock_print_str(sock, "# you just resquested a QUIT\n");
+  sock_print_str(sock, "OK\n");
 }
 void cmd_close(int sock, char *line, Scmd *self)
 {
   printf("socket number is %d\n", sock);
   fflush(stdout);
   sock_print_str(sock, "received a CLOSE\n");
+  sock_print_str(sock, "OK\n");
   global_done = 1;
 }
 void cmd_shutdown(int sock, char *line, Scmd *self)
@@ -107,6 +111,7 @@ void cmd_shutdown(int sock, char *line, Scmd *self)
 /*     shutdown(sock, 2); */
 /*     shutdown(main_socket, 2); */
   }
+  sock_print_str(sock, "OK\n");
   kill(getppid(), SIGINT);
   exit(0);
 }
@@ -126,6 +131,7 @@ void cmd_set_login(int sock, char *line, Scmd *self)
   write(sock, "# welcome, user ", strlen("# welcome, user "));
   write(sock, login_name, strlen(login_name));
   write(sock, "\n", strlen("\n"));
+  sock_print_str(sock, "OK\n");
   strcpy(this_user.nation_name, login_name);
 }
 void cmd_passwd(int sock, char *line, Scmd *self)
@@ -151,6 +157,7 @@ void cmd_passwd(int sock, char *line, Scmd *self)
     this_user.is_auth = 0;
     sock_print_str(sock, "authentication failed\n");
   }
+  sock_print_str(sock, "OK\n");
 }
 
 void cmd_auth_p(int sock, char *line, Scmd *self)
@@ -160,14 +167,17 @@ void cmd_auth_p(int sock, char *line, Scmd *self)
   } else {
     sock_print_str(sock, "AUTH FALSE\n");
   }
+  sock_print_str(sock, "OK\n");
 }
 void cmd_get_current_nation(int sock, char *line, Scmd *self)
 {
   sock_print_str(sock, this_user.nation_name);
   sock_newline(sock);
+  sock_print_str(sock, "OK\n");
 }
 void cmd_get_sector_info(int sock, char *line, Scmd *self)
 {
+  sock_print_str(sock, "OK\n");
 }
 
 void cmd_set_client_info(int sock, char *line, Scmd *self)
@@ -177,15 +187,18 @@ void cmd_set_client_info(int sock, char *line, Scmd *self)
   strcpy(rest_of_line, line + strlen(self->name) + 1);
   strcpy(this_user.client_info, rest_of_line);
   printf("client_info is %s\n", this_user.client_info);
+  sock_print_str(sock, "OK\n");
 }
 
 void cmd_get_client_info(int sock, char *line, Scmd *self)
 {
   sock_print(sock, "sss", "Client identified itself as ",
 	     this_user.client_info, "\n");
+  sock_print_str(sock, "OK\n");
 }
 
 void cmd_get_legal_moves(int sock, char *line, Scmd *self)
 {
   sock_print_str(sock, "LEGAL_MOVES not yet implemented\n");
+  sock_print_str(sock, "OK\n");
 }
