@@ -215,7 +215,10 @@ int main(int argc, char *argv[])
       dojewels(np);
       dofood(np);
       docivilians(np);
-      if (mailfile) { fclose (mailfile); }
+      if (mailfile) {
+        fclose (mailfile);
+        mailfile = NULL;
+      }
     }
   }
   dobattles();
@@ -260,6 +263,7 @@ void update_send_mail()
     mailfile = fopen(mailname, "r");
     if (mailfile) {
       fclose (mailfile);
+      mailfile = NULL;
       sprintf(receiver,"%s of %s",
 	      world.nations[i].leader, world.nations[i].name);
       if (debug >= 2) {
@@ -444,7 +448,10 @@ void reset_armies()
 
       ap = next_ap;
     }
-    if (mailfile) { fclose(mailfile); }
+    if (mailfile) {
+      fclose(mailfile);
+      mailfile = NULL;
+    }
   }
   if (mfile) { fclose(mfile); }
 }
@@ -537,6 +544,7 @@ void take_sectors()
 	    }
 	    if (mailfile) {
 	      fclose(mailfile);
+              mailfile = NULL;
 	    }
 	    if (gets_mail(&world.nations[best->owner])) {
 	      sprintf(mailname, "mail%d", best->owner);
@@ -549,6 +557,7 @@ void take_sectors()
 		      xrel(j,i,world.nations[best->owner].capital),
 		      yrel(j,i,world.nations[best->owner].capital));
 	      fclose(mailfile);
+              mailfile = NULL;
 	    }
 	  }
 	  else if (debug >= 2) printf("They already own that sector!\n");

@@ -1,3 +1,5 @@
+[old -- not needed anymore]
+
 This is a list of machines on which Dominion is known to compile
 cleanly.  We use the gcc -Wall for some architectures and come out
 100% clean, but others (like suns running SunOS 4.1.x) are hopeless

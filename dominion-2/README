@@ -34,7 +34,7 @@ If you get the "DOM" files (shell archive format), uncompress them
 with "gunzip DOM*", and un-bundle them with the Bourne shell.
 
 Send bug reports to:
-	rosalia@insti.physics.sunysb.edu
+	rosalia@galassi.org
 
 Send flames to /dev/tty :-).
 
@@ -43,6 +43,9 @@ Don't forget that this is copylefted free software.  Read the file COPYING.
 
 HOW DO YOU COMPILE DOMINION?
 ----------------------------
+
+[old and unnecessary -- people should read the INSTALL file, and
+conclude with "make new_world"]
 
 Check out the file MACHINES to see which architectures, versions of
 UNIX and compilers are known to work.

@@ -56,12 +56,13 @@ install-data-local:
 	-$(mkinstalldirs) $(libdir)/dominion/mail
 	-$(mkinstalldirs) $(libdir)/dominion/news
 
-man_MANS = dominion.6
+man_MANS = $(srcdir)/dominion.6
 EXTRA_DIST = MACHINES TASKS dominion.tex gm.tex dominion.info gm.info \
-	tabular.sty latexinfo.sty addnews.sh make-new-world.sh $(DATA)
+	tabular.sty latexinfo.sty addnews.sh make-new-world.sh $(DATA) \
+	$(man_MANS) dominion.spec
 
 #CFLAGS = -DVERSION=\"$(VERSION)\" -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
-CFLAGS = -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
+AM_CFLAGS = -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
 
 gm.info: gm.tex
 	echo "You cannot make gm.info from this Makefile"

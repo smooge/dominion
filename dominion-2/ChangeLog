@@ -1,3 +1,76 @@
+2003-06-09  Mark Galassi  <rosalia@galassi.org>
+
+	* autogen.sh: new file for developers to bootstrap the
+	configure/build process.
+
+	* makeworld.c, printmap.c: added a POSIX include.
+
+	* file.c: updated to use gzip instead of compress.  Some day I
+	should use zlib.
+
+	* addnation.c (setup_armies): modification to the combat bonus so
+	that relatively more weight is given to intelligence.
+
+2003-06-03  Mark Galassi  <rosalia@galassi.org>
+
+	* dominion.spec: new file, an RPM spec file for dominion.
+
+	* configure.ac: upped the version to 2.7.1 for this bugfix.
+
+	* update.c: added a mailfile = NULL after fclose(mailfile) to make
+	it more robust against double-closing.
+
+	* README, MACHINES, AUTHORS: minor updates, still very obsolete.
+
+	* configure.in: deleted.
+
+	* configure.ac: renamed from configure.in, and made to work with
+	newer versions of automake/autoconf.  Upped the version to 2.7.
+
+	* Makefile.am (EXTRA_DIST): added the manual page, and did a few
+	things to make it work with modern versions of automake.
+
+1997-06-14  Prydain <prydain>
+
+	* mag_*: rebalancing of magic orders.
+
+	* army_types: improved bonus on crossbowmen to reflect higher tech
+	level.
+
+	* races: rebalancing of races.
+
+	* spirit_types: rebalancing of spirit types.
+
+1997-05-22  Prydain <prydain>
+
+	* maglib.c: revision of magical formulae.
+
+	* techno.c: revision of formulae.
+
+	* armylib.c: fixed some bugs to make armies
+	patrol/intercept/garrison only if they are not in transport.
+
+	* cn.c, cn.h, cnlib.c: updates to the CN code.
+
+	* cns, cns.small: rebalancing of the CNs.
+
+1997-05-22  Bernie <bernie>
+
+	* battle.c: updates to the intercept code.
+
+	* menus.c, proto.h, spells.c: small changes to window sizes and
+	hanging spell display
+
+	* nation.c: set the combat_bonus.
+
+1997-05-15  Prydain <prydain>
+
+	* army_types: Balanced the Race and Magic orders, Aded troop type
+	Skeletons for Necromancy which lost them as a a spirit, Still need
+	to do mods to help files Unity and Insect should be more balanced
+	now with the rest of the orders and several such as Diana and Aule
+	were brought up to par with the others.
+
 Tue Jan  7 07:40:43 1997  Mark Galassi  <rosalia@papageno.lanl.gov>
 
 	* dominion.texi: converted manual to texinfo.
