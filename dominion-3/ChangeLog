@@ -1,5 +1,8 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* configure.ac, dominion.spec: upped the version to 2.99+ now that
+	the release is done.
+
 	* comm/comm.c (sock_print): put an int instead of char in a call
 	to va_arg().
 
