@@ -673,19 +673,19 @@ void take_capital(Snation *np1, Snation *np2, FILE *mfile)
 
   /* deplete nation */
   fprintf(sacker, "\nSacked capital of %s.  Gained:\n", np1->name);
-  fprintf(sacker, "\t%s\n\n", contents(max(np1->money/2, 0),
-				       max(np1->metal/2, 0),
-				       max(np1->jewels/2, 0),
-				       max(np1->food/2, 0), 0, -1, NULL, 0));
+  fprintf(sacker, "\t%s\n\n", contents(dom_max_int(np1->money/2, 0),
+				       dom_max_int(np1->metal/2, 0),
+				       dom_max_int(np1->jewels/2, 0),
+				       dom_max_int(np1->food/2, 0), 0, -1, NULL, 0));
   fclose (sacker);
 
-  np2->money += max(np1->money/2, 0); /* don't acquire debts */
+  np2->money += dom_max_int(np1->money/2, 0); /* don't acquire debts */
   np1->money = np1->money/2;
-  np2->jewels += max(np1->jewels/2, 0);
+  np2->jewels += dom_max_int(np1->jewels/2, 0);
   np1->jewels = np1->jewels/2;
-  np2->metal += max(np1->metal/2, 0);
+  np2->metal += dom_max_int(np1->metal/2, 0);
   np1->metal = np1->metal/2;
-  np2->food += max(np1->food/2, 0);
+  np2->food += dom_max_int(np1->food/2, 0);
   np1->food =np1->food/2;				      
 }
 
@@ -757,8 +757,8 @@ void movepeople(Snation *np, int a, int b, int x, int y)
   int p1, p2, moved, des1, des2;
 
   if ((a != x || b != y) && world.map[x][y].owner == world.map[a][b].owner) {
-/*    des1 = max(0,sect_desire(np, a, b));
-    des2 = max(0,sect_desire(np, x, y));
+/*    des1 = dom_max_int(0,sect_desire(np, a, b));
+    des2 = dom_max_int(0,sect_desire(np, x, y));
 */
       /* desireability = % of people employed */
     des1 = emp_desire(np, a, b);
@@ -767,7 +767,7 @@ void movepeople(Snation *np, int a, int b, int x, int y)
     p2 = world.map[x][y].n_people;
 
     moved = (p1*(100-des1))/400 - (p2*(100-des2))/400;
-    moved = min(moved, p1);
+    moved = dom_min_int(moved, p1);
       /* hold it!! we cannot move people underwater without bubbles */
     if (!good_altitude(&world.map[a][b], np)
 	|| !good_altitude(&world.map[x][y], np)) {
@@ -1325,8 +1325,9 @@ void move_people_free(Snation *np)
           if (world.map[xx][yy].n_people + work_data[xx][yy].moved > 0)
           {
 /* Then we move as many as we can, up to as many as we need */
-            moving = min(world.map[xx][yy].n_people + work_data[xx][yy].moved,
-                         -1 * world.map[x][y].n_people);
+            moving = dom_min_int(world.map[xx][yy].n_people
+				 + work_data[xx][yy].moved,
+				 -1 * world.map[x][y].n_people);
             world.map[xx][yy].n_people -= moving;
             world.map[x][y].n_people += moving;
 	  }
@@ -1410,8 +1411,9 @@ void move_the_people(Snation *np)
           if (world.map[xx][yy].n_people + work_data[xx][yy].moved > 0)
           {
 /* Then we move as many as we can, up to as many as we need */
-            moving = min(world.map[xx][yy].n_people + work_data[xx][yy].moved,
-                         -1 * world.map[x][y].n_people);
+            moving = dom_min_int(world.map[xx][yy].n_people
+				 + work_data[xx][yy].moved,
+				 -1 * world.map[x][y].n_people);
             world.map[xx][yy].n_people -= moving;
             world.map[x][y].n_people += moving;
 	  }

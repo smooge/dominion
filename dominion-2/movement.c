@@ -96,9 +96,9 @@ int get_army_move_cost(Snation *np, Ssector *sp, Sarmy *ap)
   cost += roads_mc(np, sp, ap);
   cost += diplo_mc(np, sp, ap);
   if (should_stop(np, sp)) {
-    cost = max(cost, ap->mvpts);
+    cost = dom_max_int(cost, ap->mvpts);
   }
-  return max(1, cost);		/* can't be negative */
+  return dom_max_int(1, cost);		/* can't be negative */
 }
 
   /* generic move cost for a given nation on a given
@@ -124,7 +124,7 @@ int get_generic_move_cost(Snation *np, Ssector *sp)
   cost += patrol_mc(np, sp, NULL);
   cost += roads_mc(np, sp, NULL);
   cost += diplo_mc(np, sp, NULL);
-  return max(1, cost);		/* can't be negative */
+  return dom_max_int(1, cost);		/* can't be negative */
 }
 
   /* here follow a bunch of routines that give the

@@ -27,6 +27,7 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/wait.h>
+#include <unistd.h>
 
 extern Sworld world;
 extern Suser user;

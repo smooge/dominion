@@ -24,6 +24,10 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+
+int dom_max_int(int a, int b);
+int dom_min_int(int a, int b);
+
 /* Figuring in current expenditure stuff; notice that we first
    divide by 100.0 before we multiply, to avoid overflows.
  */

@@ -91,7 +91,7 @@ char nations_report()
   }
     /* figure out which nations to show */
   first_shown = 1;
-  n_shown = min(world.n_nations, LINES-10);
+  n_shown = dom_min_int(world.n_nations, LINES-10);
   while (!done) {
     strcpy(help_tag, "Nations Report");
     for (i = 0; i < n_shown && i+first_shown < world.n_nations; ++i) {

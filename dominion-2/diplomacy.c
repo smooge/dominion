@@ -89,7 +89,7 @@ char show_to_screen(dm, initial_dm, nation)
   werase(dipw);
   touchwin(dipw);
   first_shown = 1;
-  n_shown = min(world.n_nations, LINES-9);
+  n_shown = dom_min_int(world.n_nations, LINES-9);
   while (!done) {
     wmove(dipw, 0, COLS/2-13);
     wstandout(dipw);

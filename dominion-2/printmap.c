@@ -28,6 +28,7 @@
 /* #include <signal.h> */
 #include <math.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void dom_print_intro();
 void get_user();
@@ -73,7 +74,7 @@ int main(int argc, char *argv[])
   int map_size, visibility, c, ascii=0;
   int type1, type2, mark1, mark2;
   extern char *optarg;
-  extern int optind;
+/*   extern int optind; */
 
   /* rel_center vars are map center coords relative to your capital */
   /* abs_center is the map center in absolute coordinates.  Secret! */

@@ -23,6 +23,7 @@
 
 #include <stdio.h>
 #include <errno.h>
+#include <unistd.h>
 
 #ifdef AMIGA
 # include <exec/types.h>

@@ -26,6 +26,7 @@
 #include <ctype.h>
 #include <signal.h>
 #include <time.h>
+#include <unistd.h>
 
 #include "dominion.h"
 #include "cur_stuff.h"
@@ -475,7 +476,7 @@ int setup_capital(Snation *np)
   distance = 7;
 
   while (x < 0) {
-    distance = max(1, --distance);
+    distance = dom_max_int(1, --distance);
     for (i = 0; i < 10; i++) {
       do {
 	  /* keep trying random sectors as long

@@ -1,6 +1,6 @@
 dnl configure.in script for dominion
 dnl Process this file with autoconf to produce a configure script.
-AC_INIT(addnation.c)
+AC_INIT(Makefile.am)
 AM_INIT_AUTOMAKE(dominion, 2.8+)
 
 dnl AM_MAINTAINER_MODE
@@ -21,14 +21,15 @@ dnl Checks for programs.
 AC_PROG_CC
 AC_PROG_MAKE_SET
 
-AC_CONFIG_HEADERS([config.h])
+AM_CONFIG_HEADER(config.h)
+dnl AC_CONFIG_HEADERS(config.h)
 
 dnl AC_DEFINE_UNQUOTED(PREFIX, "${prefix}")
 dnl AC_DEFINE_UNQUOTED(INFO_PATH, "${prefix}/info")
 dnl AC_DEFINE_UNQUOTED(INFO_INTRO, "${prefix}/lib/dominion/doc/info_intro")
 dnl AC_DEFINE_UNQUOTED(VERSION, "$VERSION")
 
-AM_PROG_INSTALL
+dnl AM_PROG_INSTALL
 
 dnl Now I see what mail programs and editors are available
 AC_CHECK_PROGS(MAIL_PROG, Mail mailx elm pine)

@@ -371,7 +371,7 @@ void initiate_mage(Suser *up, WINDOW *w)
     statline(s, "initiate");
     move(LINES-1,strlen (s));
   }
-  if ((wget_name(w, name)) == NULL) {
+  if ((wget_name(w, name)) == 0) {
     strcpy(name, def_name);
   }
     /* if we got this far, it means that the initiation is valid */

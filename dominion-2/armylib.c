@@ -228,8 +228,7 @@ void delete_army_nation(Snation *np, Sarmy *ap)
     /* see if the army to be deleted is the head of the list */
   if ((alist->owner == ap->owner) && (alist->id == ap->id)) {
       /* in this special case, copy the second army to
-	 the first, then free up the second.
-       */
+	 the first, then free up the second. */
     tmp = alist->next;		/* the next one must be saved for freeing */
     if (alist->next != NULL) {
       *alist = *(alist->next);

@@ -487,15 +487,19 @@ void do_cn_merge(Snation *np)
   }
 
   for(ap = np->armies ;ap ;ap = ap->next){	/* for all cns armies */
+    printf("%s -- 0x%08lx\n", np->name, (unsigned long) ap);
+    printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
     i = max (opt_army_size * np->cn_params->merge_size_pct / 100,
 	     OCCUPYING_SOLDIERS);
+    printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
     if((ap->n_soldiers >= i) &&
 	(!atwar || (ap->n_soldiers * (ap->sp_bonus + 100) / 100 >= i)))
       continue;					/* skip loop if army ok. */
-    if((ap->status == A_PATROL) &&
-	(ap->n_soldiers >= min(OCCUPYING_SOLDIERS,
-			       i * np->cn_params->pat_size_pct / 100)))
+    if ((ap->status == A_PATROL) &&
+	(ap->n_soldiers >= dom_min_int(OCCUPYING_SOLDIERS,
+			       i * np->cn_params->pat_size_pct / 100))) {
       continue;					/* skip loop if army ok. */
+    }
     if(is_mage(ap))
       continue;
     bestarmy = 0;
@@ -529,9 +533,10 @@ void do_cn_merge(Snation *np)
     }		/* for x */
 
   /* now move the army to the correct location and merge.  */
-    if(bestarmy){
-      if (debug >= 2)
+    if (bestarmy && (bestarmy->id != ap->id)){
+      if (debug >= 2) {
         printf("cn army %d merges with %d.\n",ap->id,bestarmy->id);
+      }
       args[1].data.num = ap->id;
       alist = world.map[(*wrapx)(x,y)][(*wrapy)(x,y)].alist;
       args[2].data.num = (*wrapx)(finalpos.x,finalpos.y);
@@ -540,8 +545,12 @@ void do_cn_merge(Snation *np)
       cmd_amove(np,args);		/* move army to new location */
       args[1].data.num = ap->id;
       args[2].data.num = bestarmy->id;
+      printf("%s -- 0x%08lx about to cmd_amerge\n", np->name, (unsigned long) ap);
+      printf("%s -- 0x%08lx  %d about to cmd_amerge\n", np->name, (unsigned long) ap, ap->id);
       cmd_amerge(np,args);
     }
+    printf("%s -- 0x%08lx end of ap loop\n", np->name, (unsigned long) ap);
+    printf("%s -- 0x%08lx  %d end of ap loop\n", np->name, (unsigned long) ap, ap->id);
   }		/* for ap */
 }
 
@@ -575,7 +584,7 @@ void do_cn_split(Snation *np)
       if (!atwar)
 	patrol_size = OCCUPYING_SOLDIERS/2;
       else
-	patrol_size = max(OCCUPYING_SOLDIERS/2, 
+	patrol_size = dom_max_int(OCCUPYING_SOLDIERS/2, 
 			opt_army_size * np->cn_params->pat_size_pct / 100);
       if ((ap->n_soldiers < patrol_size * 2) || is_spirit(ap))
         continue;				/* skip loop if small army */

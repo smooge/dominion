@@ -23,11 +23,13 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdio.h>
+#include <unistd.h>
+
 #include "dominion.h"
 #include "misc.h"
 #include "army.h"
 
-#include <stdio.h>
 
 /* army and spirit types */
 extern struct army_type *army_types;

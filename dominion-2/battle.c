@@ -608,8 +608,8 @@ int old_calc_casualty(army1, army2)
 
   /* Determine which army is larger. */
 
-  larger_army = max(army1, army2);
-  smaller_army = min(army1, army2);
+  larger_army = dom_max_int(army1, army2);
+  smaller_army = dom_min_int(army1, army2);
 
   /* Calculate forces and army difference. */
 
@@ -625,7 +625,7 @@ int old_calc_casualty(army1, army2)
   smaller_casualties = (int) ( (float) larger_force / (float) smaller_force *
 			       (float) larger_casualties );
 
-  if (max(army1, army2) == army1) {
+  if (dom_max_int(army1, army2) == army1) {
     return larger_casualties;
   } else {
     return smaller_casualties;
@@ -649,8 +649,8 @@ int calc_casualty(int army1, int army2, double death_ratio)
 
   /* Determine which army is larger. */
 
-  larger_army = max(army1, army2);
-  smaller_army = min(army1, army2);
+  larger_army = dom_max_int(army1, army2);
+  smaller_army = dom_min_int(army1, army2);
 
 /* 
   Calculate the ratio of forces lost, related to the sqare of the
@@ -658,7 +658,7 @@ int calc_casualty(int army1, int army2, double death_ratio)
 */
    
   casualty_ratio = (double)smaller_army/(double)larger_army;
-  if ((casualty_ratio < death_ratio) && (max(army1,army2) == army2)) {
+  if ((casualty_ratio < death_ratio) && (dom_max_int(army1,army2) == army2)) {
   /* If it's an automatic victory situation */
     return smaller_army;
   }
@@ -726,7 +726,7 @@ int calc_casualty(int army1, int army2, double death_ratio)
   smaller_casualties += extra_small;
   larger_casualties += extra_large;
 
-  if (max(army1, army2) == army1) {
+  if (dom_max_int(army1, army2) == army1) {
     return larger_casualties;
   } else {
     return smaller_casualties;
@@ -996,8 +996,9 @@ void extract_losses(struct army_info *head, Ssector *sp)
     ap = get_army(np, list->armyid->id);
     if (ap && is_uncontrolled(ap)) { continue; }
     if (ap && is_vampire(ap)) {
-      revived = min((int)(total_nonvamp * VAMPIRE_FRACT), 3 * ap->n_soldiers);
-      revived = min(revived, total_nonvamp / n_vampires);
+      revived = dom_min_int((int)(total_nonvamp * VAMPIRE_FRACT),
+			    3 * ap->n_soldiers);
+      revived = dom_min_int(revived, total_nonvamp / n_vampires);
       sprintf(fname, "mail%d", ap->owner);
       fp = fopen(fname, "a");
       if (!fp) {

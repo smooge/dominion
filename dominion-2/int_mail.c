@@ -23,6 +23,7 @@
  */
 
 #include <stdio.h>
+#include <unistd.h>
 #ifdef AMIGA
 # include <exec/types.h>
 #else
@@ -225,7 +226,7 @@ void put_mesg_to_file(struct message_body *mbody)
 {
   FILE *fp, *fopen();
   char fname[PATHLEN];
-  extern int ruid, euid;
+  extern int ruid;
   int child;
 #ifdef BSD
  extern char current_dir[];

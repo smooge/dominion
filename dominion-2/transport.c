@@ -25,6 +25,7 @@
 #include "misc.h"
 #include <stdio.h>
 #include <math.h>
+#include <unistd.h>
 
 #include "army.h"
 #include "cur_stuff.h"

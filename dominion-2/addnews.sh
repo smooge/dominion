@@ -24,7 +24,9 @@ case $# in
 2)
 	echo 'Adding  newsgroups' ;;
 *)
-	echo 'Problem in calling addnews' 1>&2 ; exit 2;;
+	echo 'Usage: addnews.sh directory group_db' 1>&2
+	echo ' (example: addnews.sh /usr/local/lib/news groups' 1>&2
+        exit 2 ;;
 esac
 
 DIR=$1

@@ -496,8 +496,8 @@ void root_destroy_nation(Snation *np)
   }
     ** set the new value and make sure we don't overflow **
   np->cn_agg = aggr;
-  np->cn_agg = min(np->cn_agg, 100);
-  np->cn_agg = max(np->cn_agg, 0);
+  np->cn_agg = dom_min_int(np->cn_agg, 100);
+  np->cn_agg = dom_max_int(np->cn_agg, 0);
   sprintf(s, "CN_PARAM:%d:%d:%d:%d\n", np->id, np->cn_agg,
 	  np->cn_exp, np->cn_iso);
   gen_exec(s);

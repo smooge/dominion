@@ -45,8 +45,9 @@
 #include "dominion.h"
 #include "misc.h"
 #include <stdio.h>
-/* #include <sys/types.h> */
-/* #include <time.h> */
+#include <sys/types.h>
+#include <time.h>
+#include <unistd.h>
 
 extern Sworld world;
 extern int (*wrapx)(), (*wrapy)();
@@ -441,7 +442,7 @@ int diplo_is_locked()
 /* Returns the effective status 'tween the two nations (lowest) */
 int effective_status(Sdiplo **dm, int id1, int id2)
 {
-  return (min(dm[id1][id2].status, dm[id2][id1].status));
+  return (dom_min_int(dm[id1][id2].status, dm[id2][id1].status));
 }
 
 /* Are the two nations allied? */

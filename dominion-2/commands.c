@@ -23,6 +23,7 @@
 
 #include <stdio.h>
 #include <math.h>
+#include <unistd.h>
 
 #include "dominion.h"
 #include "misc.h"

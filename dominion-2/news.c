@@ -27,6 +27,7 @@
 #  include <sys/types.h>
 #endif
 #include <time.h>
+#include <unistd.h>
 
 #include "dominion.h"
 #include "news.h"

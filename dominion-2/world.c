@@ -184,9 +184,9 @@ int sect_desire(Snation *np, int x, int y)
   climate_d = abs(world.map[x][y].climate - np->race.pref_climate);
   altitude_d = abs(world.map[x][y].altitude - np->race.pref_alt);
 
-  total_d  = max(0,230-(terrain_d*terrain_d)*10);
-  total_d += max(0,250-(climate_d*climate_d)*10);
-  total_d += max(0,250-(altitude_d*altitude_d)*20);
+  total_d  = dom_max_int(0,230-(terrain_d*terrain_d)*10);
+  total_d += dom_max_int(0,250-(climate_d*climate_d)*10);
+  total_d += dom_max_int(0,250-(altitude_d*altitude_d)*20);
   if (user.id == world.map[x][y].owner)
   {
     switch (world.map[x][y].designation)

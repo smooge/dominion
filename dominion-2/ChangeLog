@@ -1,10 +1,12 @@
+2005-01-31  Mark Galassi  <mark@galassi.org>
+
+	* *.c: lots of cleanup to make it compile cleanly (almost) with
+	-Wall.
+
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
-	* configure.ac, dominion.spec: upped the version to 2.8+ after the
-	release.
-
-	* mail.c: included errno.h -- this makes it build correctly on
-	CygWin.
+	* update.c, cn.c, cnlib.c: fixed some bugs to the CN merging --
+	lists were not properly handled during CN army merge.
 
 2003-06-09  Mark Galassi  <rosalia@galassi.org>
 
