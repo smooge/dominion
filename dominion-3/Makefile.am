@@ -6,4 +6,6 @@ server_SOURCES = server.c
 
 client_SOURCES = client.c
 
+noinst_HEADERS = dom_net.h
+
 info_TEXINFOS = dom3-design.texi
