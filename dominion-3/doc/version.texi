@@ -1,4 +1,0 @@
-@set UPDATED 13 March 1998
-@set UPDATED-MONTH March 1998
-@set EDITION 2.99+
-@set VERSION 2.99+
