@@ -55,7 +55,7 @@ install-data-local:
 
 man_MANS = dominion.6
 EXTRA_DIST = MACHINES TASKS dominion.tex gm.tex dominion.info gm.info \
-	tabular.sty latexinfo.sty addnews.sh make-new-world.sh
+	tabular.sty latexinfo.sty addnews.sh make-new-world.sh $(DATA)
 
 #CFLAGS = -DVERSION=\"$(VERSION)\" -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
 CFLAGS = -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
