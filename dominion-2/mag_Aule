@@ -14,8 +14,8 @@ EXEC:CMINE:10
 EXEC:NEW_CONSTRUCT:Refinery
 EXEC:CMAX_FORT:20
 #
-summon_gargoyle 40 7
-summon_mole 50 15
+summon_gargoyle 50 15
+summon_mole 40 7
 summon_dust_devil 150 27
 summon_umber_hulk 250 35
 summon_xorn 400 47
