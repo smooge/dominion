@@ -7,7 +7,8 @@ import sys
 
 # set some global variables, until I learn better how to do
 # this in python (maybe via modules)
-game_host = 'sarastro.lanl.gov'
+#game_host = 'sarastro.lanl.gov'
+game_host = 'unive.physics.sunysb.edu'
 game_port = 4430
 sock = None
 
@@ -238,16 +239,16 @@ def prepare_widgets():
     arrow_frame.pack(side=BOTTOM)
 #    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Up',
 #    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Left',
-    Button(arrow_frame, text='DOWN',
-	   command=down).pack(side=BOTTOM)
 #    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Right',
 #    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Down',
-    Button(arrow_frame, text='UP',
-	   command=up).pack(side=TOP)
-    Button(arrow_frame, text='LEFT',
+    Button(sect_frame, bitmap="@/usr/X11R6/include/X11/bitmaps/Up",
+	   command=up).pack(side=BOTTOM)
+    Button(arrow_frame, bitmap="@/usr/X11R6/include/X11/bitmaps/Left",
 	   command=left).pack(side=LEFT)
-    Button(arrow_frame, text='RIGHT',
-	   command=right).pack(side=RIGHT)
+    Button(arrow_frame, bitmap="@/usr/X11R6/include/X11/bitmaps/Down",
+	   command=down).pack(side=LEFT)
+    Button(arrow_frame, bitmap="@/usr/X11R6/include/X11/bitmaps/Right",
+	   command=right).pack(side=LEFT)
 
     bot_frame = Frame(mid_bot_frame)
     bot_frame.pack(side=BOTTOM)
