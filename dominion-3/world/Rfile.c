@@ -77,7 +77,15 @@ int read_int_ascii(FILE *fp)
 {
   int x;
 
-  fscanf(fp, "%d", &x);
+  fscanf(fp, "%d\n", &x);
+  return x;
+}
+
+int read_int_binary(FILE *fp)
+{
+  int x;
+
+  fread(&x, sizeof(x), 1, fp);
   if (sizeof(x) == sizeof(long)) {
     return ntohl(x);
   } else if (sizeof(x) == sizeof(long)) {
@@ -87,18 +95,10 @@ int read_int_ascii(FILE *fp)
   }
 }
 
-int read_int_binary(FILE *fp)
-{
-  int x;
-
-  fread(&x, sizeof(x), 1, fp);
-  return x;
-}
-
 void read_string_ascii(FILE *fp, char **sp)
 {
   char tmp_str[NAME_LEN];	/* assume it will never be more than so long */
-  fscanf(fp, "%s", tmp_str);
+  fscanf(fp, "%s\n", tmp_str);
   *sp = (char *) malloc(strlen(tmp_str)+1);
   strcpy(*sp, tmp_str);
 }
