@@ -132,10 +132,8 @@ on how Dominion-3 should look.
 
 Dominion should run nicely on any UNIX platform.
 
-You can obtain Dominion from the anonymous ftp site
-@url{ftp://max.physics.sunysb.edu/pub/} (this ftp server is temporarily
-down for security reasons; ask me if you want me to mail you the
-dominion-3 tarball).
+You can obtain Dominion from the GNU project hosting site
+@url{http://savannah.gnu.org/projects/dominion/}
 
 You can then follow instructions in the INSTALL file, which will
 basically tell you that to install the game and data files you run:
