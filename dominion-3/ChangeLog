@@ -1,5 +1,8 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* comm/comm.c (sock_print): put an int instead of char in a call
+	to va_arg().
+
 	* configure.ac, dominion.spec: now that a "make distcheck" works
 	well, I set version to 2.99 for tagging of the repository and an
 	initial skeleton release.

@@ -34,7 +34,7 @@ void sock_print(int sock, char *fmt, ...)
       sprintf(buf, "%d", d);
       break;
     case 'c':
-      c = va_arg(ap, char);
+      c = va_arg(ap, int);
       sprintf(buf, "%c", c);
       break;
     default:
