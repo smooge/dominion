@@ -148,6 +148,7 @@ void do_server_session(int msgsock, struct sockaddr_in sa)
 	     ", on port ", ntohs(sa.sin_port), "\n");
   sock_print_str(msgsock,
 		 "# type HELP for a list of possible commands\n");
+  sock_print_str(msgsock, "OK\n");
   /* 	sprintf(welcome_message, */
   /* 		"# %s - dominion server, version %s, starting on port %d\n", */
   /* 		hostname, "3.0-interim", ntohs(sa.sin_port)); */
