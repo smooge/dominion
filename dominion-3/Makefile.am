@@ -2,10 +2,10 @@
 
 bin_PROGRAMS = server client
 
-server_SOURCES = server.c
+server_SOURCES = server.c parselib.c commlib.c
 
-client_SOURCES = client.c
+client_SOURCES = client.c commlib.c
 
-noinst_HEADERS = dom_net.h
+noinst_HEADERS = dom_net.h user.h
 
 info_TEXINFOS = dom3-design.texi
