@@ -35,16 +35,31 @@ extern Suser user;
 /* this routine calculates the new tech_skill for a nation */
 int new_tech_skill(Snation *np)
 {
-  int increase;
+  int increase,monpt,metpt;
 
+  monpt = (int) (sqrt(1.0 * (calc_revenue(np)*np->tech_r_d/100.0 +
+	    np->money * np->cur_tech_r_d / 100))
+	    * TECH_MONEY_FACTOR) ;
+  metpt = (int) (pow((double)(calc_metal (np) * (np->tech_r_d_metal / 100.0) 
+	    + np->metal * np->cur_tech_r_d_metal / 100), METAL_TECH_POWER) 
+            * TECH_METAL_FACTOR);
+  if ( monpt < 0 )
+    monpt = 0;
+  if ( metpt < 0 )
+    metpt = 0;
+  increase = (int) (((np->race.intel+univ_intel(np))/100.0)*
+		    (monpt+metpt));
+
+/*
   increase =
     (int) (((np->race.intel + univ_intel(np)) / 100.0) *
 	   (sqrt(1.0 * (calc_revenue(np)*np->tech_r_d/100.0 +
 			np->money * np->cur_tech_r_d / 100))
-	    * TECH_MONEY_FACTOR +  pow((double)(calc_metal (np) *
-             (np->tech_r_d_metal / 100.0) + np->metal * 
-              np->cur_tech_r_d_metal / 100),METAL_TECH_POWER) 
+	    * TECH_MONEY_FACTOR 
+      +  pow((double)(calc_metal (np) * (np->tech_r_d_metal / 100.0) 
+      + np->metal * np->cur_tech_r_d_metal / 100), METAL_TECH_POWER) 
                * TECH_METAL_FACTOR));
+*/
   return np->tech_skill + increase;
 }
 

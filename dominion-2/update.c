@@ -206,6 +206,7 @@ int main(int argc, char *argv[])
       if (np->cn_flag) {
 	cn_moves(np);		/* MDF: Put debug stuff here */
       }
+
       dotechno(np, mailfile);
       dospy(np, mailfile);
       domagic(np, mailfile);
@@ -1352,6 +1353,8 @@ void fill_work_data(Snation *np)
     y = curr_pt->pt.y;
     sp = &(world.map[curr_pt->pt.x][curr_pt->pt.y]);
     work_data[x][y].des = get_max_employed(sp);
+    if (sp->designation == D_NODESIG)
+      work_data[x][y].des = 0.0;
 /* the adj holds the number of jobs available in that sector */
     work_data[x][y].adj = work_data[x][y].des - world.map[x][y].n_people;
     desire = (double)sect_desire(np,x,y);

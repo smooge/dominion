@@ -263,7 +263,7 @@ int exec_spell(Sspell *spellp, WINDOW *w);
 int free_army_id(Snation *np);
 void aflag_set(Sarmy *ap, int flag);
 void zoom_on_h_spell(Sh_spell *h_list, WINDOW *sw);
-void zoom_del_h_spell(Sh_spell *h_list, WINDOW *sw);
+void zoom_del_h_spell(Sh_spell *h_list, WINDOW *sw, Suser *up);
 void fix_sector_line(char line[], char s[]);
 void increase_diplo(Sdiplo **dm_old, Sdiplo **dm_new, int n, Snation *np);
 void free_diplo(Sdiplo **dm, int n);

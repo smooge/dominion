@@ -336,7 +336,7 @@ void setup_armies(Snation *np)
   }
   np->n_armies = 10;
     /* figure out bonuses; crude formula for now */
-  np->combat_bonus = np->race.strength/4 + np->race.intel/12;
+  np->combat_bonus = np->race.strength/2.5 + np->race.intel/12;
   np->spy = 0;
   np->secrecy = 0;
 }
@@ -924,13 +924,11 @@ void add_special_mag(Snation *np, char mag_ord[])
   strcpy(fname, MAG_PREFIX);
   strcat(fname, mag_ord);
   if ((magfp = fopen(fname, "r")) == NULL) {
-    fprintf(stderr,"Error: open file %s\n", fname);
     clean_exit();
     exit(1);
   }
   sprintf(fname, "exec/exec%d", np->id);
   if ((execfp = fopen(fname, "a")) == NULL) {
-    fprintf(stderr,"Error: open file %s\n", fname);
     clean_exit();
     exit(1);
   }

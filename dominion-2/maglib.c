@@ -127,15 +127,30 @@ void domagic(Snation *np, FILE *mailfile)
 /* this routine calculates the new mag_skill for a nation */
 int new_mag_skill(Snation *np)
 {
-  int increase;
+  int increase,monpt,jewpt;
+  
+  monpt = (int) (sqrt(1.0 * (calc_revenue (np) * np->mag_r_d/100.0
+	   + np->cur_mag_r_d * np->money/100.0)) * MAG_MONEY_FACTOR);
 
-  increase = (int) 
+  jewpt = (int) (pow((double)(calc_jewels (np) * np->mag_r_d_jewels / 100.0 +
+	 np->jewels * np->cur_mag_r_d_jewels / 100.0),JEWEL_MAG_POWER)
+         * (MAG_JEWEL_FACTOR * 10));
+  if ( monpt < 0 )
+    monpt = 0;
+  if ( jewpt < 0 )
+    jewpt = 0;
+  increase = (int) (((np->race.mag_apt + priestliness(np))/100.0)*
+		 (monpt+jewpt));
+
+/*  increase = (int) 
     ((np->race.mag_apt + priestliness(np)) / 100.0 *
      (sqrt(1.0 * (calc_revenue (np) * np->mag_r_d/100.0
 	   + np->cur_mag_r_d * np->money/100.0)) * MAG_MONEY_FACTOR
       + pow((double)(calc_jewels (np) * np->mag_r_d_jewels / 100.0 +
 	 np->jewels * np->cur_mag_r_d_jewels / 100.0),JEWEL_MAG_POWER)
-         * (MAG_JEWEL_FACTOR * 10))); /* 10 * the number of spell pts */
+         * (MAG_JEWEL_FACTOR * 10))); 
+*/
+/* 10 * the number of spell pts */
   return np->mag_skill + increase;
 }
 
@@ -146,11 +161,17 @@ int gen_spell_pts(Snation *np)
 
   new_pts = calc_jewels (np) * (np->mag_r_d_jewels / 100.0);
   new_pts += (np->jewels * np->cur_mag_r_d_jewels) / 100.0;
-  new_pts = pow(new_pts,JEWEL_MAG_POWER);
-  new_pts *= (np->race.mag_apt + priestliness (np)) / 100.0;
-  new_pts *= MAG_JEWEL_FACTOR;
-  new_pts *= 10; /* Magnification Factor */
-
+  if ( new_pts <= 0 )
+    {
+      new_pts = 0;
+    }
+  else
+    {
+     new_pts = pow(new_pts,JEWEL_MAG_POWER);
+     new_pts *= (np->race.mag_apt + priestliness (np)) / 100.0;
+     new_pts *= MAG_JEWEL_FACTOR;
+     new_pts *= 10; /* Magnification Factor */
+    }
   return (int)new_pts;
 }
 

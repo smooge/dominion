@@ -536,6 +536,7 @@ void cmd_cstrength(Snation *np, struct argument args[])
   if ((np->race.strength += args[1].data.num) < 1) {
     np->race.strength = 1;
   }
+    np->combat_bonus += args[1].data.num/2.5;
 }
 
   /* change the number of people in that sector */

@@ -420,7 +420,7 @@ int can_occupy(Sarmy *ap)
 
 int can_patrol(Sarmy *ap)
 {
-  if (ap->n_soldiers >= OCCUPYING_SOLDIERS/2) {
+  if (ap->n_soldiers >= OCCUPYING_SOLDIERS/2 && !is_in_transport(ap)) {
     return 1;
   } else {
     return 0;
@@ -429,7 +429,7 @@ int can_patrol(Sarmy *ap)
 
 int can_intercept(Sarmy *ap)
 {
-  if (ap->n_soldiers >= OCCUPYING_SOLDIERS/2) {
+  if (ap->n_soldiers >= OCCUPYING_SOLDIERS/2 && !is_in_transport(ap) ) {
     return 1;
   } else {
     return 0;
@@ -438,7 +438,11 @@ int can_intercept(Sarmy *ap)
 
 int can_garrison(Sarmy *ap)
 {
-  return 1;
+  if ( !is_in_transport(ap)) {
+    return 1;
+  } else {
+  return 0;
+  }
 }
 
   /* loads army types from the army types file */
