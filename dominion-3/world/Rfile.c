@@ -73,6 +73,16 @@ void read_sector(FILE *fp, Ssector *sp, int file_format,
   sp->altitude = Rint(fp);
   sp->climate = Rint(fp);
   sp->designation = Rint(fp);
+  sp->soil = Rint(fp);
+  sp->metal = Rint(fp);
+  sp->jewels = Rint(fp);
+  sp->defense = Rint(fp);
+  sp->roads = Rint(fp);
+  sp->owner = Rint(fp);
+  sp->name = (char *) Rint(fp);	/* FIXME: must make this Rptr() */
+  if (sp->name) {
+    Rstring(fp, &(sp->name));
+  }
 }
 
 /* read in all nation structures */

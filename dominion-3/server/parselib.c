@@ -54,12 +54,12 @@ Scmd commands[] = {{"HELP", cmd_help, 0, 0},
 		   {"PASSWORD", cmd_passwd, 1, 0},
 		   {"AUTH?", cmd_auth_p, 0, 0},
 		   {"GET_CURRENT_NATION", cmd_get_current_nation, 0, 0},
-		   {"GET_SECTOR_INFO", cmd_get_sector_info, 2, 0},
 		   {"SET_CLIENT_INFO", cmd_set_client_info, 0, 0},
 		   {"GET_CLIENT_INFO", cmd_get_client_info, 0, 0},
 		   {"GET_WORLD_SIZE", cmd_get_world_size, 0, 0},
 		   {"GET_NATION_LIST", cmd_get_nation_list, 0, 0},
 		   {"GET_POINT_LIST", cmd_get_point_list, 0, 0},
+		   {"GET_SECTOR_INFO", cmd_get_sector_info, 2, 0},
 		   {"GET_LEGAL_MOVES", cmd_get_legal_moves, 1, 0}};
 #define N_CMDS (sizeof(commands)/sizeof(Scmd))
 
@@ -196,11 +196,6 @@ void cmd_get_current_nation(int sock, char *line, Scmd *self)
   sock_newline(sock);
   sock_print_str(sock, "OK\n");
 }
-void cmd_get_sector_info(int sock, char *line, Scmd *self)
-{
-  sock_print_str(sock, "OK\n");
-}
-
 void cmd_set_client_info(int sock, char *line, Scmd *self)
 {
   char rest_of_line[NAMELEN];
@@ -259,6 +254,35 @@ void cmd_get_point_list(int sock, char *line, Scmd *self)
       ptlist = ptlist->next;
     }
   }
+  sock_print_str(sock, "OK\n");
+}
+
+void cmd_get_sector_info(int sock, char *line, Scmd *self)
+{
+  int x, y;
+  char rest_of_line[NAMELEN];
+
+  strcpy(rest_of_line, line + strlen(self->name) + 1);
+  sscanf(rest_of_line, "%d%d", &x, &y);
+  /* FIXME: for now I just return the whole thing with no attention to
+     security; what I should really do is: (1) convert from user's
+     coordinates to absolute coordinates; (2) check how much info the
+     user is really allowed to know. */
+/*   x = 12; */
+/*   y = 13; */
+  sock_print(sock, "sds", "X: ", world.map[x][y].x, "\n");
+  sock_print(sock, "sds", "Y: ", world.map[x][y].y, "\n");
+  sock_print(sock, "sds", "TERRAIN: ", world.map[x][y].terrain, "\n");
+  sock_print(sock, "sds", "ALTITUDE: ", world.map[x][y].altitude, "\n");
+  sock_print(sock, "sds", "CLIMATE: ", world.map[x][y].climate, "\n");
+  sock_print(sock, "sds", "DESIGNATION: ", world.map[x][y].designation, "\n");
+  sock_print(sock, "sds", "SOIL: ", world.map[x][y].soil, "\n");
+  sock_print(sock, "sds", "METAL: ", world.map[x][y].jewels, "\n");
+  sock_print(sock, "sds", "DEFENSE: ", world.map[x][y].defense, "\n");
+  sock_print(sock, "sds", "ROADS: ", world.map[x][y].roads, "\n");
+  sock_print(sock, "sds", "OWNER: ", world.map[x][y].owner, "\n");
+  sock_print(sock, "sds", "N_PEOPLE: ", world.map[x][y].n_people, "\n");
+  sock_print(sock, "sds", "FLAGS: ", world.map[x][y].flags, "\n");
   sock_print_str(sock, "OK\n");
 }
 

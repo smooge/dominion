@@ -42,7 +42,8 @@ void terr_write_world(Sworld *wp, int file_format)
 }
 
 void write_sector(FILE *fp, Ssector sect, int file_format,
-		  void (*Wint)(), void (*Wstring)())
+		  void (*Wint)(FILE *fp, int x),
+		  void (*Wstring)(FILE *fp, char *s))
 {
   Wint(fp, sect.x);
   Wint(fp, sect.y);

@@ -10,12 +10,16 @@ import sys
 #game_host = 'papageno.lanl.gov'
 #game_port = 4430
 sock = None
+
+# current user data
 nation = 'dude, give a nation name!'
 passwd = 'dummy_passwd'
 ptlist = None
+currentX = 0
+currentY = 0
 
 # world parameters
-world_size = [40, 40]
+world_size = [40, 40]			# bogus; server will soon tell us size
 nation_list = []
 
 # constants that refer to how we draw the screen
@@ -25,6 +29,7 @@ map_quantumY = 5
 # window stuff
 main_frame = None
 map_canvas = None
+sect_label = None
 
 sectW_height = 140
 sectW_width = 110
@@ -41,6 +46,13 @@ def draw_map_sect(x, y, color):
     map_canvas.create_rectangle(x*map_quantumX, y*map_quantumY,
 				(x+1)*map_quantumX, (y+1)*map_quantumY,
 				fill=color)
+
+# ask for the sector info and display it
+def represent_sector(x, y):
+    serv_data = serv_send_get("GET_SECTOR_INFO %d %d\n" % (x, y))
+    msg(serv_data)
+    sect_label.configure(text='Sector Info\n' + serv_data)
+    draw_map_sect(x, y, 'red')
 
 def parse_options():
     global nation
@@ -151,6 +163,7 @@ def play():
     get_world_info()
     get_my_nation_info()
     highlight_points()
+    represent_sector(currentX, currentY)
 
 def quit():
     print('Quitting; good bye...')
@@ -161,8 +174,32 @@ def quit():
     main_frame.quit()
     sys.exit(0)
 
+def up():
+    global currentX, currentY
+    currentY = (currentY - 1 + world_size[1]) % world_size[1]
+    represent_sector(currentX, currentY)
+    print currentX, currentY
+
+def down():
+    global currentX, currentY
+    currentY = (currentY + 1) % world_size[1]
+    represent_sector(currentX, currentY)
+    print currentX, currentY
+
+def right():
+    global currentX, currentY
+    currentX = (currentX + 1) % world_size[0]
+    represent_sector(currentX, currentY)
+    print currentX, currentY
+
+def left():
+    global currentX, currentY
+    currentX = (currentX - 1 + world_size[0]) % world_size[0]
+    represent_sector(currentX, currentY)
+    print currentX, currentY
+
 def prepare_widgets():
-    global msg_win, main_frame, map_canvas, sect_canvas
+    global msg_win, main_frame, map_canvas, sect_canvas, sect_label
     main_frame = Frame()
     main_frame.pack()
 
@@ -187,8 +224,30 @@ def prepare_widgets():
     map_canvas = Canvas(mid_frame, width=mapW_height(), height=mapW_width(),
 			relief='raised')
     map_canvas.pack(side=LEFT)
-    sect_canvas = Canvas(mid_frame, width=sectW_width, height=sectW_height)
-    sect_canvas.pack(side=RIGHT)
+
+    # now set up a frame for the sector-related widgets
+    sect_frame = Frame(mid_frame)
+    sect_frame.pack(side=RIGHT)
+    sect_canvas = Canvas(sect_frame, width=sectW_width, height=sectW_height)
+    sect_canvas.pack(side=TOP)
+
+    sect_label = Label(sect_frame)
+    sect_label.pack(side=BOTTOM)
+
+    arrow_frame = Frame(sect_frame)
+    arrow_frame.pack(side=BOTTOM)
+#    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Up',
+#    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Left',
+    Button(arrow_frame, text='DOWN',
+	   command=down).pack(side=BOTTOM)
+#    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Right',
+#    Button(sect_frame, bitmap='/usr/X11R6/include/X11/bitmaps/Down',
+    Button(arrow_frame, text='UP',
+	   command=up).pack(side=TOP)
+    Button(arrow_frame, text='LEFT',
+	   command=left).pack(side=LEFT)
+    Button(arrow_frame, text='RIGHT',
+	   command=right).pack(side=RIGHT)
 
     bot_frame = Frame(mid_bot_frame)
     bot_frame.pack(side=BOTTOM)
@@ -201,21 +260,9 @@ parse_options()
 prepare_widgets()
 
 map_canvas.configure(background='black')
-#map_canvas.create_rectangle(0, 0, 10, 10, fill='green')
-#map_canvas.create_rectangle(0, mapW_width() - 10,
-#			    10, mapW_width(), fill='blue')
-#map_canvas.create_rectangle(mapW_height()-10, 0,
-#			    mapW_height(), 10, fill='yellow')
-#map_canvas.create_rectangle(mapW_height()-10, mapW_width()-10,
-#			    mapW_height(), mapW_width(), fill='orange')
+
 
 sect_canvas.configure(background='orange')
-#sect_canvas.create_rectangle(0, 0, sectW_width, sectW_height, fill='orange')
-#sect_canvas.create_rectangle(0, 0, 10, 10, fill='green')
-#sect_canvas.create_rectangle(0, sectW_height - 10,
-#			     10, sectW_height, fill='blue')
-#sect_canvas.create_rectangle(sectW_width-10, 0,
-#			     sectW_width, 10, fill='yellow')
 #sect_canvas.create_rectangle(sectW_width-10, sectW_height-10,
 #			     sectW_width, sectW_height, fill='red')
 
