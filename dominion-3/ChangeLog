@@ -1,5 +1,7 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* Makefile.am, dominion.spec: added RPM spec file.
+
 	* server/server.c (parse_options): fixed an optrega() invocation
 	typo.
 
