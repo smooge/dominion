@@ -19,13 +19,13 @@ dom_make_SOURCES = makeworld.c file.c misc.c ext.c armylib.c diplolib.c \
 dom_add_SOURCES = addnation.c file.c misc.c ext.c armylib.c diplolib.c \
 	world.c economy.c movement.c bondslib.c cn_params.c
 
-dom_update_SOURCES = update.c file.c misc.c nation.c armylib.c ext.c mail.c \
-	techno.c battle.c diplolib.c world.c maglib.c cn_params.c cn.c \
-	economy.c spelllib.c news.c movement.c cnlib.c bondslib.c
+dom_update_SOURCES = update.c file.c misc.c nation.c armylib.c ext.c \
+	mail.c techno.c battle.c diplolib.c world.c maglib.c cn_params.c \
+	cn.c economy.c spelllib.c news.c movement.c cnlib.c bondslib.c
 
-dom_print_SOURCES = printmap.c file.c misc.c nation.c armylib.c ext.c maglib.c\
-	diplolib.c world.c economy.c movement.c spelllib.c bondslib.c \
-	cn_params.c
+dom_print_SOURCES = printmap.c file.c misc.c nation.c armylib.c ext.c \
+	maglib.c diplolib.c world.c economy.c movement.c spelllib.c \
+	bondslib.c cn_params.c
 
 BUILT_SOURCES = config.h
 
@@ -62,7 +62,7 @@ EXTRA_DIST = MACHINES TASKS dominion.tex gm.tex dominion.info gm.info \
 	$(man_MANS) dominion.spec
 
 #CFLAGS = -DVERSION=\"$(VERSION)\" -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
-AM_CFLAGS = -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
+AM_CFLAGS = -DDEF_LIBDIR=\"$(libdir)/dominion\" -DPREFIX=\"@prefix@\" -g 
 
 gm.info: gm.tex
 	echo "You cannot make gm.info from this Makefile"

@@ -3,7 +3,7 @@ dnl Process this file with autoconf to produce a configure script.
 AC_INIT(addnation.c)
 AM_INIT_AUTOMAKE(dominion, 2.7.1)
 
-AM_MAINTAINER_MODE
+dnl AM_MAINTAINER_MODE
 
 dnl to satisfy Automake:
 dnl AC_ARG_PROGRAM
