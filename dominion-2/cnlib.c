@@ -134,7 +134,7 @@ int tmp_army_better(Sarmy *ap, Sarmy *tmpap, Sarmy *oldap)
 	Fill the desire array with the desireability for each sector on the
 map.  The base desire goes from zero to half the length of the shortest side.
 To find the final desire, the base desire is squared.  The desire for the
-surrounding sectors is modified.  If the base desire is N, then all the
+surrounding sectors is modified.  If the base desireOA is N, then all the
 adjacent sectors have their desireability increased by N-1, the next sectors
 out are increased by N-2, etc.  This will hopefully keep cn's moving in the
 right general direction. (the base desire of owned sectors is 0, unless at war)
@@ -164,6 +164,12 @@ void find_desire(Snation *np, struct desire **des_array)
             des_array[x][y].final *= 2;
 	    }
         }
+      if (world.map[x][y].owner == np->id ) {
+	des_array[x][y].inter = des_array[x][y].patrol 
+	  = world.map[x][y].n_people/25;
+      }
+      else
+	des_array[x][y].inter = des_array[x][y].patrol = 0;
       if(user.visible_sectors[x][y])
         for(i = 1;i < d && add_square(x,y,i,d-i,des_array,np);i++);
       }
