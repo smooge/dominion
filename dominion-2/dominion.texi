@@ -14,9 +14,9 @@
 @c @cropmarks
 @c @end iftex
 
-@dircategory Games -- Dominion
+@dircategory Games
 @direntry
-* dominion: (dominion).                                 Dominion Manual.
+* Dominion: (dominion).                                 Dominion Manual.
 @end direntry
 
 @setchapternewpage on
@@ -91,9 +91,18 @@ by Free Software Foundation.
 @end ifinfo
 
 @menu
-* Overview::
+* Overview::                    
+* Getting and installing Dominion::  
+* Getting started::             
+* The Dominion world::          
+* Diplomacy and war::           
+* Detailed description of commands::  
+* The update::                  
+* Authors::                     
+* Spirit tables::               
 @end menu
 
+@node Overview
 @chapter Overview
 
 @emph{Dominion} is a multi-player world simulation game.  Each player
@@ -138,6 +147,7 @@ a few other things.  You will receive mail informing you of what
 happened to your nation during the update. The time elapsed between
 updates is called a @emph{thon}.
 
+@node Getting and installing Dominion
 @chapter Getting and installing Dominion
 
 Dominion is available by anonymous ftp from
@@ -183,9 +193,22 @@ The gamemaster manual has more information on how the gamemaster can
 run the game.
 
 
+@node Getting started
 @chapter Getting started
 
+@menu
+* Choosing your nation::        
+* The screen display::          
+* Moving around the map::       
+* Moving your armies::          
+* Taking sectors::              
+* Setting up your budget::      
+* Commands::                    
+@end menu
+
+@node Choosing your nation
 @section Choosing your nation
+
 Your nation is added to the game by the @emph{Gamemaster}, or someone
 trusted by the Gamemaster.  You get to choose the @emph{name} of your
 nation, your @emph{leader's name}, your @emph{nation mark}, the
@@ -211,6 +234,7 @@ spells you may cast.  If you are planning on using much magic in
 dominion, this choice should be made very carefully.  The different
 magic orders are described in Section @ref{Magic}.
 
+@node The screen display
 @section The screen display
 
 When you first look at your nation in Dominion, you will see a screen
@@ -241,6 +265,7 @@ The bottom two lines of the screen are the status lines.  These lines
 are used by dominion to display information or status messages,
 or to get input from the player.
 
+@node Moving around the map
 @section Moving around the map
 
 You can move the cursor to another sector on the map using the [h],
@@ -279,7 +304,9 @@ the directions and keys you can use.
 @end example
 
 
+@node Moving your armies
 @section Moving your armies
+
 Armies are manipulated with the [a]rmy menu.  Here are @emph{some} of
 the army commands.  A complete list comes later.
 
@@ -335,7 +362,9 @@ abbreviation for that army type.
 @end table
 
 
+@node Taking sectors
 @section Taking sectors
+
 At the beginning of the game, you should try to take many sectors:
 this gives a safety buffer around your capital, and allows you to look
 for resources in the new occupied lands.  You take sectors by moving
@@ -353,10 +382,9 @@ focus on the specific sector, and then change the designation with the
 [r]edesignate key.  You will be given a menu of possible designations.
 
 To help you choose a designation for the sectors you take, the sector
-window shows you the @emph{soil}, @emph{metal}, and
-@emph{jewels} in that sector.  For example, if the sector has a
-high metal yield, you might want to make a @emph{metal mine} out of
-it.
+window shows you the @emph{soil}, @emph{metal}, and @emph{jewels} in
+that sector.  For example, if the sector has a high metal yield, you
+might want to make a @emph{metal mine} out of it.
 
 Below is an example of a sector window that shows a sector with jewels
 5, metal 0 and soil 6.  The sector belongs to nation Khazad Dum, has
@@ -376,7 +404,9 @@ which are of race (D), Dwarves.
                                 +----------------------+
 @end example
 
+@node Setting up your budget
 @section Setting up your budget
+
 It is important that you set up your budget properly. Do this by
 choosing the [r]eports menu, and then the [b]udget report.  Here
 you choose your tax rate, and the amount of money, metal, and
@@ -398,7 +428,9 @@ resource you are spending, and your predicted resources for next thon.
 The budget report is explained in more detail in Section @ref{Budget
 report}.
 
+@node Commands
 @section Commands
+
 Below is a brief list of dominion commands.  It is actually a copy of
 the reference card available as on-line help in dominion (you access
 this with the [?] key followed by [r]eference).
@@ -417,9 +449,23 @@ Miscellaneous:
     [O]ptions
 @end example
 
+@node The Dominion world
 @chapter The Dominion world
 
+@menu
+* Races::                       
+* Technology::                  
+* Magic::                       
+* Designations::                
+* Economy and natural resources::  
+* Transportation and trade::    
+* Communications::              
+* World Geography::             
+@end menu
+
+@node Races
 @section Races
+
 There are many races available to players in dominion, and each Game
 Master can add new races by modifying the race descriptor file.
 This should not be done lightly however, as the parameters describing
@@ -427,6 +473,13 @@ each new race must be carefully tuned to preserve game balance.
 The races currently available are Elf, Human, Dwarf, Orc, Merfolk,
 Icefolk, Hobbit, Gnome, Harpy, Ogre, Walrus, Algae, and Squid.
 
+@menu
+* Race parameters::             
+* Race Types::                  
+* Land-water interaction::      
+@end menu
+
+@node Race parameters
 @subsection Race parameters
 
 The parameters describing your race are strength, reproduction rate,
@@ -491,10 +544,15 @@ technology.
 Table @ref{Races} below shows the parameters for each race available in
 dominion.
 
-@node tab-races
+@menu
+* Race Types::                  
+@end menu
+
+@node Race Types
 @subsection Race Types
 
-@multitable @columnfractions .20 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04
+@c @multitable @columnfractions .20 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04 .04
+@multitable {xxxxxxxxxx} {Str} {Rep} {Mort} {Intel} {Spdxx} {Stl} {Alt} {Veg} {Temp} {Mag} {Farm} {Mine}
 @item Race     @tab Str @tab Rep @tab Mort @tab Intel @tab Spd @tab Stl @tab Alt @tab Veg @tab Temp @tab Mag @tab Farm @tab Mine
 @item Human    @tab  80 @tab  11 @tab    8 @tab    50 @tab  65 @tab   4 @tab   2 @tab   3 @tab    7 @tab  30 @tab    0 @tab    0
 @item Elf      @tab  70 @tab   8 @tab    5 @tab    70 @tab  80 @tab   8 @tab   2 @tab   5 @tab    7 @tab  55 @tab   10 @tab  -15
@@ -515,7 +573,9 @@ dominion.
 @c \end{table}
 @c \end{same}
 
+@node Land-water interaction
 @subsection Land-water interaction
+
 For the most part, land races operate on land and water races in the
 water.  However, each can extend its influence to the other side of the
 sea level in various ways.  Some armies have special flags which
@@ -546,10 +606,12 @@ altitude} spell on it which will allow your people to move into it, even
 if it is a water (or land) sector.  This provides a means for colonizing
 the oceans (continents).
 
+@node Technology
 @section Technology
+
 A nation starts with very low skills in mining and farming. These
 skills can be developed by investing money or metal in technological
-research and development (R\&D).  This investment is made in the
+research and development (R&D).  This investment is made in the
 budget report.  Increases in technology depends on how much metal and
 money you invest each thon.  Metal increases technology proportional
 to the @emph{3/4 power} of the amount invested; money increases
@@ -564,7 +626,9 @@ ability, decreases your people's mortality rate, and increases their
 farming ability.  With new technology you can also gain the ability to
 draft new types of armies.
 
+@node Magic
 @section Magic
+
 Your nation is initiated to one of the magic orders available.  Each
 order is characterized by the set of @emph{spells} known to that
 order, and a set of @emph{spirits} that can be summoned by mages of
@@ -584,11 +648,20 @@ In addition, some magical orders bring a set of characteristics to
 its initiates.  These are described below in the descriptions of the
 individual magic orders.
 
+@menu
+* Spell points::                
+* Mages::                       
+* Magic Orders::                
+* Magic Spells::                
+* Spirits::                     
+@end menu
+
+@node Spell points
 @subsection Spell points
 
 To @emph{use} magic, that is, to cast spells and summon spirits, you
 must acquire @emph{spell points}. You get spell points in proportion to
-the amount of jewels you invest in magical R\&D, but @emph{not} from
+the amount of jewels you invest in magical R&D, but @emph{not} from
 your money investment.  Your budget report indicates how many spell
 points you will earn from your jewel investment.
 
@@ -597,7 +670,9 @@ your spell points, two thirds of them will be lost the next thon. It is
 advisable to use all the spell points made in a thon, or to wait and
 save up jewels and then invest them all at once.
 
+@node Mages
 @subsection Mages
+
 Mages are necessary for casting spells and summoning spirits.  They must
 be initiated inside a capital, city, temple or university.  They cost
 5000 jewels to initiate, and 1000 jewels in maintainance each
@@ -617,6 +692,7 @@ however, he will be killed also.
 See section @ref{Wizardry} on the [W]izardry command for details on
 using magic.
 
+@node Magic Orders
 @subsection Magic Orders
 
 The basic magic orders in dominion are:
@@ -681,6 +757,7 @@ world.  The order gives a nation 1% extra reproduction.
 The Game Master can add other magical orders to the game by inserting
 a list of spirits for that order into a file.
 
+@node Magic Spells
 @subsection Magic Spells
 
 Here is a description of several spells available in dominion.  Keep
@@ -747,6 +824,7 @@ normal state.
 @end table
 
 
+@node Spirits
 @subsection Spirits
 
 Spirits are like armies, in that they can fight, and they can occupy
@@ -764,10 +842,12 @@ spell points to control the rest.  Uncontrolled spirits cost no
 maintanence, but they will be disbanded over the next update if there
 is not enough maintainance for all of the spirits the nation has.
 
-The spirit types for different magic orders are listed in Section
-@ref{Spirit tables}.
+The spirit types for different magic orders are listed in @ref{Spirit
+tables}.
 
+@node Designations
 @section Designations
+
 If you own a sector, you can @emph{redesignate} it.  This specifies
 what function that sector has.  When you first occupy an unowned
 sector, its designation will be @key{x} (none).  It costs a certain
@@ -777,7 +857,7 @@ sector.
 Each type of sector can employ a different number of people.  For
 example, a city can employ several thousand people, whereas a farm can
 only properly employ a few hundred people.  The @emph{basic maximum}
-number of people that a sector can employ is listed in table
+number of people that a sector can employ is listed in
 @ref{Designations} below.  This value is then modified by how much your
 race tends to crowd.  If you are an orc, for example, more people can be
 crammed into a single sector. The formula to account for crowding is:
@@ -845,22 +925,17 @@ nation. (not yet) Hospitals have maintainance costs each turn.
 @end table
 
 
-Table @ref{Designations}, the @emph{Designation table}, describes
-the properties of various designations: what they cost, how much
-revenue they produce per capita, how much money they cost to maintain,
-the minimum employment (not used in all cases), and how many people
-can be employed in that sector.
+@ref{Designations}, the @emph{Designation table}, describes the
+properties of various designations: what they cost, how much revenue
+they produce per capita, how much money they cost to maintain, the
+minimum employment (not used in all cases), and how many people can be
+employed in that sector.
 
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Designation table}
-@c \label{tab-designations}
-@c \begin{tabular}{ || l | l | l | l | l | l | l || }
-@c \hline
-@multitable @columnfractions .14 .14 .14 .14 .14 .14 .14
-@item Designation  @tab mark @tab desig @tab  revenue  @tab  maint.  @tab  min   @tab   max    
+@page
+
+@multitable {Designation} {mark} {desigx} {revenuexx} {per turn} {people} {unemployed}
+@item Designation  @tab mark @tab desig  @tab  revenue  @tab  maint.  @tab  min   @tab   max    
 @item              @tab      @tab  cost  @tab  per cap. @tab per turn @tab people @tab employed
-@c hline
 @item None         @tab   x  @tab  1000  @tab    30     @tab     0    @tab     0  @tab     7 
 @item Farm         @tab   f  @tab  5000  @tab   100     @tab     0    @tab    10  @tab   500 
 @item Metal mine   @tab   m  @tab 10000  @tab   100     @tab     0    @tab    10  @tab   800 
@@ -873,18 +948,26 @@ can be employed in that sector.
 @item Fort         @tab   !  @tab 10000  @tab    50     @tab     0    @tab    10  @tab   200 
 @item Hospital     @tab   h  @tab 10000  @tab   100     @tab  4000    @tab    10  @tab   300
 @end multitable
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
 
+
+
+@node Economy and natural resources
 @section Economy and natural resources
 
 The pillars of your economy are money and natural resources (soil
 fertility, metal and jewels).  How you procure these and use them
 plays a major role in dominion.
 
+@menu
+* Money::                       
+* Soil fertility::              
+* Metal::                       
+* Jewels::                      
+@end menu
+
+@node Money
 @subsection Money
+
 You get money by levying taxes.  You set the tax rate in the budget
 screen.  Set the tax rate wisely to encourage entrepreneurship in your
 nation. Production of food, metal and jewels decrease in proportion to
@@ -892,6 +975,11 @@ your tax rate.  Money is spent for redesignating sectors, drafting and
 maintaining armies, research and development, supporting universities
 and hospitals, and many other things.
 
+@menu
+* Debt::                        
+@end menu
+
+@node Debt
 @subsubsection Debt
 
 [@strong{NOTE:} the section on bonds described here is not yet
@@ -912,7 +1000,9 @@ way to go is probably to issue a lot of bonds to other countries.
 The bonds your nation issues must always be backed by your
 reserve of jewels.
 
+@node Soil fertility
 @subsection Soil fertility
+
 Your nation must produce the food necessary to feed its people and
 soldiers. This is done by designating certain sectors to be farms.
 These farms will be more productive if they are on sectors with a
@@ -929,7 +1019,9 @@ Once all your civilians have starved, your armies will start to
 starve. It is also important to know that soldiers eat slightly more
 food each thon than people.
 
+@node Metal
 @subsection Metal
+
 Metal represents all metals and materials used for practical purposes,
 such as construction and armaments.  It is found in metal mines.  The
 production of each mine is greater if the sector has a higher metal
@@ -938,9 +1030,11 @@ mining skill can increase if you invest in technology, because your
 nation will discover better tools for mining and prospecting.
 
 You can spend your metal in several ways, including drafting armies,
-technological R\&D, and constructing fortification and roads.
+technological R&D, and constructing fortification and roads.
 
+@node Jewels
 @subsection Jewels
+
 In dominion, Jewels represent all kinds of rare resources, such as jewels,
 gold, silver, platinum, pearls, and so on.  Jewels are found in jewel
 mines.  How many jewels you produce in a mine depends on the jewels
@@ -949,7 +1043,7 @@ on metal).
 
 Jewels are very important, because they can be invested in magical
 research, and are used to get spell points.  In fact, your spell
-points depend only on the amount of jewels you invest in magical R\&D.
+points depend only on the amount of jewels you invest in magical R&D.
 
 Jewels are also important in that they constitute your nation's
 reserve that backs up its currency and bonds.  When you issue bonds,
@@ -960,7 +1054,9 @@ implemented)
 (We must find another use for jewels, so nations have more choices to
 make in spending jewels.)
 
+@node Transportation and trade
 @section Transportation and trade
+
 You can trade with other nations or just transport goods/armies/people
 for your own benefit, using @emph{ships} and @emph{caravans}.  Caravans
 travel on land, whereas ships travel in the water. (For water based
@@ -1031,7 +1127,9 @@ bonus of the transport.  Thus, if 100 soldiers with bonus 30 are on a
 sailboat which has bonus -50, and are in a battle, their bonus will be
 -20.
 
+@node Communications
 @section Communications
+
 Nations in dominion communicate through @emph{mail} and
 @emph{news}.  Mail allows you to send personal messages to leaders
 of other nations.  News is for general announcements, and is read by
@@ -1052,7 +1150,9 @@ changed in your nation over the update.  Alternatively, you can tell
 dominion to forward your mail, news, or both, to an electronic mail
 address using the [O]ptions menu.
 
+@node World Geography
 @section World Geography
+
 The world is shaped like a torus (i.e. the surface of a doughnut).
 This is the best approximation of a sphere which can be displayed
 easily on a flat terminal.
@@ -1061,28 +1161,33 @@ Thus, the world wraps in both the north-south and east-west
 directions. So, if you are playing in a 100x100 world, and your nation
 grows to be 100 sectors wide, you can travel around the world.
 
+@menu
+* Terrain::                     
+* Altitude::                    
+* Climate::                     
+@end menu
+
+@node Terrain
 @subsection Terrain
 
 There are various types of terrain.  They affect how fast a race can
-move on a sector, and are related to the food production of that
-sector.  We define @emph{terrain} to mean what covers the surface of
-that sector.  You find a sector's terrain described in the sector
-window, in the sector [Z]oom window, and in the [t]errain [d]isplay.
-Table @ref{tab-terrains} lists the possible terrains in Dominion,
-together with the marks that appear in the [t]errain [d]isplay.
+move on a sector, and are related to the food production of that sector.
+We define @emph{terrain} to mean what covers the surface of that sector.
+You find a sector's terrain described in the sector window, in the
+sector [Z]oom window, and in the [t]errain [d]isplay.  The Terrains
+table lists the possible terrains in Dominion, together with the marks
+that appear in the [t]errain [d]isplay.
 
-@multitable @columnfractions .16 .16 .16 .16 .16 .16
+@multitable {Description} {mark} {Description} {mark} {Description} {mark}
 @item Description @tab mark @tab Description @tab mark @tab Description @tab mark
-@c \hline
 @item Ocean       @tab  O   @tab River       @tab  R   @tab Grassy      @tab  g   
 @item Bay         @tab  B   @tab Ice         @tab  #   @tab Brush       @tab  B   
 @item Reef        @tab  R   @tab Barren      @tab  b   @tab Forested    @tab  f   
 @item Lake        @tab  L   @tab Swamped     @tab  s   @tab Jungle      @tab  j   
 @end multitable
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
 
+
+@node Altitude
 @subsection Altitude
 
 A sector's altitude greatly affects how fast races move on that
@@ -1095,19 +1200,12 @@ sector [Z]oom window, and the [A]ltitude [d]isplay.
 You also see the altitude marks for un-owned lands on the ordinary
 designation map display (the default display when you start playing).
 
-Table @ref{tab-altitudes} lists the altitudes together with the marks
-that appear on the map and the numbers that give the ordering.  Notice
-that altitude 0 is sea level, and is considered land.
+The Altituted table lists the altitudes together with the marks that
+appear on the map and the numbers that give the ordering.  Notice that
+altitude 0 is sea level, and is considered land.
 
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Altitudes}
-@c \label{tab-altitudes}
-@c \begin{tabular}{ || l | l | r | l | l | r ||}
-@c \hline
-@multitable @columnfractions .30 .10 .10 .30 .10 .10
+@multitable {Sea Mountain} {mark} {level} {Mountain Peak} {mark} {level}
 @item Description   @tab mark @tab level @tab Description   @tab mark @tab level
-@c \hline
 @item Trench        @tab  v   @tab  -5   @tab Lowlands      @tab  .   @tab   1
 @item Ocean Plains  @tab  -   @tab  -4   @tab Plains        @tab  -   @tab   2
 @item Sea Mountain  @tab  ^   @tab  -3   @tab Hills         @tab  %   @tab   3
@@ -1115,11 +1213,8 @@ that altitude 0 is sea level, and is considered land.
 @item Shallows      @tab  #   @tab  -1   @tab Mountains     @tab  ^   @tab   5
 @item Sea Level     @tab  ~   @tab   0   @tab Mountain Peak @tab  +   @tab   6
 @end multitable
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
 
+@node Climate
 @subsection Climate
 
 Climates in Dominion range from Desert to Polar.  They have a
@@ -1127,18 +1222,11 @@ significant effect on each race's speed of movement, and they also
 affect the sector's food productivity.  Climates can be seen with the
 [w]eather [d]isplay, or in the sector [Z]oom window.
 
-Table @ref{tab-climates} shows all the climates together with the
-marks that appear in the [w]eather [d]isplay.
+The Climates table shows all the climates together with the marks that
+appear in the [w]eather [d]isplay.
 
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Climates}
-@c \label{tab-climates}
-@c \begin{tabular}{ || l | l | l | l ||}
-@c \hline
-@multitable @columnfractions .33 .33 .33 .33
+@multitable {Dry Summer Subtropical} {mark} {Humid Continental Warm} {mark}
 @item Description            @tab mark @tab Description            @tab mark
-@c \hline
 @item Desert                 @tab  D   @tab Mid-latitude Marine    @tab  m
 @item Semiarid               @tab  d   @tab Humid Continental Warm @tab  w
 @item Humid Subtropical      @tab  h   @tab Humid Continental Cool @tab  c
@@ -1146,11 +1234,9 @@ marks that appear in the [w]eather [d]isplay.
 @item Rainy Tropical         @tab  T   @tab Polar                  @tab  A
 @item Dry Summer Subtropical @tab  s   @tab                        @tab
 @end multitable
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
 
+
+@node Diplomacy and war
 @chapter Diplomacy and war
 
 Diplomatic relations with your neighbours are extremely important.  Your
@@ -1171,7 +1257,18 @@ If you occupy an enemy's sector that has people on it, they will be
 hostile toward you for one thon.  This means that you will not be able
 to draft from the sector or redesignate it.
 
+@menu
+* Diplomatic status::           
+* Armies::                      
+* Army types::                  
+* Army maintenance costs::      
+* Movement points::             
+* Army statuses::               
+@end menu
+
+@node Diplomatic status
 @section Diplomatic status
+
 In the [r]eports menu, you can access your [d]iplomacy report.  This
 report shows your status toward other countries, and their status
 toward you.  You start out @emph{UNMET} with all nations.  Then, as
@@ -1206,7 +1303,9 @@ They will see the change immediately.  You can only change it by two
 degrees each thon, so that you cannot be ALLIED, march into someone's
 land, and then declare WAR and occupy all their sectors.
 
+@node Armies
 @section Armies
+
 The @emph{army types} table lists the various types of armies, their
 costs, bonuses and move rates.
 
@@ -1303,19 +1402,14 @@ magic orders.
 @end table
 
 
+@node Army types
 @section Army types
 
-Table @ref{tab-army-types} is the @emph{Army types} table, which
-describes in detail all army types available for drafting.  Some of the
-army types deserve a special description here:
+This is is the @emph{Army types} table, which describes in detail all
+army types available for drafting.  Some of the army types deserve a
+special description here:
 
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Army types table}
-@c \label{tab-army-types}
-@c \begin{tabular}{ || l | l | r | r | r | r | r | r | r | r | l || }
-@c \hline
-@multitable @columnfractions .15 .05 .05 .05 .05 .05 .05 .05 .05 .05 .05
+@multitable {Crossbowmen} {ch} {move} {bonus } {money } {metal } {draft } {money } {metal } {maint } {flags}
 @item Type       @tab ch @tab move @tab bonus @tab draft @tab draft @tab draft @tab maint @tab maint @tab maint @tab flags
 @item            @tab    @tab rate @tab       @tab money @tab metal @tab jewel @tab money @tab metal @tab jewel @tab      
 @item Cavemen       @tab * @tab  0.5 @tab  -60  @tab   60  @tab    0  @tab    0  @tab   10  @tab    0  @tab    0  @tab 
@@ -1340,7 +1434,7 @@ army types deserve a special description here:
 @item Galleys       @tab g @tab  3.5 @tab  -20  @tab 2000  @tab 4000  @tab    0  @tab  400  @tab  200  @tab    0  @tab cI
 @item Berzerkers    @tab b @tab  1.0 @tab   50  @tab   30  @tab    0  @tab    0  @tab    5  @tab    0  @tab    0  @tab k
 @item Merc          @tab M @tab  1.2 @tab   60  @tab  200  @tab    0  @tab    0  @tab  200  @tab    0  @tab    0  @tab 
-@item Catapults     @tab @ @tab  0.5 @tab   20  @tab  800  @tab  400  @tab    0  @tab  300  @tab   30  @tab    0  @tab m
+@item Catapults     @tab @@ @tab  0.5 @tab   20  @tab  800  @tab  400  @tab    0  @tab  300  @tab   30  @tab    0  @tab m
 @item Quadriremes   @tab q @tab  4.5 @tab    0  @tab 3000  @tab 5000  @tab    0  @tab  500  @tab  250  @tab    0  @tab cI
 @item Scuba_divers  @tab S @tab  1.2 @tab  -30  @tab  300  @tab  200  @tab    0  @tab   25  @tab   25  @tab    0  @tab fI
 @item Kamikaze      @tab k @tab  1.5 @tab  200  @tab   50  @tab   25  @tab    0  @tab   50  @tab    0  @tab    0  @tab k
@@ -1352,10 +1446,7 @@ army types deserve a special description here:
 @item Ogres         @tab G @tab  1.0 @tab   50  @tab  100  @tab   30  @tab    0  @tab   10  @tab    0  @tab    0  @tab R
 @item Hunters       @tab h @tab  0.8 @tab  -10  @tab   50  @tab    0  @tab    0  @tab   10  @tab    0  @tab    0  @tab *
 @end multitable
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
+
 
 @table @emph
 @item Legion
@@ -1376,14 +1467,18 @@ them effective as large armies.
 @end table
 
 
+@node Army maintenance costs
 @section Army maintenance costs
+
 Each army has a maintenance cost in money, metal, and/or jeweles,
 which is for the salaries of the soldiers and upkeep of weapons and
 other materials needed by the army.  The maintenance cost for each
 army is given in the @emph{army types} table.  There is also a fixed
 per-army overhead of 2000 sk.
 
+@node Movement points
 @section Movement points
+
 Your armies can move only a certain distance before they must stop and
 rest.  How much they can move is expressed in the army's @emph{move
 points}, and the @emph{move cost} of the sectors they cross.
@@ -1393,7 +1488,9 @@ sectors with move costs of 4, 3, and 4, it will have two move points
 left.  It will only be able to move onto a sector with move cost of
 two or less.
 
+@node Army statuses
 @section Army statuses
+
 @table @strong
 @item [i]ntercept
 This army will intercept a nearby enemy army.
@@ -1429,9 +1526,21 @@ assigned automatically to any army or spirit that becomes uncontrolled.
 
 @comment \section Tactics
 
+@node Detailed description of commands
 @chapter Detailed description of commands
 
+@menu
+* Options menu::                
+* Display menu::                
+* Movement::                    
+* Reports::                     
+* Construction::                
+* Wizardry::                    
+@end menu
+
+@node Options menu
 @section Options menu
+
 You can set some options that affect the way the game appears to you.
 The [O]ptions menu allows you to set the following options:
 
@@ -1464,7 +1573,9 @@ you which editors you may choose from.
 @end table
 
 
+@node Display menu
 @section Display menu
+
 The [d]isplay menu allows you to change what information is given on
 the sector map.  The default view of the screen shows the designation
 of your own sectors, altitude markings for unowned sectors, and nation
@@ -1517,7 +1628,9 @@ the [W]ater toggle was explained at the beginning of this section.
 @end table
 
 
+@node Movement
 @section Movement
+
 The movement commands are shown in the diagram at the beginning of
 this manual.  They are quite straightforward, and only behave
 differently when you reach the edge of the screen.  In this case, the
@@ -1528,14 +1641,26 @@ You can also jump directly to a sector with the [p] command.  You will
 be prompted for the coordinates to jump to.  You can jump back to your
 capital with the [P] command.
 
+@node Reports
 @section Reports
+
 Here is a detailed description of each report in dominion. To access
 them type [r]eports and then the letter of the report you want. You
 can switch from one report to another by hitting the key that
 corresponds to the report you want.  The reports you can switch to are
 listed at the bottom of the report you are viewing.
 
+@menu
+* Information report::          
+* Budget report::               
+* Production report::           
+* Nations report::              
+* Diplomacy report::            
+@end menu
+
+@node Information report
 @subsection Information report
+
 To access this report you type [r]eports followed by [i]nfo.
 
 This report gives complete information about your nation.  Below is a
@@ -1559,7 +1684,7 @@ your nation's magical order, and how many spell points you gain.  It
 is based on your race.
 @item Magic Skill
 What level of magic your nation is capable of.
-Investment in magic R\&D increases this.
+Investment in magic R&D increases this.
 @item Speed
 Your armies' move rate is proportional to this.
 @item Spell points
@@ -1567,7 +1692,7 @@ Tells you how many you have and how many are spent for
 maintenance of spirits.
 @item Technology skill
 What level of technology your nation has reached.
-Investment in technological R\&D increases this.
+Investment in technological R&D increases this.
 @item Farming skill
 The higher this is the more food you produce
 per farmer.  This is based on your race and can be increased by new
@@ -1597,7 +1722,9 @@ your nation should receive update mail while it is being run by the
 computer. Changing your nation to an CN is a risky move: the computer
 will play a good game, but it will not honor your long-term plans.
 
+@node Budget report
 @subsection Budget report
+
 To access this report you type [r]eports followed by [b]udget.
 
 The budget report gives you detailed breakdown of how you are spending
@@ -1625,7 +1752,7 @@ The commands within this screen are:
 @item [t]ax rate
 Lets you adjust your tax rate.
 
-@item [T]ech R\&D
+@item [T]ech R&D
 You choose how much of your metal or money revenue is invested in
 technology research.
 
@@ -1637,7 +1764,7 @@ sets the amount of metal you wish to invest.
 sets the amount of money you wish to invest.
 @end table
 
-@item [M]agic R\&D
+@item [M]agic R&D
 You choose how much of your jewels or money
 revenue is invested in magic research.
 
@@ -1663,17 +1790,21 @@ carefully; you can run your nation at a deficit, but if you have no
 money, you cannot draft, construct or redesignate.  If someone attacks
 you and you need armies quickly, you will be in trouble.
 
+@node Production report
 @subsection Production report
+
 To access this report you type [r]eports followed by [p]roduction.
 
 The production report tells you how many people are employed and
-unemployed in each area of your economy.  It also shows you the
-average productivity of each employee.  Your total economy is listed
-as @emph{General}, and below it is broken down into @emph{Metal miners,
-Jewel Miners, Farmers}, and @emph{Services}.  Services include all
-other types of employment, such as workers in cities, forts, etc.
+unemployed in each area of your economy.  It also shows you the average
+productivity of each employee.  Your total economy is listed as
+@emph{General}, and below it is broken down into @emph{Metal miners,
+Jewel Miners, Farmers}, and @emph{Services}.  Services include all other
+types of employment, such as workers in cities, forts, etc.
 
+@node Nations report
 @subsection Nations report
+
 To access this report you type [r]eports followed by [n]ations.
 
 This report displays minimal information on each nation in the world.
@@ -1709,7 +1840,9 @@ also on the difference in your tech levels.  It is much easier
 to steal technology from nations vastly superior to your own than
 from those close to your level.
 
+@node Diplomacy report
 @subsection Diplomacy report
+
 To access this report you type [r]eports followed by [d]iplomacy.
 
 Diplomacy with other nations is extremely important.  You should set a
@@ -1727,7 +1860,14 @@ Be sure to read section @ref{Diplomacy report} on diplomatic statuses
 for more information on what the statuses mean, and how to change
 statuses.
 
+@menu
+* Construction::                
+* Wizardry::                
+@end menu
+
+@node Construction
 @section Construction
+
 You can construct on a sector with the [C]onstruct command.  Your
 construction will cost money and/or metal, and can make that sector
 more valuable.  The construct menu options are:
@@ -1767,8 +1907,13 @@ What you can construct on a sector, and how much of it you can
 construct, is based on your technology level.  As your technology
 improves, you will gain new skills which let you construct more.
 
-@node sec-wizardry
+@menu
+* Wizardry::                
+@end menu
+
+@node Wizardry
 @section Wizardry
+
 Type [W]izardry to enter the wizardry menu.
 
 The wizardry command has five options.  These are:
@@ -1804,6 +1949,7 @@ regular armies.
 
 
 
+@node The update
 @chapter The update
 
 It can be useful to understand exactly what happens during the update.
@@ -1842,6 +1988,11 @@ The new world file is saved.
 
 
 
+@menu
+* Migration::                   
+@end menu
+
+@node Migration
 @section Migration
 
 Civilian migration happens automatically.  The people move according to
@@ -1874,7 +2025,9 @@ caravans or ships, they will stay put.
 @end table
 
 
+@node Authors
 @chapter Authors
+
 Version 1.02 of Dominion was the first with this name.  It was
 previously called @emph{Stony Brook World} (SBW), until too many people
 suggested a catchier name.
@@ -1935,281 +2088,207 @@ any.  Tony Matranga, Tim Poplaski, Chris Adami, and everyone else who
 participated in the FALL SBW and SPRING DOMINION games at Stony Brook
 in the fall 1990 and spring 1991 semesters.
 
+@node Spirit tables
 @appendix Spirit tables
 
-The @emph{Spirit types} tables below list the spirit types available
-in dominion.  Summoning costs (in spell points) are not listed and may
-be different if a spirit is available to more than one magic order.
-The flags for each spirit are described in the section on
-@emph{Armies} above.
+The @emph{Spirit types} tables below list the spirit types available in
+dominion.  Summoning costs (in spell points) are not listed and may be
+different if a spirit is available to more than one magic order.  The
+flags for each spirit are described in @ref{Armies}.
 
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Aule)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-gargoyle        &   30 & 1.0&   0 &   9 &F\\
-mole            &   70 & 1.0&   0 &  15 &UL\\
-dust_devil      &  150 & 1.0&   0 &  27 &FL\\
-umber_hulk      &  250 & 1.7&   0 &  40 &UL\\
-stone_giant     &  500 & 0.7&   0 &  51 &\\
-earth_elemental & 2000 & 2.0&   0 &  173 &U\\
-mountain        & 3000 & 0.3&  60 &  253 &\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Avian)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-flying_carpet   &    1 & 1.5&   0 &   5 &Fc\\
-roc             &   30 & 1.5&   0 &   8 &F\\
-eagle           &   70 & 1.5&   0 &  14 &F\\
-cloud_giant     &  150 & 1.0&   0 &  21 &F\\
-wyvern          &  250 & 1.0&   0 &  31 &F\\
-areal_serpent   &  500 & 1.8&   0 &  59 &F\\
-air_elemental   & 2000 & 2.0&   0 &  162 &F\\
-tempest         & 3000 & 2.0&   0 &  217 &F\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Chess)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-pawn            &   30 & 0.5&   0 &   5 &\\
-knight          &  120 & 1.0&  10 &  23 &H\\
-bishop          &  150 & 2.0&   0 &  32 &F\\
-rook            &  250 & 3.0&  30 &  48 &\\
-queen           &  500 & 4.0&  50 &  74 &\\
-king            & 1000 & 0.4&   0 &  83 &\\
-master          & 2000 & 1.0&  10 &  157 &\\
-grandmaster     & 3000 & 1.3&  20 &  217 &w\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Demonology)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-imp             &   30 & 2.0&   0 &   9 &\\
-lesser_demon    &   70 & 1.7&   0 &  15 &\\
-hellhound       &  150 & 1.7&   0 &  25 &\\
-tormented_soul  &  300 & 1.2& 100 &  37 &k\\
-devil           &  250 & 1.0&   0 &  31 &\\
-major_demon     &  500 & 2.0&   0 &  69 &F\\
-balrog          & 1500 & 1.5&  50 &  156 &\\
-demon_lord      & 2500 & 2.0&   0 &  200 &w\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Diana)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-wolf            &   30 & 1.5&   0 &   8 &\\
-swarm           &   50 & 1.3& 300 &  14 &Fk\\
-mole            &   70 & 1.0&   0 &  15 &UL\\
-snake           &  100 & 0.8&   0 &  15 &\\
-shark           &  100 & 1.5&  10 &  17 &W\\
-hawk            &  200 & 2.0&   0 &  38 &F\\
-bear            &  300 & 1.4&   0 &  38 &\\
-lion            &  500 & 1.5&   0 &  56 &L\\
-terrasque       & 2000 & 0.5&   0 &  143 &L\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Inferno)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-efreet          &   70 & 1.5&   0 &  12 &L\\
-phoenix         &   30 & 2.0&   0 &  14 &FL\\
-fire_giant      &  250 & 1.0&   0 &  31 &L\\
-fire_drake      &  500 & 1.5&   0 &  56 &\\
-lava_beast      & 1000 & 1.0&   0 &  98 &U\\
-fire_elemental  & 2000 & 2.0&   0 &  162 &L\\
-conflagration   & 3000 & 1.5&   0 &  210 &L\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Insects)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-ant             &   30 & 1.0&   0 &   9 &UL\\
-swarm           &   50 & 1.3& 300 &  14 &Fk\\
-fly             &   70 & 1.0&   0 &  16 &F\\
-moth            &  150 & 1.5&   0 &  29 &F\\
-bee             &  250 & 1.2&  30 &  42 &F\\
-grasshopper     &  350 & 1.0&   0 &  47 &HL\\
-mosquito        &  500 & 0.5&   0 &  67 &FV\\
-infestation     &  600 & 0.0&  50 &  68 &\\
-roach           & 1000 & 0.8&  20 &  96 &\\
-lobster         & 1500 & 1.0&   0 &  120 &W\\
-creeping_doom   & 2500 & 0.8&  20 &  192 &\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Monsters)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-spider          &   30 & 0.8&   0 &   5 &\\
-yeti            &   70 & 1.0&   0 &  10 &L\\
-ettin           &  120 & 1.5&   0 &  16 &\\
-cyclops         &  150 & 0.8&   0 &  17 &\\
-hydra           &  250 & 1.2&   0 &  26 &\\
-crimson_death   &  500 & 2.0&   0 &  55 &F\\
-sea_dragon      & 1000 & 1.2&   0 &  72 &W\\
-green_dragon    & 1500 & 2.0&   0 &  105 &L\\
-red_dragon      & 2500 & 1.5&   0 &  159 &F\\
-gold_dragon     & 3500 & 2.0&   0 &  216 &Fw\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Necromancy)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-ghost_ship      &    1 & 2.5&   0 &   7 &HcI\\
-skeleton        &   40 & 0.8&   0 &   7 &\\
-wraith          &   30 & 1.5&   0 &  10 &H\\
-zombie          &   70 & 0.8&   0 &  15 &V\\
-poltergeist     &  150 & 0.1&   0 &  18 &d\\
-mummy           &   80 & 0.8&  30 &  18 &U\\
-ghost           &  250 & 0.7&  20 &  40 &F\\
-lacedon         &  500 & 1.0&   0 &  53 &W\\
-lich            & 2000 & 2.0& -20 &  156 &w\\
-vampire         & 1500 & 0.8&  30 &  149 &V\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Neptune)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-living_ship     &    4 & 2.5&   0 &  10 &cI\\
-pirana          &   30 & 1.2&   0 &   7 &W\\
-water_nymph     &   50 & 1.2&   0 &  10 &W\\
-whale           &   80 & 1.0&   0 &  13 &W\\
-shark           &  100 & 1.5&  10 &  17 &W\\
-sea_serpent     &  150 & 1.2&   0 &  27 &WL\\
-craken          &  250 & 1.0&   0 &  31 &W\\
-sea_giant       &  500 & 0.8&   0 &  51 &W\\
-water_elemental & 2000 & 2.0&   0 &  162 &W\\
-leviathan       & 3000 & 0.9&  10 &  200 &W\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Time)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-diplodocus      &   30 & 1.3&   0 &   7 &\\
-brontosaurus    &   70 & 0.7&   0 &  11 &\\
-pleisiosaurus   &   50 & 1.5&   0 &  11 &W\\
-pterodactyl     &  150 & 1.5&   0 &  29 &F\\
-stegosaurus     &  250 & 1.0&   0 &  31 &\\
-triceratops     &  500 & 0.8&   0 &  51 &L\\
-tyrannosaurus   & 1500 & 1.5&   0 &  126 &\\
-brachiosaurus   & 3000 & 0.5&   0 &  210 &WL\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Unity)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-naga            &   30 & 1.0&   0 &   6 &\\
-centaur         &   70 & 2.0&   0 &  16 &\\
-werewolf        &  100 & 1.5&   0 &  19 &Vd\\
-minotaur        &  150 & 1.0&   0 &  21 &L\\
-owl_bear        &  250 & 1.0&   0 &  31 &\\
-gryphon         &  350 & 2.0&   0 &  53 &F\\
-sea_lion        &  600 & 1.5&   0 &  64 &W\\
-chimera         & 1000 & 1.5&   0 &  105 &F\\
-sphynx          & 2000 & 0.8&   0 &  172 &Fw\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
-@c \begin{same}
-@c \begin{table}[hbpt]
-@c \caption{Spirit types table (Yavanna)}
-@c \begin{tabular}{ || l | l | l | l | l | l || }
-@c \hline
-Name            & Size &Move&Bonus&Spell&Flags\\
-                &      &rate&     &Pts  &\\
-@c \hline
-dryad           &   30 & 1.0&   0 &   6 &\\
-tree_spirit     &   50 & 1.5&   0 &  14 &F\\
-wood_beast      &   70 & 1.0&   0 &  12 &\\
-magic_trees     &  150 & 1.0&   0 &  21 &\\
-yellow_musk     &  200 & 0.7&   0 &  31 &V\\
-ent             &  250 & 0.8&   0 &  30 &\\
-swamp_beast     &  500 & 1.0&  10 &  55 &W\\
-shambling_mound & 1200 & 0.8&  10 &  94 &\\
-forest          & 2000 & 0.7&   0 &  146 &\\
-@c \hline
-@c \end{tabular}
-@c \end{table}
-@c \end{same}
+
+@section Aule
+@multitable {earth_elemental} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item gargoyle         @tab    30  @tab  1.0 @tab    0  @tab    9  @tab F
+@item mole             @tab    70  @tab  1.0 @tab    0  @tab   15  @tab UL
+@item dust_devil       @tab   150  @tab  1.0 @tab    0  @tab   27  @tab FL
+@item umber_hulk       @tab   250  @tab  1.7 @tab    0  @tab   40  @tab UL
+@item stone_giant      @tab   500  @tab  0.7 @tab    0  @tab   51  @tab 
+@item earth_elemental  @tab  2000  @tab  2.0 @tab    0  @tab   173  @tab U
+@item mountain         @tab  3000  @tab  0.3 @tab   60  @tab   253  @tab
+@end multitable
+
+@section Avian
+@multitable {flying_carpetx} {Sizexx} {Movex} {Bonusx} {Spellx} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item flying_carpet    @tab     1  @tab  1.5 @tab    0  @tab    5  @tab Fc
+@item roc              @tab    30  @tab  1.5 @tab    0  @tab    8  @tab F
+@item eagle            @tab    70  @tab  1.5 @tab    0  @tab   14  @tab F
+@item cloud_giant      @tab   150  @tab  1.0 @tab    0  @tab   21  @tab F
+@item wyvern           @tab   250  @tab  1.0 @tab    0  @tab   31  @tab F
+@item areal_serpent    @tab   500  @tab  1.8 @tab    0  @tab   59  @tab F
+@item air_elemental    @tab  2000  @tab  2.0 @tab    0  @tab   162  @tab F
+@item tempest          @tab  3000  @tab  2.0 @tab    0  @tab   217  @tab F
+@end multitable
+
+@section Chess
+@multitable {grandmaster} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item pawn             @tab    30  @tab  0.5 @tab    0  @tab    5  @tab 
+@item knight           @tab   120  @tab  1.0 @tab   10  @tab   23  @tab H
+@item bishop           @tab   150  @tab  2.0 @tab    0  @tab   32  @tab F
+@item rook             @tab   250  @tab  3.0 @tab   30  @tab   48  @tab 
+@item queen            @tab   500  @tab  4.0 @tab   50  @tab   74  @tab 
+@item king             @tab  1000  @tab  0.4 @tab    0  @tab   83  @tab 
+@item master           @tab  2000  @tab  1.0 @tab   10  @tab   157  @tab 
+@item grandmaster      @tab  3000  @tab  1.3 @tab   20  @tab   217  @tab w
+@end multitable
+
+@section Demonology
+@multitable {tormented_soul} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item imp              @tab    30  @tab  2.0 @tab    0  @tab    9  @tab 
+@item lesser_demon     @tab    70  @tab  1.7 @tab    0  @tab   15  @tab 
+@item hellhound        @tab   150  @tab  1.7 @tab    0  @tab   25  @tab 
+@item tormented_soul   @tab   300  @tab  1.2 @tab  100  @tab   37  @tab k
+@item devil            @tab   250  @tab  1.0 @tab    0  @tab   31  @tab 
+@item major_demon      @tab   500  @tab  2.0 @tab    0  @tab   69  @tab F
+@item balrog           @tab  1500  @tab  1.5 @tab   50  @tab   156  @tab 
+@item demon_lord       @tab  2500  @tab  2.0 @tab    0  @tab   200  @tab w
+@end multitable
+
+@section Diana
+@multitable {terrasque} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item wolf             @tab    30  @tab  1.5 @tab    0  @tab    8  @tab 
+@item swarm            @tab    50  @tab  1.3 @tab  300  @tab   14  @tab Fk
+@item mole             @tab    70  @tab  1.0 @tab    0  @tab   15  @tab UL
+@item snake            @tab   100  @tab  0.8 @tab    0  @tab   15  @tab 
+@item shark            @tab   100  @tab  1.5 @tab   10  @tab   17  @tab W
+@item hawk             @tab   200  @tab  2.0 @tab    0  @tab   38  @tab F
+@item bear             @tab   300  @tab  1.4 @tab    0  @tab   38  @tab 
+@item lion             @tab   500  @tab  1.5 @tab    0  @tab   56  @tab L
+@item terrasque        @tab  2000  @tab  0.5 @tab    0  @tab   143  @tab L
+@end multitable
+
+@section Inferno
+@multitable {fire_elemental} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item efreet           @tab    70  @tab  1.5 @tab    0  @tab   12  @tab L
+@item phoenix          @tab    30  @tab  2.0 @tab    0  @tab   14  @tab FL
+@item fire_giant       @tab   250  @tab  1.0 @tab    0  @tab   31  @tab L
+@item fire_drake       @tab   500  @tab  1.5 @tab    0  @tab   56  @tab 
+@item lava_beast       @tab  1000  @tab  1.0 @tab    0  @tab   98  @tab U
+@item fire_elemental   @tab  2000  @tab  2.0 @tab    0  @tab   162  @tab L
+@item conflagration    @tab  3000  @tab  1.5 @tab    0  @tab   210  @tab L
+@end multitable
+
+@section Insects
+@multitable {creeping_doom} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item ant              @tab    30  @tab  1.0 @tab    0  @tab    9  @tab UL
+@item swarm            @tab    50  @tab  1.3 @tab  300  @tab   14  @tab Fk
+@item fly              @tab    70  @tab  1.0 @tab    0  @tab   16  @tab F
+@item moth             @tab   150  @tab  1.5 @tab    0  @tab   29  @tab F
+@item bee              @tab   250  @tab  1.2 @tab   30  @tab   42  @tab F
+@item grasshopper      @tab   350  @tab  1.0 @tab    0  @tab   47  @tab HL
+@item mosquito         @tab   500  @tab  0.5 @tab    0  @tab   67  @tab FV
+@item infestation      @tab   600  @tab  0.0 @tab   50  @tab   68  @tab 
+@item roach            @tab  1000  @tab  0.8 @tab   20  @tab   96  @tab 
+@item lobster          @tab  1500  @tab  1.0 @tab    0  @tab   120  @tab W
+@item creeping_doom    @tab  2500  @tab  0.8 @tab   20  @tab   192  @tab 
+@end multitable
+
+@section Monsters
+@multitable {crimson_death} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item spider           @tab    30  @tab  0.8 @tab    0  @tab    5  @tab 
+@item yeti             @tab    70  @tab  1.0 @tab    0  @tab   10  @tab L
+@item ettin            @tab   120  @tab  1.5 @tab    0  @tab   16  @tab 
+@item cyclops          @tab   150  @tab  0.8 @tab    0  @tab   17  @tab 
+@item hydra            @tab   250  @tab  1.2 @tab    0  @tab   26  @tab 
+@item crimson_death    @tab   500  @tab  2.0 @tab    0  @tab   55  @tab F
+@item sea_dragon       @tab  1000  @tab  1.2 @tab    0  @tab   72  @tab W
+@item green_dragon     @tab  1500  @tab  2.0 @tab    0  @tab   105  @tab L
+@item red_dragon       @tab  2500  @tab  1.5 @tab    0  @tab   159  @tab F
+@item gold_dragon      @tab  3500  @tab  2.0 @tab    0  @tab   216  @tab Fw
+@end multitable
+
+@section Necromancy
+@multitable {poltergeist} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item ghost_ship       @tab     1  @tab  2.5 @tab    0  @tab    7  @tab HcI
+@item skeleton         @tab    40  @tab  0.8 @tab    0  @tab    7  @tab 
+@item wraith           @tab    30  @tab  1.5 @tab    0  @tab   10  @tab H
+@item zombie           @tab    70  @tab  0.8 @tab    0  @tab   15  @tab V
+@item poltergeist      @tab   150  @tab  0.1 @tab    0  @tab   18  @tab d
+@item mummy            @tab    80  @tab  0.8 @tab   30  @tab   18  @tab U
+@item ghost            @tab   250  @tab  0.7 @tab   20  @tab   40  @tab F
+@item lacedon          @tab   500  @tab  1.0 @tab    0  @tab   53  @tab W
+@item lich             @tab  2000  @tab  2.0 @tab  -20  @tab   156  @tab w
+@item vampire          @tab  1500  @tab  0.8 @tab   30  @tab   149  @tab V
+@end multitable
+
+@section Neptune
+@multitable {water_elemental} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item living_ship      @tab     4  @tab  2.5 @tab    0  @tab   10  @tab cI
+@item pirana           @tab    30  @tab  1.2 @tab    0  @tab    7  @tab W
+@item water_nymph      @tab    50  @tab  1.2 @tab    0  @tab   10  @tab W
+@item whale            @tab    80  @tab  1.0 @tab    0  @tab   13  @tab W
+@item shark            @tab   100  @tab  1.5 @tab   10  @tab   17  @tab W
+@item sea_serpent      @tab   150  @tab  1.2 @tab    0  @tab   27  @tab WL
+@item craken           @tab   250  @tab  1.0 @tab    0  @tab   31  @tab W
+@item sea_giant        @tab   500  @tab  0.8 @tab    0  @tab   51  @tab W
+@item water_elemental  @tab  2000  @tab  2.0 @tab    0  @tab   162  @tab W
+@item leviathan        @tab  3000  @tab  0.9 @tab   10  @tab   200  @tab W
+@end multitable
+
+@section Time
+@multitable {tyrannosaurus} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item diplodocus       @tab    30  @tab  1.3 @tab    0  @tab    7  @tab 
+@item brontosaurus     @tab    70  @tab  0.7 @tab    0  @tab   11  @tab 
+@item pleisiosaurus    @tab    50  @tab  1.5 @tab    0  @tab   11  @tab W
+@item pterodactyl      @tab   150  @tab  1.5 @tab    0  @tab   29  @tab F
+@item stegosaurus      @tab   250  @tab  1.0 @tab    0  @tab   31  @tab 
+@item triceratops      @tab   500  @tab  0.8 @tab    0  @tab   51  @tab L
+@item tyrannosaurus    @tab  1500  @tab  1.5 @tab    0  @tab   126  @tab 
+@item brachiosaurus    @tab  3000  @tab  0.5 @tab    0  @tab   210  @tab WL
+@end multitable
+
+@section Unity
+@multitable {warewolf} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item naga             @tab    30  @tab  1.0 @tab    0  @tab    6  @tab 
+@item centaur          @tab    70  @tab  2.0 @tab    0  @tab   16  @tab 
+@item werewolf         @tab   100  @tab  1.5 @tab    0  @tab   19  @tab Vd
+@item minotaur         @tab   150  @tab  1.0 @tab    0  @tab   21  @tab L
+@item owl_bear         @tab   250  @tab  1.0 @tab    0  @tab   31  @tab 
+@item gryphon          @tab   350  @tab  2.0 @tab    0  @tab   53  @tab F
+@item sea_lion         @tab   600  @tab  1.5 @tab    0  @tab   64  @tab W
+@item chimera          @tab  1000  @tab  1.5 @tab    0  @tab   105  @tab F
+@item sphynx           @tab  2000  @tab  0.8 @tab    0  @tab   172  @tab Fw
+@end multitable
+
+@section Yavanna
+@multitable {shambling_mound} {Sizexx} {Move} {Bonus} {Spell} {Flags}
+@item Name             @tab  Size  @tab Move @tab Bonus @tab Spell @tab Flags
+@item                  @tab        @tab rate @tab       @tab Pts   @tab 
+@item dryad            @tab    30  @tab  1.0 @tab    0  @tab    6  @tab 
+@item tree_spirit      @tab    50  @tab  1.5 @tab    0  @tab   14  @tab F
+@item wood_beast       @tab    70  @tab  1.0 @tab    0  @tab   12  @tab 
+@item magic_trees      @tab   150  @tab  1.0 @tab    0  @tab   21  @tab 
+@item yellow_musk      @tab   200  @tab  0.7 @tab    0  @tab   31  @tab V
+@item ent              @tab   250  @tab  0.8 @tab    0  @tab   30  @tab 
+@item swamp_beast      @tab   500  @tab  1.0 @tab   10  @tab   55  @tab W
+@item shambling_mound  @tab  1200  @tab  0.8 @tab   10  @tab   94  @tab 
+@item forest           @tab  2000  @tab  0.7 @tab    0  @tab   146  @tab 
+@end multitable
+
+@contents
+
+@bye

@@ -43,6 +43,7 @@ misc_DATA = races cns cns.small army_types spirit_types techno_levels
 miscdir = $(libdir)/dominion/misc
 
 # play_doc is the documentation that is used while playing
+# play_doc_DATA = dominion.info info_intro refcard
 play_doc_DATA = dominion.info info_intro refcard
 play_docdir = $(libdir)/dominion/doc
 
