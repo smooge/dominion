@@ -1,3 +1,4 @@
+#! /packages/bin/python
 from Tkinter import *
 from ScrolledText import ScrolledText
 from socket import *
@@ -7,8 +8,8 @@ import sys
 
 # set some global variables, until I learn better how to do
 # this in python (maybe via modules)
-#game_host = 'sarastro.lanl.gov'
-game_host = 'unive.physics.sunysb.edu'
+game_host = 'odie.lanl.gov'
+#game_host = 'unive.physics.sunysb.edu'
 game_port = 4430
 sock = None
 
