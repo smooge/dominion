@@ -6,4 +6,4 @@ noinst_HEADERS = user.h
 
 LDADD = ../comm/libcomm.a ../world/libworld.a
 
-INCLUDES = -I$(srcdir)/../comm
+INCLUDES = -I$(srcdir)/../comm -I$(srcdir)/../world

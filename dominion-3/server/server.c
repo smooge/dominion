@@ -17,6 +17,9 @@
 
 #include "dom_net.h"
 #include "user.h"
+#include "dom_world.h"
+
+extern Sworld world;
 
 /* global variables */
 
@@ -245,4 +248,6 @@ void prepare_user()
   this_user.nation_name[0] = '\0';
   this_user.is_auth = 0;	/* not yet authenticated */
   strcpy(this_user.client_info, "client not yet identified");
+
+/*   read_world(&world, "/packages/lib/dominion/world"); */
 }
