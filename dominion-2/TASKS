@@ -1,4 +1,28 @@
-List of things that need to be done SOON for dominion 2.00beta.  -- Mark.
+    ** Dec. 31 1996 **
+
+I'm leaving the old tasks as ideas, but since we are moving into the
+dominion-3 design, here are the few things that should probably be
+done for dominion-2.
+
+* Add all the fixes from the 1996 Ohio State University game players.
+They spotted some bugs and I will be giving them access to the
+repository.
+
+* Completely remove the old clever-guessing configuration stuff and
+move completely over to autoconf/automake.
+
+* Port to all important architectures.
+
+* Find out enough about how tables work in the latest texinfo, and see
+about re-writing the documentation with those.  Documentation will be
+largely reusable, and latexinfo is not at all supported, so it is a
+good effort.
+
+
+-----------
+
+
+List of things that need to be done SOON for dominion 2.  -- Mark.
 
 -- You can put troops on intercept in cargo units, and they will intercept
         into non-owned territories or owned territories, and over any
@@ -45,7 +69,7 @@ List of things that need to be done SOON for dominion 2.00beta.  -- Mark.
 
 ----------------------------
 
-Perhaps for 2.00
+Perhaps for future version 2 releases.
 
 -- Spell list hides army numbers; makes it hard to remember army ID desired.
 
