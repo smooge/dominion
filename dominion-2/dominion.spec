@@ -1,13 +1,13 @@
 Summary: Dominion -- an empire-style multiplayer role playing game
 Name: dominion
 Packager: mark@galassi.org
-%define version 2.8.2
+%define version 2.8.2+
 %define release 0
 Version: %{version}
 Release: %{release}
 Vendor: The Dominion Team
 Distribution: games
-Copyright: Copyright (C) 1988-2003 The Dominion Team, GPL
+Copyright: Copyright (C) 1990-2005 The Dominion Team, GPL
 Source: %{name}-%{version}.tar.gz
 Group: Games
 %define mybuildroot /var/tmp/%{name}-build

@@ -1,3 +1,8 @@
+2005-02-03  Mark Galassi  <mark@galassi.org>
+
+	* configure.ac, dominion.spec: upped the version to 2.8.2+ after
+	the release.
+
 2005-02-02  Mark Galassi  <mark@galassi.org>
 
 	* README, configure.ac, dominion.spec, NEWS: updates to prepare
