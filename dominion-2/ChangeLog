@@ -1,3 +1,9 @@
+2005-02-02  Mark Galassi  <mark@galassi.org>
+
+	* armylib.c (delete_army_nation): fixed another bug in the freeing
+	of armies -- the deletion of the army at the head of the list was
+	not done correctly.
+
 2005-02-01  Mark Galassi  <mark@galassi.org>
 
 	* *.c: followed gcc's advice and replaced all mktemp() calls with

@@ -534,7 +534,7 @@ void do_cn_merge(Snation *np)
       }		/* for y */
     }		/* for x */
 
-  /* now move the army to the correct location and merge.  */
+    /* now move the army to the correct location and merge.  */
     if (bestarmy && (bestarmy->id != ap->id)){
       if (debug >= 2) {
         printf("cn army %d merges with %d.\n",ap->id,bestarmy->id);
@@ -548,7 +548,7 @@ void do_cn_merge(Snation *np)
       args[1].data.num = ap->id;
       args[2].data.num = bestarmy->id;
       printf("%s -- 0x%08lx about to cmd_amerge\n", np->name, (unsigned long) ap);
-      printf("%s -- 0x%08lx  %d about to cmd_amerge\n", np->name, (unsigned long) ap, ap->id);
+      printf("%s -- 0x%08lx  %d about to cmd_amerge %d\n", np->name, (unsigned long) ap, ap->id, bestarmy->id);
       cmd_amerge(np,args);
     }
     printf("%s -- 0x%08lx end of ap loop\n", np->name, (unsigned long) ap);
