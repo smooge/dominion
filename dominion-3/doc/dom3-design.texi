@@ -89,8 +89,9 @@ by the author.
 * Invoking Dominion::           
 * How you can help::            
 * Design goals::                
-* Dominion world files::        
 * Dominion server data structures::  
+* Dominion world files::        
+* Error handling approach::     
 * Internet Dominion Playing Protocol -- IDPP::  
 * Plan of work::                
 * Useful references::           
@@ -249,76 +250,21 @@ the current dominion game.
 @end itemize
 
 
-@node Dominion world files
-@chapter Dominion world files
-
-This chapter contains a description of the file formats for the dominion
-world.
-
-These files typicallly store the standard Dominion structures structures
-@var{Scargo}, @var{Sarmy}, @var{Srace}, @var{Soptions},
-@var{Sconstruction}, @var{Snation}, @var{Sspell}, @var{Sh_spell},
-@var{Sspirit}, @var{Sdiplo}, @var{Ssector}, @var{Sgeo}, @var{Sworld}.
-
-@menu
-* Terrain file::                
-* Nation file::                 
-* Armies file::                 
-@end menu
-
-@node Terrain file
-@section Terrain file
-
-This contains physical information about the world.  This is a
-description of its format.
-
-The major organization is that it contains a list of all the sectors in
-the world, arranged by matrix order @emph{(0, 0)}, @emph{(0, 1)}, and so
-forth.
-
-Integer-type data is stored in network order on the server machine.
-
-Here is a list of what goes in the file.
-
-@table @emph
-
-@item world.topology
-The world topology type.
-
-@item world.xsize
-@itemx world.ysize
-The size of the world.
-
-@item world.sectors[0][0]
-@itemx world.sectors[0][1]
-@itemx world.sectors[0][world.ysize-1]
-@itemx world.sectors[1][0]
-@itemx world.sectors[world.xsize-1][world.ysize-1]
-The individual sectors.
-
-
-@end table
-
-
-
-@node Nation file
-@section Nation file
-
-bla
-
-@node Armies file
-@section Armies file
-
-bla
-
 @node Dominion server data structures
 @chapter Dominion server data structures
 
 Here is a description of the global variables in the Dominion server.
+Keep in mind that the data structures are very closely tied to the file
+formats described below (@pxref{Dominion world files}).
+
+@defvr Constant NAME_LEN
+This is used 
+@example
+#define NAME_LEN 1000		/* max lengths for name-like strings */
+@end example
 
 @defvar Suser
 @example
-#define NAME_LEN 1000		/* max lengths for name-like strings */
 struct s_user @{
   char nation_name[NAME_LEN];
   int is_auth;
@@ -332,6 +278,11 @@ typedef struct s_user Suser;
 extern Suser this_user;
 @end example
 
+@defvar Snation
+
+@end defvar
+
+
 Describes the run-time information associated with the current user.
 This is supposed to allow the server to pick information out of the
 databases for that user, but it should never be necessary to store this
@@ -341,6 +292,252 @@ We could store some of this info in a history file, which would be fun
 and might be a good diagnostic tool.
 @end defvar
 
+
+@node Dominion world files
+@chapter Dominion world files
+
+This chapter contains a description of the file formats for the dominion
+world.
+
+These files typicallly store the standard Dominion structures structures
+@var{Scargo}, @var{Sarmy}, @var{Srace}, @var{Soptions},
+@var{Sconstruction}, @var{Snation}, @var{Sspell}, @var{Sh_spell},
+@var{Sspirit}, @var{Sdiplo}, @var{Ssector}, @var{Sgeo}, @var{Sworld}.
+
+Each time a data structure contains a pointer, the pointer is written
+out as @code{NULL}.  This can be useful because we know if a pointer has
+been assigned.  It can also help to verify file integrity: when the file
+is read, if a pointer is not @code{NULL}, and an error should be
+reported.
+
+There are two ways we could store data, and it might be interesting to
+present the option of both, as determined by a magic number in the first
+two byes.
+
+In the binary format, integer-type data is stored in network order on
+the server machine.  In the ASCII format there is no such issue.
+
+The server always sends these integers to the client in network order or
+in ASCII (I have not yet decided which).
+
+@menu
+* Cross-referencing issues::    
+* Terrain file::                
+* Nation file::                 
+* Armies file::                 
+* Diplomacy file::              
+@end menu
+
+@node Cross-referencing issues
+@section Cross-referencing issues
+
+Frequently the nation and sector data structures reference each other.
+For example, each nation has a list of all the sectors it owns, and each
+sector has a pointer to the nation that owns it.
+
+The issue comes up: ``which of these gets saved to file?''  The
+specification for each data structure and file format has to address
+that issue: only one copy of the information will be saved, and when the
+information is read in, the other copy must be generated properly.
+
+
+@node Terrain file
+@section Terrain file
+
+This contains physical information about the world.  This is a
+description of its format.
+
+The major organization is that it contains a list of all the sectors in
+the world, arranged by matrix order @math{(0, 0)}, @math{(0, 1)}, and so
+forth.
+
+Here is a list of what goes in the file.
+
+@table @code
+
+@item @emph{magic number}
+A magic number telling us if the file is stored in ASCII or binary.
+This magic number should consist of two bytes, both of which have
+reasonable representations as characters:
+
+@example
+#define FORMAT_ASCII_0 'f'
+#define FORMAT_ASCII_1 'a'
+#define FORMAT_BINARY_0 'f'
+#define FORMAT_BINARY_1 'b'
+@end example
+
+
+@item world.topology
+The world topology type.
+
+@item world.xsize
+@itemx world.ysize
+The size of the world.
+
+@item world.sectors[0][0]
+@itemx world.sectors[0][1]
+@itemx ...
+@itemx world.sectors[0][world.ysize-1]
+@itemx world.sectors[1][0]
+@itemx ...
+@itemx world.sectors[world.xsize-1][world.ysize-1]
+The individual sectors.
+
+@end table
+
+
+@menu
+* Terrain file API::            
+@end menu
+
+@node Terrain file API
+@subsection Terrain file API
+
+Here is a description of the routines available for extracting the
+terrain information from the terrain file.  These routines are usually
+called by the server to get the bits of information that the client is
+requesting.
+
+@defvr Constant TERR_FNAME
+The name of the file with the terrain information.
+@example
+#define TERR_FNAME "terrain"
+@end example
+@end defvr
+
+@defvr Constant TERR_FORMAT_ASCII
+@defvrx Constant TERR_FORMAT_BINARY
+Possible return values for @code{terr_get_file_format()}.
+@end defvr
+
+@defvr Constant TERR_TOPOLOGY_TORUS
+For now this is the only topology supported; it is the value returned by
+@code{terr_get_topology()}.
+@end defvr
+
+@deftypefun int terr_get_file_format (char *@var{fname})
+Returns 1 if the file is in ASCII format, 0 otherwise.
+@end deftypefun
+
+@deftypefun Ssector terr_get_topology (char *@var{fname})
+Returns the topology of this world (for now the only implemented
+topology is @code{TERR_TOPOLOGY_TORUS}.
+@end deftypefun
+
+@deftypefun int terr_get_xsize (char *@var{fname})
+@deftypefunx int terr_get_ysize (char *@var{fname})
+These functions tell you the size of the world.
+@end deftypefun
+
+@deftypefun Ssector terr_get_sector (char *@var{fname}, int @var{x}, int @var{y})
+Gets the sector data structure for sector @math{(x, y)} from the given
+file.
+@end deftypefun
+
+The next few routines are for manipulating the world structure as a
+whole.
+
+@deftypefun {Sworld *} terr_world_allocate ()
+Allocates enough space to fit the world.
+@end deftypefun
+
+@deftypefun void terr_load_world (char *@var{fname}, Sworld *@var{wp})
+Takes a terrain file name and a pointer to a world data structure and
+loads all the sectors in.  The world structure pointer @var{wp} should
+be already allocated.
+@end deftypefun
+
+
+@node Nation file
+@section Nation file
+
+This contains a list of all nations in the world.  It is closely modeled
+after the @code{Snation} data structure.  As with the terrain file, the
+data can be stored in ASCII or binary formats, and the same magic number
+is used.
+
+
+@table @code
+
+@item @emph{magic number}
+A magic number telling us if the file is stored in ASCII or binary, see
+@ref{Terrain file} for a description of the magic numbers.
+
+@item nations.n_nations
+How many nations are in the world file.
+
+@item nations.list[0]
+@itemx nations.list[1]
+@itemx ...
+@item nations.list[nations.n_nations-1]
+The individual nation data structures.
+
+@end table
+
+
+@menu
+* Nation file API::             
+@end menu
+
+@node Nation file API
+@subsection Nation file API
+
+Here is a description of the routines available for extracting the
+nation information from the nation file.  These routines are usually
+called by the server to get the bits of information that the client is
+requesting.
+
+
+@defvr Constant NATION_FNAME
+The name of the file with the terrain information.
+@example
+#define NATION_FNAME "nations"
+@end example
+@end defvr
+
+@defvar {static int} nation_last_read
+Initialized to zero, so that the @code{nation_get_next()} mechanism can
+work.
+@end defvar
+
+@defvar {static int} nation_fp
+Initialized to @code{NULL}, then opened the first time a nation is read
+from that file.  Reset to @code{NULL} after the last nation is read and
+the file is closed.  Hmm: must figure out a way to associate these with
+the nation file name.
+@end defvar
+
+@defvr Constant NATION_FORMAT_ASCII
+@defvrx Constant NATION_FORMAT_BINARY
+Possible return values for @code{nation_get_file_format()}.
+@end defvr
+
+@deftypefun int nation_get_n_nations (char *@var{fname})
+Returns the number of nations in the world.
+@end deftypefun
+
+@deftypefun Snation nation_get_next (char *@var{fname})
+Allocates memory for and reads in the next nation structure from the
+given file.
+@end deftypefun
+
+
+@node Armies file
+@section Armies file
+
+bla
+
+@node Diplomacy file
+@section Diplomacy file
+
+bla
+
+@node Error handling approach
+@chapter Error handling approach
+
+If an error condition is met by the Dominion server, the server should
+handle it in an intelligent way
 
 @node Internet Dominion Playing Protocol -- IDPP
 @chapter Internet Dominion Playing Protocol -- IDPP

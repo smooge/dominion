@@ -39,6 +39,7 @@ translation approved by the author.
 * Design goals::
 * Dominion world files::
 * Dominion server data structures::
+* Error handling approach::
 * Internet Dominion Playing Protocol - IDPP::
 * Plan of work::
 * Useful references::
@@ -192,6 +193,20 @@ dominion world.
 structures SCARGO, SARMY, SRACE, SOPTIONS, SCONSTRUCTION, SNATION,
 SSPELL, SH_SPELL, SSPIRIT, SDIPLO, SSECTOR, SGEO, SWORLD.
 
+  Each time a data structure contains a pointer, the pointer is written
+out as NULL.  This can be useful because we know if a pointer has been
+assigned.  It can also help to verify file integrity.
+
+  There are two ways we could store data, and it might be interesting to
+present the option of both, as determined by a magic number in the first
+two byes.
+
+  In the binary format, integer-type data is stored in network order on
+the server machine.  In the ASCII format there is no such issue.
+
+  The server always sends these integers to the client in network order
+or in ASCII (I have not yet decided which).
+
 * Menu:
 
 * Terrain file::
@@ -208,25 +223,67 @@ Terrain file
 description of its format.
 
   The major organization is that it contains a list of all the sectors
-in the world, arranged by matrix order *(0, 0)*, *(0, 1)*, and so forth.
-
-  Integer-type data is stored in network order on the server machine.
+in the world, arranged by matrix order (0, 0), (0, 1), and so forth.
 
   Here is a list of what goes in the file.
 
-*world.topology*
+`*magic number*'
+     A magic number telling us if the file is stored in ASCII or binary.
+     This magic number should consist of two bytes, both of which have
+     reasonable representations as characters:
+
+          #define FORMAT_ASCII_0 'f'
+          #define FORMAT_ASCII_1 'a'
+          #define FORMAT_BINARY_0 'f'
+          #define FORMAT_BINARY_1 'b'
+
+`world.topology'
      The world topology type.
 
-*world.xsize*
-*world.ysize*
+`world.xsize'
+`world.ysize'
      The size of the world.
 
-*world.sectors[0][0]*
-*world.sectors[0][1]*
-*world.sectors[0][world.ysize-1]*
-*world.sectors[1][0]*
-*world.sectors[world.xsize-1][world.ysize-1]*
+`world.sectors[0][0]'
+`world.sectors[0][1]'
+`...'
+`world.sectors[0][world.ysize-1]'
+`world.sectors[1][0]'
+`...'
+`world.sectors[world.xsize-1][world.ysize-1]'
      The individual sectors.
+
+* Menu:
+
+* Terrain file API::
+
+
+File: dom3-design.info,  Node: Terrain file API,  Up: Terrain file
+
+Terrain file API
+----------------
+
+  Here is a description of the routines available for extracting the
+terrain information from the terrain file.
+
+ - Constant: TERR_FNAME
+     The name of the file with the terrain information.
+          #define TERR_FNAME "terrain"
+
+ - Function: int terr_file_format (char *FNAME)
+     Returns 1 if the file is in ASCII format, 0 otherwise.
+
+ - Constant: TERR_FORMAT_ASCII
+ - Constant: TERR_FORMAT_BINARY
+     Possible return values for `terr_file_format'.
+
+ - Function: int terr_xsize (char *FNAME)
+ - Function: int terr_ysize (char *FNAME)
+     These functions tell you the size of the world.
+
+ - Function: Ssector terr_get_sector (char *FNAME, int X, int Y)
+     Gets the sector data structure for sector (x, y) from the given
+     file.
 
 
 File: dom3-design.info,  Node: Nation file,  Next: Armies file,  Prev: Terrain file,  Up: Dominion world files
@@ -245,7 +302,7 @@ Armies file
   bla
 
 
-File: dom3-design.info,  Node: Dominion server data structures,  Next: Internet Dominion Playing Protocol - IDPP,  Prev: Dominion world files,  Up: Top
+File: dom3-design.info,  Node: Dominion server data structures,  Next: Error handling approach,  Prev: Dominion world files,  Up: Top
 
 Dominion server data structures
 *******************************
@@ -275,7 +332,16 @@ Dominion server data structures
      fun and might be a good diagnostic tool.
 
 
-File: dom3-design.info,  Node: Internet Dominion Playing Protocol - IDPP,  Next: Plan of work,  Prev: Dominion server data structures,  Up: Top
+File: dom3-design.info,  Node: Error handling approach,  Next: Internet Dominion Playing Protocol - IDPP,  Prev: Dominion server data structures,  Up: Top
+
+Error handling approach
+***********************
+
+  If an error condition is met by the Dominion server, the server should
+handle it in an intelligent way
+
+
+File: dom3-design.info,  Node: Internet Dominion Playing Protocol - IDPP,  Next: Plan of work,  Prev: Error handling approach,  Up: Top
 
 Internet Dominion Playing Protocol - IDPP
 *****************************************
@@ -491,6 +557,10 @@ Dominion.
 * SET_CLIENT_INFO:                       Internet Dominion Playing Protocol -- IDPP.
 * SET_LOGIN:                             Internet Dominion Playing Protocol -- IDPP.
 * SHUTDOWN:                              Internet Dominion Playing Protocol -- IDPP.
+* terr_file_format:                      Terrain file API.
+* terr_get_sector:                       Terrain file API.
+* terr_xsize:                            Terrain file API.
+* terr_ysize:                            Terrain file API.
 
 
 File: dom3-design.info,  Node: Variable Index,  Next: Type Index,  Prev: Procedure and Macro Index,  Up: Top
@@ -504,6 +574,9 @@ Dominion.
 * Menu:
 
 * Suser:                                 Dominion server data structures.
+* TERR_FNAME:                            Terrain file API.
+* TERR_FORMAT_ASCII:                     Terrain file API.
+* TERR_FORMAT_BINARY:                    Terrain file API.
 
 
 File: dom3-design.info,  Node: Type Index,  Prev: Variable Index,  Up: Top
@@ -518,24 +591,26 @@ Type Index
 
 Tag Table:
 Node: Top250
-Node: Overview1541
-Node: Getting and installing the Dominion prototype2569
-Node: Invoking Dominion3130
-Node: How you can help3696
-Node: Design goals4037
-Node: Dominion world files6070
-Node: Terrain file6571
-Node: Nation file7326
-Node: Armies file7472
-Node: Dominion server data structures7597
-Node: Internet Dominion Playing Protocol - IDPP8680
-Node: Plan of work10865
-Node: Useful references12452
-Node: Dominion authors12864
-Node: Bibliography13496
-Node: Concept Index14756
-Node: Procedure and Macro Index15163
-Node: Variable Index16524
-Node: Type Index16826
+Node: Overview1569
+Node: Getting and installing the Dominion prototype2597
+Node: Invoking Dominion3158
+Node: How you can help3724
+Node: Design goals4065
+Node: Dominion world files6098
+Node: Terrain file7209
+Node: Terrain file API8292
+Node: Nation file9139
+Node: Armies file9285
+Node: Dominion server data structures9410
+Node: Error handling approach10475
+Node: Internet Dominion Playing Protocol - IDPP10788
+Node: Plan of work12965
+Node: Useful references14552
+Node: Dominion authors14964
+Node: Bibliography15596
+Node: Concept Index16856
+Node: Procedure and Macro Index17263
+Node: Variable Index18860
+Node: Type Index19339
 
 End Tag Table
