@@ -258,12 +258,20 @@ Keep in mind that the data structures are very closely tied to the file
 formats described below (@pxref{Dominion world files}).
 
 @defvr Constant NAME_LEN
-This is used 
+This is used for almost all character strings; it is a generous sizing.
 @example
 #define NAME_LEN 1000		/* max lengths for name-like strings */
 @end example
+@end defvr
 
-@defvar Suser
+@deftp {Data type} Suser structure
+Describes the run-time information associated with the current user.
+This is supposed to allow the server to pick information out of the
+databases for that user, but it should never be necessary to store this
+structure in the world file.
+
+We could store some of this info in a history file, which would be fun
+and might be a good diagnostic tool.
 @example
 struct s_user @{
   char nation_name[NAME_LEN];
@@ -274,23 +282,29 @@ struct s_user @{
 @};
 
 typedef struct s_user Suser;
+@end example
+@end deftp
 
+@deftypevar {Variable} Suser this_user
+Used by the forked-off server to store current run-time information.
+@example
 extern Suser this_user;
 @end example
+@end deftypevar
 
-@defvar Snation
+@deftp {Data type} Snation
+Describes a given nation and all that it owns.
+@example
+struct s_nation @{
+  char nation_name[NAME_LEN];
+  Srace race;
+  Sarmy *alist;
+  Spt *ptlist;
+@};
 
-@end defvar
-
-
-Describes the run-time information associated with the current user.
-This is supposed to allow the server to pick information out of the
-databases for that user, but it should never be necessary to store this
-structure in the world file.
-
-We could store some of this info in a history file, which would be fun
-and might be a good diagnostic tool.
-@end defvar
+typedef struct s_nation Snation;
+@end example
+@end deftp
 
 
 @node Dominion world files
@@ -496,10 +510,10 @@ The name of the file with the terrain information.
 @end example
 @end defvr
 
-@defvar {static int} nation_last_read
+@deftypevar {Variable} {static int} nation_last_read
 Initialized to zero, so that the @code{nation_get_next()} mechanism can
 work.
-@end defvar
+@end deftypevar
 
 @defvar {static int} nation_fp
 Initialized to @code{NULL}, then opened the first time a nation is read
@@ -512,6 +526,10 @@ the nation file name.
 @defvrx Constant NATION_FORMAT_BINARY
 Possible return values for @code{nation_get_file_format()}.
 @end defvr
+
+@deftypefun int terr_get_file_format (char *@var{fname})
+Returns 1 if the file is in ASCII format, 0 otherwise.
+@end deftypefun
 
 @deftypefun int nation_get_n_nations (char *@var{fname})
 Returns the number of nations in the world.

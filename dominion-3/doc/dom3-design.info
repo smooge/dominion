@@ -37,8 +37,8 @@ translation approved by the author.
 * Invoking Dominion::
 * How you can help::
 * Design goals::
-* Dominion world files::
 * Dominion server data structures::
+* Dominion world files::
 * Error handling approach::
 * Internet Dominion Playing Protocol - IDPP::
 * Plan of work::
@@ -126,7 +126,7 @@ instructions on how to get a current snapshot, look through the code and
 documentation, and make suggestions or write code.
 
 
-File: dom3-design.info,  Node: Design goals,  Next: Dominion world files,  Prev: How you can help,  Up: Top
+File: dom3-design.info,  Node: Design goals,  Next: Dominion server data structures,  Prev: How you can help,  Up: Top
 
 Design goals
 ************
@@ -181,7 +181,53 @@ Design goals
           resembling the current dominion game.
 
 
-File: dom3-design.info,  Node: Dominion world files,  Next: Dominion server data structures,  Prev: Design goals,  Up: Top
+File: dom3-design.info,  Node: Dominion server data structures,  Next: Dominion world files,  Prev: Design goals,  Up: Top
+
+Dominion server data structures
+*******************************
+
+  Here is a description of the global variables in the Dominion server.
+Keep in mind that the data structures are very closely tied to the file
+formats described below (*note Dominion world files::.).
+
+ - Constant: NAME_LEN
+     This is used for almost all character strings; it is a generous
+     sizing.
+          #define NAME_LEN 1000		/* max lengths for name-like strings */
+
+ - Suser:
+     Describes the run-time information associated with the current
+     user.  This is supposed to allow the server to pick information
+     out of the databases for that user, but it should never be
+     necessary to store this structure in the world file.
+
+     We could store some of this info in a history file, which would be
+     fun and might be a good diagnostic tool.
+          struct s_user {
+            char nation_name[NAME_LEN];
+            int is_auth;
+            char client_info[NAME_LEN];
+            char login_time[NAME_LEN];
+            char logout_time[NAME_LEN];
+          };
+          
+          typedef struct s_user Suser;
+          
+          extern Suser this_user;
+
+ - Variable: Snation
+     Describes a given nation and all that it owns.
+          struct s_nation {
+            char nation_name[NAME_LEN];
+            Srace race;
+            Sarmy *alist;
+            Spt *ptlist;
+          };
+          
+          typedef struct s_nation Snation;
+
+
+File: dom3-design.info,  Node: Dominion world files,  Next: Error handling approach,  Prev: Dominion server data structures,  Up: Top
 
 Dominion world files
 ********************
@@ -194,8 +240,9 @@ structures SCARGO, SARMY, SRACE, SOPTIONS, SCONSTRUCTION, SNATION,
 SSPELL, SH_SPELL, SSPIRIT, SDIPLO, SSECTOR, SGEO, SWORLD.
 
   Each time a data structure contains a pointer, the pointer is written
-out as NULL.  This can be useful because we know if a pointer has been
-assigned.  It can also help to verify file integrity.
+out as `NULL'.  This can be useful because we know if a pointer has
+been assigned.  It can also help to verify file integrity: when the file
+is read, if a pointer is not `NULL', and an error should be reported.
 
   There are two ways we could store data, and it might be interesting to
 present the option of both, as determined by a magic number in the first
@@ -209,12 +256,29 @@ or in ASCII (I have not yet decided which).
 
 * Menu:
 
+* Cross-referencing issues::
 * Terrain file::
 * Nation file::
 * Armies file::
+* Diplomacy file::
 
 
-File: dom3-design.info,  Node: Terrain file,  Next: Nation file,  Up: Dominion world files
+File: dom3-design.info,  Node: Cross-referencing issues,  Next: Terrain file,  Up: Dominion world files
+
+Cross-referencing issues
+========================
+
+  Frequently the nation and sector data structures reference each other.
+For example, each nation has a list of all the sectors it owns, and each
+sector has a pointer to the nation that owns it.
+
+  The issue comes up: "which of these gets saved to file?"  The
+specification for each data structure and file format has to address
+that issue: only one copy of the information will be saved, and when the
+information is read in, the other copy must be generated properly.
+
+
+File: dom3-design.info,  Node: Terrain file,  Next: Nation file,  Prev: Cross-referencing issues,  Up: Dominion world files
 
 Terrain file
 ============
@@ -264,26 +328,47 @@ Terrain file API
 ----------------
 
   Here is a description of the routines available for extracting the
-terrain information from the terrain file.
+terrain information from the terrain file.  These routines are usually
+called by the server to get the bits of information that the client is
+requesting.
 
  - Constant: TERR_FNAME
      The name of the file with the terrain information.
           #define TERR_FNAME "terrain"
 
- - Function: int terr_file_format (char *FNAME)
-     Returns 1 if the file is in ASCII format, 0 otherwise.
-
  - Constant: TERR_FORMAT_ASCII
  - Constant: TERR_FORMAT_BINARY
-     Possible return values for `terr_file_format'.
+     Possible return values for `terr_get_file_format()'.
 
- - Function: int terr_xsize (char *FNAME)
- - Function: int terr_ysize (char *FNAME)
+ - Constant: TERR_TOPOLOGY_TORUS
+     For now this is the only topology supported; it is the value
+     returned by `terr_get_topology()'.
+
+ - Function: int terr_get_file_format (char *FNAME)
+     Returns 1 if the file is in ASCII format, 0 otherwise.
+
+ - Function: Ssector terr_get_topology (char *FNAME)
+     Returns the topology of this world (for now the only implemented
+     topology is `TERR_TOPOLOGY_TORUS'.
+
+ - Function: int terr_get_xsize (char *FNAME)
+ - Function: int terr_get_ysize (char *FNAME)
      These functions tell you the size of the world.
 
  - Function: Ssector terr_get_sector (char *FNAME, int X, int Y)
      Gets the sector data structure for sector (x, y) from the given
      file.
+
+  The next few routines are for manipulating the world structure as a
+whole.
+
+ - Function: Sworld * terr_world_allocate ()
+     Allocates enough space to fit the world.
+
+ - Function: void terr_load_world (char *FNAME, Sworld *WP)
+     Takes a terrain file name and a pointer to a world data structure
+     and loads all the sectors in.  The world structure pointer WP
+     should be already allocated.
 
 
 File: dom3-design.info,  Node: Nation file,  Next: Armies file,  Prev: Terrain file,  Up: Dominion world files
@@ -291,10 +376,67 @@ File: dom3-design.info,  Node: Nation file,  Next: Armies file,  Prev: Terrain f
 Nation file
 ===========
 
-  bla
+  This contains a list of all nations in the world.  It is closely
+modeled after the `Snation' data structure.  As with the terrain file,
+the data can be stored in ASCII or binary formats, and the same magic
+number is used.
+
+`*magic number*'
+     A magic number telling us if the file is stored in ASCII or
+     binary, see *Note Terrain file:: for a description of the magic
+     numbers.
+
+`nations.n_nations'
+     How many nations are in the world file.
+
+`nations.list[0]'
+`nations.list[1]'
+`...'
+`nations.list[nations.n_nations-1]'
+     The individual nation data structures.
+
+* Menu:
+
+* Nation file API::
 
 
-File: dom3-design.info,  Node: Armies file,  Prev: Nation file,  Up: Dominion world files
+File: dom3-design.info,  Node: Nation file API,  Up: Nation file
+
+Nation file API
+---------------
+
+  Here is a description of the routines available for extracting the
+nation information from the nation file.  These routines are usually
+called by the server to get the bits of information that the client is
+requesting.
+
+ - Constant: NATION_FNAME
+     The name of the file with the terrain information.
+          #define NATION_FNAME "nations"
+
+ - Variable: static int
+     Initialized to zero, so that the `nation_get_next()' mechanism can
+     work.
+
+ - Variable: static int
+     Initialized to `NULL', then opened the first time a nation is read
+     from that file.  Reset to `NULL' after the last nation is read and
+     the file is closed.  Hmm: must figure out a way to associate these
+     with the nation file name.
+
+ - Constant: NATION_FORMAT_ASCII
+ - Constant: NATION_FORMAT_BINARY
+     Possible return values for `nation_get_file_format()'.
+
+ - Function: int nation_get_n_nations (char *FNAME)
+     Returns the number of nations in the world.
+
+ - Function: Snation nation_get_next (char *FNAME)
+     Allocates memory for and reads in the next nation structure from
+     the given file.
+
+
+File: dom3-design.info,  Node: Armies file,  Next: Diplomacy file,  Prev: Nation file,  Up: Dominion world files
 
 Armies file
 ===========
@@ -302,37 +444,15 @@ Armies file
   bla
 
 
-File: dom3-design.info,  Node: Dominion server data structures,  Next: Error handling approach,  Prev: Dominion world files,  Up: Top
+File: dom3-design.info,  Node: Diplomacy file,  Prev: Armies file,  Up: Dominion world files
 
-Dominion server data structures
-*******************************
+Diplomacy file
+==============
 
-  Here is a description of the global variables in the Dominion server.
-
- - Variable: Suser
-          #define NAME_LEN 1000		/* max lengths for name-like strings */
-          struct s_user {
-            char nation_name[NAME_LEN];
-            int is_auth;
-            char client_info[NAME_LEN];
-            char login_time[NAME_LEN];
-            char logout_time[NAME_LEN];
-          };
-          
-          typedef struct s_user Suser;
-          
-          extern Suser this_user;
-
-     Describes the run-time information associated with the current
-     user.  This is supposed to allow the server to pick information
-     out of the databases for that user, but it should never be
-     necessary to store this structure in the world file.
-
-     We could store some of this info in a history file, which would be
-     fun and might be a good diagnostic tool.
+  bla
 
 
-File: dom3-design.info,  Node: Error handling approach,  Next: Internet Dominion Playing Protocol - IDPP,  Prev: Dominion server data structures,  Up: Top
+File: dom3-design.info,  Node: Error handling approach,  Next: Internet Dominion Playing Protocol - IDPP,  Prev: Dominion world files,  Up: Top
 
 Error handling approach
 ***********************
@@ -551,16 +671,21 @@ Dominion.
 * GET_LEGAL_MOVES:                       Internet Dominion Playing Protocol -- IDPP.
 * GET_SECTOR_INFO:                       Internet Dominion Playing Protocol -- IDPP.
 * HELP:                                  Internet Dominion Playing Protocol -- IDPP.
+* nation_get_n_nations:                  Nation file API.
+* nation_get_next:                       Nation file API.
 * PASSWD:                                Internet Dominion Playing Protocol -- IDPP.
 * PASSWORD:                              Internet Dominion Playing Protocol -- IDPP.
 * QUIT:                                  Internet Dominion Playing Protocol -- IDPP.
 * SET_CLIENT_INFO:                       Internet Dominion Playing Protocol -- IDPP.
 * SET_LOGIN:                             Internet Dominion Playing Protocol -- IDPP.
 * SHUTDOWN:                              Internet Dominion Playing Protocol -- IDPP.
-* terr_file_format:                      Terrain file API.
+* terr_get_file_format:                  Terrain file API.
 * terr_get_sector:                       Terrain file API.
-* terr_xsize:                            Terrain file API.
-* terr_ysize:                            Terrain file API.
+* terr_get_topology:                     Terrain file API.
+* terr_get_xsize:                        Terrain file API.
+* terr_get_ysize:                        Terrain file API.
+* terr_load_world:                       Terrain file API.
+* terr_world_allocate:                   Terrain file API.
 
 
 File: dom3-design.info,  Node: Variable Index,  Next: Type Index,  Prev: Procedure and Macro Index,  Up: Top
@@ -573,10 +698,16 @@ Dominion.
 
 * Menu:
 
-* Suser:                                 Dominion server data structures.
+* NAME_LEN:                              Dominion server data structures.
+* NATION_FNAME:                          Nation file API.
+* NATION_FORMAT_ASCII:                   Nation file API.
+* NATION_FORMAT_BINARY:                  Nation file API.
+* Snation:                               Dominion server data structures.
+* static int:                            Nation file API.
 * TERR_FNAME:                            Terrain file API.
 * TERR_FORMAT_ASCII:                     Terrain file API.
 * TERR_FORMAT_BINARY:                    Terrain file API.
+* TERR_TOPOLOGY_TORUS:                   Terrain file API.
 
 
 File: dom3-design.info,  Node: Type Index,  Prev: Variable Index,  Up: Top
@@ -588,6 +719,9 @@ Type Index
 
 * Menu:
 
+* :                                      Dominion server data structures.
+
+
 
 Tag Table:
 Node: Top250
@@ -596,21 +730,24 @@ Node: Getting and installing the Dominion prototype2597
 Node: Invoking Dominion3158
 Node: How you can help3724
 Node: Design goals4065
-Node: Dominion world files6098
-Node: Terrain file7209
-Node: Terrain file API8292
-Node: Nation file9139
-Node: Armies file9285
-Node: Dominion server data structures9410
-Node: Error handling approach10475
-Node: Internet Dominion Playing Protocol - IDPP10788
-Node: Plan of work12965
-Node: Useful references14552
-Node: Dominion authors14964
-Node: Bibliography15596
-Node: Concept Index16856
-Node: Procedure and Macro Index17263
-Node: Variable Index18860
-Node: Type Index19339
+Node: Dominion server data structures6109
+Node: Dominion world files7671
+Node: Cross-referencing issues8927
+Node: Terrain file9555
+Node: Terrain file API10671
+Node: Nation file12354
+Node: Nation file API13103
+Node: Armies file14304
+Node: Diplomacy file14452
+Node: Error handling approach14586
+Node: Internet Dominion Playing Protocol - IDPP14888
+Node: Plan of work17065
+Node: Useful references18652
+Node: Dominion authors19064
+Node: Bibliography19696
+Node: Concept Index20956
+Node: Procedure and Macro Index21363
+Node: Variable Index23253
+Node: Type Index24097
 
 End Tag Table

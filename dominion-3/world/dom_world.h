@@ -1,7 +1,7 @@
-  /* dom_world.h -- general include file for dominion world data files */
+/* dom_world.h -- general include file for dominion world data files */
 
-#ifndef _DOMINION_H___
-#define _DOMINION_H___
+#ifndef _DOM_WORLD_H___
+#define _DOM_WORLD_H___
 
 /*
  * Copyright (C) 1990 Free Software Foundation, Inc.
