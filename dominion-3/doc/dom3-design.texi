@@ -1,0 +1,588 @@
+\input texinfo @c -*-texinfo-*-
+@c %**start of header
+@setfilename dom3-design.info
+@settitle Dominion Version 3 Design Document
+
+@include version.texi
+
+@dircategory Games
+@direntry
+* Dominion-design: (dom3-design).         Dominion Version 3 Design Document
+@end direntry
+
+@setchapternewpage off
+@c Choices for setchapternewpage are {on,off,odd}.
+@paragraphindent 2
+@c %**end of header
+
+@iftex
+@finalout
+@c DL: lose the egregious vertical whitespace, esp. around examples
+@c but paras in @defun-like things don't have parindent
+@parskip 4pt plus 1pt
+@end iftex
+
+@titlepage
+@title Dominion Design Document
+@subtitle For use with Dominion @value{VERSION}
+@subtitle Last updated @value{UPDATED}
+@author Mark Galassi
+@author Los Alamos National Laboratory
+@author @email{rosalia@@nis.lanl.gov}
+
+@page
+@vskip 0pt plus 1filll
+Copyright @copyright{} 1997 The Dominion Project
+
+Permission is granted to make and distribute verbatim copies of
+this manual provided the copyright notice and this permission notice
+are preserved on all copies.
+
+Permission is granted to copy and distribute modified versions of this
+manual under the conditions for verbatim copying, provided that the entire
+resulting derived work is distributed under the terms of a permission
+notice identical to this one.
+
+Permission is granted to copy and distribute translations of this manual
+into another language, under the above conditions for modified versions,
+except that this permission notice may be stated in a translation approved
+by the author.
+@end titlepage
+
+
+@ifinfo
+@node Top, Overview, (dir), (dir)
+@top Dominion Version 3 Design Document
+@end ifinfo
+
+@ifinfo
+This file documents the Dominion design.
+
+Copyright (C) 1997 The Dominion Project
+
+Permission is granted to make and distribute verbatim copies of
+this manual provided the copyright notice and this permission notice
+are preserved on all copies.
+
+@ignore
+Permission is granted to process this file through TeX and print the
+results, provided the printed document carries copying permission
+notice identical to this one except for the removal of this paragraph
+(this paragraph not being relevant to the printed manual).
+
+@end ignore
+Permission is granted to copy and distribute modified versions of this
+manual under the conditions for verbatim copying, provided that the entire
+resulting derived work is distributed under the terms of a permission
+notice identical to this one.
+
+Permission is granted to copy and distribute translations of this manual
+into another language, under the above conditions for modified versions,
+except that this permission notice may be stated in a translation approved
+by the author.
+@end ifinfo
+
+
+@menu
+* Overview::                    
+* Getting and installing the Dominion prototype::  
+* Invoking Dominion::           
+* How you can help::            
+* Design goals::                
+* Dominion world files::        
+* Dominion server data structures::  
+* Internet Dominion Playing Protocol -- IDPP::  
+* Plan of work::                
+* Useful references::           
+* Dominion authors::            
+* Bibliography::                
+* Concept Index::               
+* Procedure and Macro Index::   
+* Variable Index::              
+* Type Index::                  
+@end menu
+
+@node Overview
+@chapter Overview
+
+@noindent
+Dominion is an @emph{empire-style} game, originally developed by Mark
+Galassi and a group of his students at Stony Brook in the late 1980s.
+
+Dominion was inspired at first by the very imaginative but poorly coded
+game of Conquer, written by Ed Barlow and maintained by Adam Bryant.
+
+Dominion quickly became very popular and is still surprising popular,
+even in the mid to late 1990s, when client-server games with graphical
+user interfaces are the norm.  In fact, it seems that some popular
+commercial games like civilization have taken much inspiration from
+Dominion.
+
+Since there still seems to be a need for a game like Dominion, but with
+a client/server based core and the possibility of writing GUIs for it, I
+thought it would be good to begin a re-design effort for Dominion.
+
+This document collects my ideas, along with those of the Dominion team,
+on how Dominion-3 should look.
+
+
+@node Getting and installing the Dominion prototype
+@chapter Getting and installing the Dominion prototype
+
+Dominion should run nicely on any UNIX platform.
+
+You can obtain Dominion from the anonymous ftp site
+@url{ftp://max.physics.sunysb.edu/pub/dominion-snap.tar.gz}
+
+You can then follow instructions in the INSTALL file, which will
+basically tell you that to install the game and data files you run:
+
+@smallexample
+./configure
+make install
+@end smallexample
+
+
+@node Invoking Dominion
+@chapter Invoking Dominion
+
+To start a game:
+
+@smallexample
+make new-world
+[answer questions]
+dom_server
+dom_add
+@end smallexample
+
+@noindent
+and to play a turn for your nation:
+
+@example
+dominion
+@end example
+
+@strong{NOTE:} the current snapshots do not yet work like this.  Right
+now you can follow the @kbd{configure} and @kbd{make install} steps,
+then start the server with @kbd{dserver}, and then do @kbd{telnet
+server-hostname 4430}, since 4430 is the dominion port.
+
+
+@node How you can help
+@chapter How you can help
+
+See the node @ref{Getting and installing the Dominion prototype} for
+instructions on how to get a current snapshot, look through the code and
+documentation, and make suggestions or write code.
+
+
+@node Design goals
+@chapter Design goals
+
+Here are some of the requirements we have for Dominion-3.
+
+@itemize @bullet
+
+@item
+Dominion should follow the GNU coding standards.
+
+@item
+Dominion should provide essentially the same game as version 2, with the
+same world and rules.  Among other things, the dom_update program should
+remain virtually identical.
+
+@item
+Dominion should allow convenient network play, probably with a
+client-server split.
+
+@item
+The client-server split should provide a certain amount of
+authentication and security.
+
+@item
+The server should have access to the world files, and communicate the
+information to the clients one little bit at a time, with a SENDME type
+of protocol.  The server will know how much the client's nation is
+allowed to know, and thus decide how much can be sent.
+
+@item
+The Dominion exec file language should be replaced by a set of Scheme
+expressions, and Dominion should parse them using Guile.
+
+@item
+The rules for what information is allowed to what nation should be
+formulated in such a way as to allow a pruned tree search for AI robot
+players (CNs).  This representation could be strongly aided by using
+Guile.
+
+@item
+Dominion-3 should not take any longer to play than Dominion-2.  A
+careful control must be kept on the game's complexity.
+
+@item
+Being able to form lisp lists representing moves might help keep the
+game short, because smart advanced clients can offer composite
+high-level moves, such as ``take a nearby sector with all my armies''.
+
+@item
+The first release of Dominion-3 should ship with at least:
+
+@itemize @minus
+@item
+A server program.
+
+@item
+An administrative client to run makeworld.
+
+@item
+An administrative client to add nations.
+
+@item
+An administrative client to update the world.
+
+@item
+A curses client to play the game, with the interface strongly resembling
+the current dominion game.
+
+@end itemize
+
+@end itemize
+
+
+@node Dominion world files
+@chapter Dominion world files
+
+This chapter contains a description of the file formats for the dominion
+world.
+
+These files typicallly store the standard Dominion structures structures
+@var{Scargo}, @var{Sarmy}, @var{Srace}, @var{Soptions},
+@var{Sconstruction}, @var{Snation}, @var{Sspell}, @var{Sh_spell},
+@var{Sspirit}, @var{Sdiplo}, @var{Ssector}, @var{Sgeo}, @var{Sworld}.
+
+@menu
+* Terrain file::                
+* Nation file::                 
+* Armies file::                 
+@end menu
+
+@node Terrain file
+@section Terrain file
+
+This contains physical information about the world.
+
+
+@node Nation file
+@section Nation file
+
+bla
+
+@node Armies file
+@section Armies file
+
+bla
+
+@node Dominion server data structures
+@chapter Dominion server data structures
+
+Here is a description of the global variables in the Dominion server.
+
+@defvar Suser
+@example
+#define NAME_LEN 1000		/* max lengths for name-like strings */
+struct s_user @{
+  char nation_name[NAME_LEN];
+  int is_auth;
+  char client_info[NAME_LEN];
+  char login_time[NAME_LEN];
+  char logout_time[NAME_LEN];
+@};
+
+typedef struct s_user Suser;
+
+extern Suser this_user;
+@end example
+
+Describes the run-time information associated with the current user.
+This is supposed to allow the server to pick information out of the
+databases for that user, but it should never be necessary to store this
+structure in the world file.
+
+We could store some of this info in a history file, which would be fun
+and might be a good diagnostic tool.
+@end defvar
+
+
+@node Internet Dominion Playing Protocol -- IDPP
+@chapter Internet Dominion Playing Protocol -- IDPP
+@cindex Internet Dominion Playing Protocol
+@cindex IDPP
+@cindex Protocol -- for dominion on internet
+
+The Internet Dominion Playing Protocol (IDPP) is the elementary language
+accepted by the Dominion server.  I based it somewhat on the SMTP
+interface, since I am acustomed to typing at an SMTP port.
+
+The server reads a line of input from the client and parses it.  The
+first word (separated by the space character) is the command, the rest
+of the line contains arguments.
+
+The client does not @strong{yet} do much with the protocol, but the
+server understands the following commands, so you can practice telneting
+to the Dominion server port (by default 4430), and typing these commands
+at it.
+
+@deffn IDPP HELP {<no args>}
+Prints a list of the available commands.
+@end deffn
+
+@deffn IDPP QUIT {<no args>}
+@deffnx IDPP CLOSE {<no args>}
+These do the same thing: they cause a shutdown of the connection with
+this particular client, while the server continues to be available for
+future connections.
+@end deffn
+
+@deffn IDPP SHUTDOWN {<no args>}
+Shuts down the server; requires game master privilege.
+@end deffn
+
+@deffn IDPP SET_LOGIN nation_name
+Logs you in as the given nation, but you cannot do anything until you
+also supply the password.
+@end deffn
+
+@deffn IDPP PASSWD pass
+@deffnx IDPP PASSWORD pass
+Sets your password.  If the password is correct, and your nation was a
+valid nation, you are considered authenticated.
+@end deffn
+
+@deffn IDPP AUTH? {<no args>}
+Sends back the string ``AUTH TRUE'' if the nation is authenticated, or
+``AUTH FALSE'' if it is not.
+@end deffn
+
+@deffn IDPP GET_CURRENT_NATION {<no args>}
+Sends back a string with the nation name.
+@end deffn
+
+@deffn IDPP GET_SECTOR_INFO x y
+Returns as much information about the sector as that nation is allowed
+to know.  <not yet implemented, format not yet specified>
+@end deffn
+
+@deffn IDPP SET_CLIENT_INFO client_info_string
+Saves a string with information about the given client.
+@end deffn
+
+@deffn IDPP GET_CLIENT_INFO {<no args>}
+Returns the client information string.
+@end deffn
+
+@deffn IDPP GET_LEGAL_MOVES {<no args>}
+<not yet implemented, format not yet specified>
+@end deffn
+
+
+@node Plan of work
+@chapter Plan of work
+
+It is very important that we plan a series of prototyping manouvers that
+can be carried out by a core of prototypers who have not committed time
+to the project yet.
+
+If the prototypes are successful, then I expect that someone on the team
+will be willing to start real development of Dominion.
+
+Here is a tentative list of prototyping actions that should be performed
+to gain some momentum on Dominion.
+
+@enumerate
+
+@item
+Explore high level socket libraries.  Using low level BSD sockets might
+be foolish.  I am not up to date on this field, but I know that the high
+level languages (Perl, Scheme, Python, TCL) all have rather nice
+high-level mechanisms for setting up connections.
+
+[Done: not much in terms of high-level client/server libraries, but I
+have written the socket code to do the dominion client/server.]
+
+@item
+Redefine the exec file format using Scheme syntax, and try to implement
+a proof of concept case using Guile.
+
+@item
+Define the protocol between client and server, and clarify its
+relationship with the new exec file format.
+
+[idea: have the server calculate all possible allowed moves to one ply,
+and pass them back to the client when the client asks "what legal moves
+do I have?"]
+
+@item
+Test the aforementioned protocol with a simple server (for example a
+server for a very trivial game like tic-tac-toe), and a telnet interface
+for the client.
+
+@end enumerate
+
+
+@node  Useful references
+@chapter Useful references
+
+If you are interested in joining the development of Dominion, please
+contact Mark Galassi (rosalia@@nis-mail.lanl.gov).  To get up to speed
+on the issues and technologies involved, you could peruse these network
+resources.
+
+@itemize @bullet
+
+@item
+@url{ftp://max.physics.sunysb.edu/pub/}
+
+
+@end itemize
+
+
+@node Dominion authors
+@chapter Dominion authors
+
+I am collecting here the list of authors who are to have access to the
+CVS repository.
+
+@itemize @bullet
+
+@item
+Mark Galassi, @email{rosalia@@nis.lanl.gov}
+@url{http://nis-www.lanl.gov/~rosalia/}
+
+@item
+John Nielsen, @email{jnielsen@@chemistry.ohio-state.edu}
+
+@item
+Jack Needles, @email{prydain@@infinet.com}
+
+@item
+Bernie Griemser, @email{BGRIESMER@@CSI.compuserve.com}
+
+@item
+Stephen Smoogen, @email{smooge@@nis.lanl.gov}
+
+
+
+@end itemize
+
+@noindent
+None of these people have written code yet, but they are participating
+in or making comments on the strawman design.
+
+@node Bibliography
+@chapter Bibliography
+
+@table @asis
+@item [IEEE]
+@pindex IEEE
+@cite{IEEE Standard 1178-1990.  IEEE Standard for the Scheme
+Programming Language.}  IEEE, New York, 1991.
+
+@item [Simply]
+@pindex Simply
+Brian Harvey and Matthew Wright.
+@cite{Simply Scheme: Introducing Computer Science}
+MIT Press, 1994 ISBN 0-262-08226-8
+
+@item [SICP]
+@pindex SICP
+Harold Abelson and Gerald Jay Sussman with Julie Sussman.
+@cite{Structure and Interpretation of Computer Programs.}
+MIT Press, Cambridge, 1985.
+
+@item [R4RS]
+@pindex R4RS
+William Clinger and Jonathan Rees, Editors.
+@ifset html
+<A HREF="http://www-swiss.ai.mit.edu/~jaffer/r4rs_toc.html">
+@end ifset
+Revised(4) Report on the Algorithmic Language Scheme.
+@ifset html
+</A>
+@end ifset
+In @cite{ACM Lisp Pointers IV} (July-September 1991).
+@ifinfo
+
+@ref{Top, , , r4rs, Revised(4) Report on the Algorithmic Language
+Scheme}.
+@end ifinfo
+
+@item [SLIB]
+@pindex SLIB
+Todd R. Eigenschink, Dave Love, and Aubrey Jaffer.
+@ifset html
+<A HREF="http://www-swiss.ai.mit.edu/~jaffer/slib_toc.html">
+@end ifset
+SLIB, The Portable Scheme Library.
+@ifset html
+</A>
+@end ifset
+Edition 2.01, for SLIB version 2a2, January 1995.
+@ifinfo
+
+@ref{Top, , , slib, SLIB}.
+@end ifinfo
+
+@item [JACAL]
+@pindex JACAL
+Aubrey Jaffer.
+@ifset html
+<A HREF="http://www-swiss.ai.mit.edu/~jaffer/jacal_toc.html">
+@end ifset
+JACAL Symbolic Mathematics System.
+@ifset html
+</A>
+@end ifset
+Version 1a5, April 1994.
+@ifinfo
+
+@ref{Top, , , jacal, JACAL}.
+@end ifinfo
+@end table
+
+@table @file
+@item scm.texi
+@itemx scm.info
+Documentation of @code{scm} extensions (beyond Scheme standards).
+Documentation on the internal representation and how to extend or
+include @code{scm} in other programs.
+@end table
+
+@node Concept Index
+@unnumbered Concept Index
+
+@printindex cp
+
+@node Procedure and Macro Index
+@unnumbered Procedure and Macro Index
+
+This is an alphabetical list of all the procedures and macros in Dominion.
+
+@printindex fn
+
+@node Variable Index
+@unnumbered Variable Index
+
+This is an alphabetical list of the major global variables in Dominion.
+
+@printindex vr
+
+@node Type Index
+@unnumbered Type Index
+
+This is an alphabetical list of the major data structures in Dominion.
+
+@printindex tp
+
+@contents
+
+@bye

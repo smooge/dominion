@@ -1,0 +1,3 @@
+@set UPDATED 10 January 1997
+@set EDITION 3.0-interim
+@set VERSION 3.0-interim
