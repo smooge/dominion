@@ -242,7 +242,7 @@ void parse_options(int argc, char *argv[])
 {
   optrega(&port, OPT_INT, 'p', "port", "Port");
   optrega(&do_background_self, OPT_FLAG, 'b', "background", "Background");
-  optrega(&debug, FLAG, 'd', "debug", "Debug");
+  optrega(&debug, OPT_FLAG, 'd', "debug", "Debug");
   getopts(argc, argv);
   /* at this point, port is still in host byte order, so now I change
      to network byte order */

@@ -1,5 +1,5 @@
-This is Info file dom3-design.info, produced by Makeinfo version 1.67
-from the input file dom3-design.texi.
+This is dom3-design.info, produced by makeinfo version 4.3 from
+dom3-design.texi.
 
 INFO-DIR-SECTION Games
 START-INFO-DIR-ENTRY
@@ -40,7 +40,7 @@ translation approved by the author.
 * Dominion server data structures::
 * Dominion world files::
 * Error handling approach::
-* Internet Dominion Playing Protocol - IDPP::
+* Internet Dominion Playing Protocol -- IDPP::
 * Plan of work::
 * Useful references::
 * Dominion authors::
@@ -56,7 +56,7 @@ File: dom3-design.info,  Node: Overview,  Next: Getting and installing the Domin
 Overview
 ********
 
-Dominion is an *empire-style* game, originally developed by Mark
+Dominion is an _empire-style_ game, originally developed by Mark
 Galassi and a group of his students at Stony Brook in the late 1980s.
 
   Dominion was inspired at first by the very imaginative but poorly
@@ -85,7 +85,9 @@ Getting and installing the Dominion prototype
   Dominion should run nicely on any UNIX platform.
 
   You can obtain Dominion from the anonymous ftp site
-`ftp://max.physics.sunysb.edu/pub/dominion-snap.tar.gz'
+<ftp://max.physics.sunysb.edu/pub/> (this ftp server is temporarily
+down for security reasons; ask me if you want me to mail you the
+dominion-3 tarball).
 
   You can then follow instructions in the INSTALL file, which will
 basically tell you that to install the game and data files you run:
@@ -180,6 +182,8 @@ Design goals
         - A curses client to play the game, with the interface strongly
           resembling the current dominion game.
 
+
+
 
 File: dom3-design.info,  Node: Dominion server data structures,  Next: Dominion world files,  Prev: Design goals,  Up: Top
 
@@ -188,7 +192,7 @@ Dominion server data structures
 
   Here is a description of the global variables in the Dominion server.
 Keep in mind that the data structures are very closely tied to the file
-formats described below (*note Dominion world files::.).
+formats described below (*note Dominion world files::).
 
  - Constant: NAME_LEN
      This is used for almost all character strings; it is a generous
@@ -213,7 +217,7 @@ formats described below (*note Dominion world files::.).
           
           typedef struct s_user Suser;
 
- - Variable: Variable Suser
+ - Variable: Variable Suser this_user
      Used by the forked-off server to store current run-time
      information.
           extern Suser this_user;
@@ -294,7 +298,7 @@ in the world, arranged by matrix order (0, 0), (0, 1), and so forth.
 
   Here is a list of what goes in the file.
 
-`*magic number*'
+`_magic number_'
      A magic number telling us if the file is stored in ASCII or binary.
      This magic number should consist of two bytes, both of which have
      reasonable representations as characters:
@@ -384,7 +388,7 @@ modeled after the `Snation' data structure.  As with the terrain file,
 the data can be stored in ASCII or binary formats, and the same magic
 number is used.
 
-`*magic number*'
+`_magic number_'
      A magic number telling us if the file is stored in ASCII or
      binary, see *Note Terrain file:: for a description of the magic
      numbers.
@@ -395,6 +399,7 @@ number is used.
 `nations.list[0]'
 `nations.list[1]'
 `...'
+
 `nations.list[nations.n_nations-1]'
      The individual nation data structures.
 
@@ -417,11 +422,11 @@ requesting.
      The name of the file with the terrain information.
           #define NATION_FNAME "nations"
 
- - Variable: Variable static int
+ - Variable: Variable static int nation_last_read
      Initialized to zero, so that the `nation_get_next()' mechanism can
      work.
 
- - Variable: static int
+ - Variable: static int nation_fp
      Initialized to `NULL', then opened the first time a nation is read
      from that file.  Reset to `NULL' after the last nation is read and
      the file is closed.  Hmm: must figure out a way to associate these
@@ -458,7 +463,7 @@ Diplomacy file
   bla
 
 
-File: dom3-design.info,  Node: Error handling approach,  Next: Internet Dominion Playing Protocol - IDPP,  Prev: Dominion world files,  Up: Top
+File: dom3-design.info,  Node: Error handling approach,  Next: Internet Dominion Playing Protocol -- IDPP,  Prev: Dominion world files,  Up: Top
 
 Error handling approach
 ***********************
@@ -467,7 +472,7 @@ Error handling approach
 handle it in an intelligent way
 
 
-File: dom3-design.info,  Node: Internet Dominion Playing Protocol - IDPP,  Next: Plan of work,  Prev: Error handling approach,  Up: Top
+File: dom3-design.info,  Node: Internet Dominion Playing Protocol -- IDPP,  Next: Plan of work,  Prev: Error handling approach,  Up: Top
 
 Internet Dominion Playing Protocol - IDPP
 *****************************************
@@ -485,49 +490,49 @@ understands the following commands, so you can practice telneting to
 the Dominion server port (by default 4430), and typing these commands
 at it.
 
- - IDPP: HELP <NO ARGS>
+ - IDPP: HELP <no args>
      Prints a list of the available commands.
 
- - IDPP: QUIT <NO ARGS>
- - IDPP: CLOSE <NO ARGS>
+ - IDPP: QUIT <no args>
+ - IDPP: CLOSE <no args>
      These do the same thing: they cause a shutdown of the connection
      with this particular client, while the server continues to be
      available for future connections.
 
- - IDPP: SHUTDOWN <NO ARGS>
+ - IDPP: SHUTDOWN <no args>
      Shuts down the server; requires game master privilege.
 
- - IDPP: SET_LOGIN NATION_NAME
+ - IDPP: SET_LOGIN nation_name
      Logs you in as the given nation, but you cannot do anything until
      you also supply the password.
 
- - IDPP: PASSWD PASS
- - IDPP: PASSWORD PASS
+ - IDPP: PASSWD pass
+ - IDPP: PASSWORD pass
      Sets your password.  If the password is correct, and your nation
      was a valid nation, you are considered authenticated.
 
- - IDPP: AUTH? <NO ARGS>
+ - IDPP: AUTH? <no args>
      Sends back the string "AUTH TRUE" if the nation is authenticated,
      or "AUTH FALSE" if it is not.
 
- - IDPP: GET_CURRENT_NATION <NO ARGS>
+ - IDPP: GET_CURRENT_NATION <no args>
      Sends back a string with the nation name.
 
- - IDPP: GET_SECTOR_INFO X Y
+ - IDPP: GET_SECTOR_INFO x y
      Returns as much information about the sector as that nation is
      allowed to know.  <not yet implemented, format not yet specified>
 
- - IDPP: SET_CLIENT_INFO CLIENT_INFO_STRING
+ - IDPP: SET_CLIENT_INFO client_info_string
      Saves a string with information about the given client.
 
- - IDPP: GET_CLIENT_INFO <NO ARGS>
+ - IDPP: GET_CLIENT_INFO <no args>
      Returns the client information string.
 
- - IDPP: GET_LEGAL_MOVES <NO ARGS>
+ - IDPP: GET_LEGAL_MOVES <no args>
      <not yet implemented, format not yet specified>
 
 
-File: dom3-design.info,  Node: Plan of work,  Next: Useful references,  Prev: Internet Dominion Playing Protocol - IDPP,  Up: Top
+File: dom3-design.info,  Node: Plan of work,  Next: Useful references,  Prev: Internet Dominion Playing Protocol -- IDPP,  Up: Top
 
 Plan of work
 ************
@@ -577,7 +582,8 @@ contact Mark Galassi (rosalia@nis-mail.lanl.gov).  To get up to speed
 on the issues and technologies involved, you could peruse these network
 resources.
 
-   * `ftp://max.physics.sunysb.edu/pub/'
+   * <ftp://max.physics.sunysb.edu/pub/>
+
 
 
 File: dom3-design.info,  Node: Dominion authors,  Next: Bibliography,  Prev: Useful references,  Up: Top
@@ -589,7 +595,7 @@ Dominion authors
 CVS repository.
 
    * Mark Galassi, <rosalia@nis.lanl.gov>
-     `http://nis-www.lanl.gov/~rosalia/'
+     <http://nis-www.lanl.gov/~rosalia/>
 
    * John Nielsen, <jnielsen@chemistry.ohio-state.edu>
 
@@ -598,6 +604,7 @@ CVS repository.
    * Bernie Griemser, <BGRIESMER@CSI.compuserve.com>
 
    * Stephen Smoogen, <smooge@nis.lanl.gov>
+
 
 None of these people have written code yet, but they are participating
 in or making comments on the strawman design.
@@ -618,7 +625,7 @@ Bibliography
 
 [SICP]
      Harold Abelson and Gerald Jay Sussman with Julie Sussman.
-     `Structure and Interpretation of Computer Programs.' MIT Press,
+     `Structure and Interpretation of Computer Programs.'  MIT Press,
      Cambridge, 1985.
 
 [R4RS]
@@ -732,30 +739,30 @@ Type Index
 
 
 Tag Table:
-Node: Top250
-Node: Overview1569
-Node: Getting and installing the Dominion prototype2597
-Node: Invoking Dominion3158
-Node: How you can help3724
-Node: Design goals4065
-Node: Dominion server data structures6109
-Node: Dominion world files7789
-Node: Cross-referencing issues9045
-Node: Terrain file9673
-Node: Terrain file API10789
-Node: Nation file12472
-Node: Nation file API13221
-Node: Armies file14544
-Node: Diplomacy file14692
-Node: Error handling approach14826
-Node: Internet Dominion Playing Protocol - IDPP15128
-Node: Plan of work17305
-Node: Useful references18892
-Node: Dominion authors19304
-Node: Bibliography19936
-Node: Concept Index21196
-Node: Procedure and Macro Index21603
-Node: Variable Index23551
-Node: Type Index24395
+Node: Top224
+Node: Overview1544
+Node: Getting and installing the Dominion prototype2572
+Node: Invoking Dominion3231
+Node: How you can help3797
+Node: Design goals4138
+Node: Dominion server data structures6184
+Node: Dominion world files7873
+Node: Cross-referencing issues9129
+Node: Terrain file9757
+Node: Terrain file API10873
+Node: Nation file12556
+Node: Nation file API13306
+Node: Armies file14656
+Node: Diplomacy file14804
+Node: Error handling approach14938
+Node: Internet Dominion Playing Protocol -- IDPP15241
+Node: Plan of work17419
+Node: Useful references19007
+Node: Dominion authors19420
+Node: Bibliography20053
+Node: Concept Index21314
+Node: Procedure and Macro Index21721
+Node: Variable Index23669
+Node: Type Index24513
 
 End Tag Table

@@ -1,5 +1,8 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* server/server.c (parse_options): fixed an optrega() invocation
+	typo.
+
 	* autogen.sh: added this file which bootstraps the
 	automake/autoconf process for developers who use CVS.
 
