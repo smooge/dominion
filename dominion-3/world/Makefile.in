@@ -45,10 +45,10 @@ VERSION = @VERSION@
 
 noinst_LIBRARIES = libworld.a
 
-libworld_a_SOURCES = world.c errors.c
+libworld_a_SOURCES = world.c errors.c Wfile.c Rfile.c
 
 #noinst_HEADERS = dom_world.h bonds.h cn.h costs.h proto.h
-noinst_HEADERS = dom_world.h
+noinst_HEADERS = dom_world.h RWfile.h
 
 INCLUDES = -I$(srcdir)/../include
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
@@ -61,7 +61,7 @@ CPPFLAGS = @CPPFLAGS@
 LDFLAGS = @LDFLAGS@
 LIBS = @LIBS@
 libworld_a_LIBADD = 
-libworld_a_OBJECTS =  world.o errors.o
+libworld_a_OBJECTS =  world.o errors.o Wfile.o Rfile.o
 AR = ar
 CFLAGS = @CFLAGS@
 COMPILE = $(CC) $(DEFS) $(INCLUDES) $(CPPFLAGS) $(CFLAGS)
@@ -75,7 +75,7 @@ DISTFILES = $(DIST_COMMON) $(SOURCES) $(HEADERS) \
 	$(TEXINFOS) $(MANS) $(EXTRA_DIST)
 
 TAR = tar
-DEP_FILES =  .deps/errors.P .deps/world.P
+DEP_FILES =  .deps/Rfile.P .deps/Wfile.P .deps/errors.P .deps/world.P
 SOURCES = $(libworld_a_SOURCES)
 OBJECTS = $(libworld_a_OBJECTS)
 

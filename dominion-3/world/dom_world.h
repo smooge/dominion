@@ -36,15 +36,23 @@
 
 struct s_sector {
   int x, y;
-  char name[NAME_LEN];
+  short int terrain, altitude, climate, designation, soil, metal, jewels;
+  short int defense;
+  short int roads;
+  short int owner;
+  int n_people;
+  long flags;
+  char *name;
 };
 
 typedef struct s_sector Ssector;
 
 struct s_world {
+  char *name;
+  int age;			/* measured in thons */
   int topology;
   int xsize, ysize;
-  Ssector **sectors;
+  Ssector **map;
 };
 
 typedef struct s_world Sworld;

@@ -1,7 +1,7 @@
 #ifndef _BASE_H___
 #define _BASE_H___
 
-#define NAME_LEN 1000		/* max lengths for name-like strings */
+#define NAME_LEN 100		/* max lengths for name-like strings */
 
 /* A magic number telling us if the file is stored in ASCII or binary.
    This magic number should consist of two bytes, both of which have

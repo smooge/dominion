@@ -18,8 +18,9 @@
 #include "dom_net.h"
 #include "user.h"
 #include "dom_world.h"
+#include "RWfile.h"
 
-extern Sworld world;
+Sworld world;
 
 /* global variables */
 
@@ -249,5 +250,8 @@ void prepare_user()
   this_user.is_auth = 0;	/* not yet authenticated */
   strcpy(this_user.client_info, "client not yet identified");
 
-/*   read_world(&world, "/packages/lib/dominion/world"); */
+  /* FIXME: make sure that read_world should be done before forking,
+     so we don't have to read it from file many times, and startup is
+     faster */
+  terr_read_world(&world);
 }
