@@ -240,12 +240,12 @@ void prepare_signals()
    and short options */
 void parse_options(int argc, char *argv[])
 {
-  optregister(port, INT, 'p', "Port");
-  opt_alias('p', "port");
-  optregister(do_background_self, FLAG, 'b', "Background");
-  opt_alias('b', "background");
-  optregister(debug, FLAG, 'd', "Debug");
-  opt_alias('d', "debug");
+  optrega(&port, OPT_INT, 'p', "port", "Port");
+/*   opt_alias('p', "port"); */
+  optrega(&do_background_self, OPT_FLAG, 'b', "background", "Background");
+/*   opt_alias('b', "background"); */
+  optrega(&debug, FLAG, 'd', "debug", "Debug");
+/*   opt_alias('d', "debug"); */
   getopts(argc, argv);
   /* at this point, port is still in host byte order, so now I change
      to network byte order */

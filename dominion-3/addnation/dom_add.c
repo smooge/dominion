@@ -32,13 +32,8 @@ int main(int argc, char *argv[])
    and short options */
 void parse_options(int argc, char *argv[])
 {
-  optregister(name, CSTRING, 'n', "Name");
-  opt_alias('n', "name");
-
-  optregister(leader, CSTRING, 'l', "Leader");
-  opt_alias('l', "leader");
-
-  optregister(passwd, CSTRING, 'p', "Passwd");
-  opt_alias('p', "passwd");
+  optrega(name, CSTRING, 'n', "name", "Name");
+  optrega(leader, CSTRING, 'l', "leader", "Leader");
+  optrega(passwd, CSTRING, 'p', "passwd", "Passwd");
   getopts(argc, argv);
 }
