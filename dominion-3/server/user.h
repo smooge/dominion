@@ -1,5 +1,7 @@
 /* the user data structure */
-#define NAME_LEN 1000		/* max lengths for name-like strings */
+
+#include "base.h"
+
 struct s_user {
   char nation_name[NAME_LEN];
   int is_auth;

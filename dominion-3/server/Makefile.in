@@ -38,6 +38,7 @@ INSTALL_DATA = @INSTALL_DATA@
 INSTALL_SCRIPT = @INSTALL_SCRIPT@
 transform = @program_transform_name@
 RANLIB = @RANLIB@
+INSTALL_SCRIPT = @INSTALL_SCRIPT@
 PACKAGE = @PACKAGE@
 CC = @CC@
 VERSION = @VERSION@
@@ -50,7 +51,7 @@ noinst_HEADERS = user.h
 
 LDADD = ../comm/libcomm.a ../world/libworld.a
 
-INCLUDES = -I$(srcdir)/../comm -I$(srcdir)/../world
+INCLUDES = -I$(srcdir)/../comm -I$(srcdir)/../world -I$(srcdir)/../include
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 CONFIG_CLEAN_FILES = 
 PROGRAMS =  $(bin_PROGRAMS)

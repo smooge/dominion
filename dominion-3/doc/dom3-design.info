@@ -195,7 +195,7 @@ formats described below (*note Dominion world files::.).
      sizing.
           #define NAME_LEN 1000		/* max lengths for name-like strings */
 
- - Suser:
+ - Data type: Suser structure
      Describes the run-time information associated with the current
      user.  This is supposed to allow the server to pick information
      out of the databases for that user, but it should never be
@@ -212,10 +212,13 @@ formats described below (*note Dominion world files::.).
           };
           
           typedef struct s_user Suser;
-          
+
+ - Variable: Variable Suser
+     Used by the forked-off server to store current run-time
+     information.
           extern Suser this_user;
 
- - Variable: Snation
+ - Data type: Snation
      Describes a given nation and all that it owns.
           struct s_nation {
             char nation_name[NAME_LEN];
@@ -414,7 +417,7 @@ requesting.
      The name of the file with the terrain information.
           #define NATION_FNAME "nations"
 
- - Variable: static int
+ - Variable: Variable static int
      Initialized to zero, so that the `nation_get_next()' mechanism can
      work.
 
@@ -427,6 +430,9 @@ requesting.
  - Constant: NATION_FORMAT_ASCII
  - Constant: NATION_FORMAT_BINARY
      Possible return values for `nation_get_file_format()'.
+
+ - Function: int terr_get_file_format (char *FNAME)
+     Returns 1 if the file is in ASCII format, 0 otherwise.
 
  - Function: int nation_get_n_nations (char *FNAME)
      Returns the number of nations in the world.
@@ -679,6 +685,7 @@ Dominion.
 * SET_CLIENT_INFO:                       Internet Dominion Playing Protocol -- IDPP.
 * SET_LOGIN:                             Internet Dominion Playing Protocol -- IDPP.
 * SHUTDOWN:                              Internet Dominion Playing Protocol -- IDPP.
+* terr_get_file_format <1>:              Nation file API.
 * terr_get_file_format:                  Terrain file API.
 * terr_get_sector:                       Terrain file API.
 * terr_get_topology:                     Terrain file API.
@@ -702,8 +709,8 @@ Dominion.
 * NATION_FNAME:                          Nation file API.
 * NATION_FORMAT_ASCII:                   Nation file API.
 * NATION_FORMAT_BINARY:                  Nation file API.
-* Snation:                               Dominion server data structures.
 * static int:                            Nation file API.
+* Suser:                                 Dominion server data structures.
 * TERR_FNAME:                            Terrain file API.
 * TERR_FORMAT_ASCII:                     Terrain file API.
 * TERR_FORMAT_BINARY:                    Terrain file API.
@@ -719,7 +726,8 @@ Type Index
 
 * Menu:
 
-* :                                      Dominion server data structures.
+* Snation:                               Dominion server data structures.
+* Suser:                                 Dominion server data structures.
 
 
 
@@ -731,23 +739,23 @@ Node: Invoking Dominion3158
 Node: How you can help3724
 Node: Design goals4065
 Node: Dominion server data structures6109
-Node: Dominion world files7671
-Node: Cross-referencing issues8927
-Node: Terrain file9555
-Node: Terrain file API10671
-Node: Nation file12354
-Node: Nation file API13103
-Node: Armies file14304
-Node: Diplomacy file14452
-Node: Error handling approach14586
-Node: Internet Dominion Playing Protocol - IDPP14888
-Node: Plan of work17065
-Node: Useful references18652
-Node: Dominion authors19064
-Node: Bibliography19696
-Node: Concept Index20956
-Node: Procedure and Macro Index21363
-Node: Variable Index23253
-Node: Type Index24097
+Node: Dominion world files7789
+Node: Cross-referencing issues9045
+Node: Terrain file9673
+Node: Terrain file API10789
+Node: Nation file12472
+Node: Nation file API13221
+Node: Armies file14544
+Node: Diplomacy file14692
+Node: Error handling approach14826
+Node: Internet Dominion Playing Protocol - IDPP15128
+Node: Plan of work17305
+Node: Useful references18892
+Node: Dominion authors19304
+Node: Bibliography19936
+Node: Concept Index21196
+Node: Procedure and Macro Index21603
+Node: Variable Index23551
+Node: Type Index24395
 
 End Tag Table
