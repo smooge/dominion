@@ -1,5 +1,8 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* autogen.sh: added this file which bootstraps the
+	automake/autoconf process for developers who use CVS.
+
 	* configure.in, configure.ac: renamed configure.in to configure.ac
 	which is the modern convention.
 
