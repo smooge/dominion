@@ -1,5 +1,8 @@
 2005-01-31  Mark Galassi  <mark@galassi.org>
 
+	* NEWS, configure.ac, dominion.spec: updated for a version 2.8.1
+	release.
+
 	* *.c: lots of cleanup to make it compile cleanly (almost) with
 	-Wall.
 
