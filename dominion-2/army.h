@@ -2,6 +2,9 @@
                there are also some macros declared below
    */
 
+#ifndef _ARMY_H
+#define _ARMY_H
+
 /*
  * Copyright (C) 1990 Free Software Foundation, Inc.
  * Written by the dominion project.
@@ -82,3 +85,4 @@
 #define is_uncontrolled(ap) (ap->flags & AF_UNCONTROLLED)
 #define is_race_specific(ap) (ap->flags & AF_RACE_SPECIFIC)
 
+#endif /* _ARMY_H */

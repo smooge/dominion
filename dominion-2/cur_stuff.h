@@ -21,6 +21,9 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#ifndef _CUR_STUFF_H
+#define _CUR_STUFF_H
+
 #include <config.h>
 #include "dominion.h"
 
@@ -53,3 +56,5 @@ Pt drag_cursor();
 #define xoff() (user.center.x-(COLS-2)/4)
 #define xoff_compact() (user.center.x-(COLS-2)/2) /* for compact map */
 #define yoff() (user.center.y-(LINES-2)/2)
+
+#endif /* _CUR_STUFF_H */

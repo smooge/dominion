@@ -21,6 +21,9 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#ifndef _COSTS_H
+#define _COSTS_H
+
 /* See if this is the option we are considering */
 #define is_option(str, sstr) (!(strncmp(str, sstr, strlen(sstr))))
 
@@ -104,3 +107,4 @@ extern double REFINERY_FACT, EAT, SOLD_EAT_FACTOR, JEWEL_WEIGHT, MONEY_WEIGHT,
 
 #endif
 
+#endif /* _COSTS_H */

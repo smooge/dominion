@@ -21,6 +21,9 @@
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include "dominion.h"
+#include "misc.h"
+
 #include <stdio.h>
 #include <signal.h>
 #include <sys/types.h>
@@ -29,10 +32,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-#include "dominion.h"
-#include "misc.h"
-
-  /* most of these data structures are declared in ext.c */
+/* most of these data structures are declared in ext.c */
 extern Suser user;
 extern Sworld world;
 extern struct race_list *races;

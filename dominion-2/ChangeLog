@@ -1,3 +1,10 @@
+Sat Dec 28 20:07:00 1996  Mark Galassi  <rosalia@papageno.lanl.gov>
+
+	* configure.in (curses): added a check for ncurses, so things will
+	work with red hat linux 4.0.
+
+	* Created a CVS repository on the GNU computers.
+
 Tue May  7 14:35:39 1996  Mark Galassi  <rosalia@edipus>
 
 	* Fixed the INFO_DIR and INFO_INTRO variables: they are now

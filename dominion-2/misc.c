@@ -61,7 +61,7 @@
 #include "cur_stuff.h"
 #include <stdio.h>
 #include <ctype.h>
-#include <signal.h>
+/* #include <signal.h> */
 
 extern int (*wrapx)(), (*wrapy)();
 

@@ -21,11 +21,12 @@
  */
 #include "dominion.h"
 #include "misc.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include <signal.h>
-#include <time.h>
+/* #include <time.h> */
 
 #ifdef HAVE_LIMITS
 # include <limits.h>

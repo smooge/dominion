@@ -3,6 +3,8 @@
               almost all other files.
  */
 
+#ifndef _COMMON_H
+#define _COMMON_H
 
 #ifdef STDC_HEADERS
 # include <string.h>
@@ -14,15 +16,14 @@
 #endif /* STDC_HEADERS */
 
 #ifdef HAVE_UNISTD_H
-# include <sys/types.h>
-# include <unistd.h>
+/* # include <sys/types.h> */
+/* # include <unistd.h> */
 #endif
 
 
-  /* get the control char corresponding to char c; checking if c
-     is lower case or upper before converting.
-     Note:  will probably only work for ascii.
-   */
+/* get the control char corresponding to char c; checking if c is
+   lower case or upper before converting.  NOTE: will probably only
+   work for ascii. */
 #define CTL(c) ( (c<'a') ? (c - 'A' + 1) : (c - 'a' + 1) )
   /* the DELETE key */
 #define DEL ((char) 0x7F)
@@ -48,3 +49,5 @@
 #  MUST_HAVE_SRANDOM_OR_SRAND48
 # endif /* HAVE_SRAND48 */
 #endif /* HAVE_SRANDOM */
+
+#endif /* _COMMON_H */

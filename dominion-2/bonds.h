@@ -1,5 +1,8 @@
  /* bonds.h -- data structures for the system of bonds */
 
+#ifndef _BONDS_H
+#define _BONDS_H
+
 /*
  * Copyright (C) 1990 Free Software Foundation, Inc.
  * Written by the dominion project.
@@ -31,3 +34,5 @@ struct s_bonds {
 };
 
 typedef struct s_bonds Sbonds;
+
+#endif /* _BONDS_H */

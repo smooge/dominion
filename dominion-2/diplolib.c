@@ -45,8 +45,8 @@
 #include "dominion.h"
 #include "misc.h"
 #include <stdio.h>
-#include <sys/types.h>
-#include <time.h>
+/* #include <sys/types.h> */
+/* #include <time.h> */
 
 extern Sworld world;
 extern int (*wrapx)(), (*wrapy)();
