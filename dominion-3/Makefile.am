@@ -1,8 +1,8 @@
 ## Process this file with automake to produce Makefile.in
 
-bin_PROGRAMS = server client
+bin_PROGRAMS = dserver client
 
-server_SOURCES = server.c parselib.c commlib.c
+dserver_SOURCES = server.c parselib.c commlib.c
 
 client_SOURCES = client.c commlib.c
 

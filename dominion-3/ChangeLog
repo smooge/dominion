@@ -1,0 +1,6 @@
+Fri Jan 10 10:33:20 1997  Mark Galassi  <rosalia@sarastro.lanl.gov>
+
+	* parselib.c (cmd_set_login): added a kill of the parent.
+
+	* server.c (do_server_session): put in a fork() to spawn a new
+ 	copy of the server for each new connection.
