@@ -130,7 +130,7 @@ void do_server_session(int msgsock, struct sockaddr_in sa)
   char buf[1024];
   int n_read;
   char hostname[NAMELEN];
-#undef FORK_SERVER
+#define FORK_SERVER
 #ifdef FORK_SERVER
   int child_pid;
 #endif /* FORK_SERVER */

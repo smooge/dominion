@@ -7,8 +7,8 @@ import sys
 
 # set some global variables, until I learn better how to do
 # this in python (maybe via modules)
-#game_host = 'papageno.lanl.gov'
-#game_port = 4430
+game_host = 'sarastro.lanl.gov'
+game_port = 4430
 sock = None
 
 # current user data
@@ -37,9 +37,9 @@ sect_canvas = None
 
 # simple utility functions used to compute the desired canvas size
 def mapW_height():
-    return world_size[0]*map_quantumX
-def mapW_width():
     return world_size[1]*map_quantumY
+def mapW_width():
+    return world_size[0]*map_quantumX
 
 # draws a rectangle for the given sector on the map
 def draw_map_sect(x, y, color):
@@ -86,12 +86,12 @@ def msg(text):
     msg_win.see('end')
 
 def start_connection():
-    global sock
-    game_port = 4430
-    game_host = 'papageno.lanl.gov'
+    global sock, game_host, game_port
+    #game_port = 4430
+    #game_host = 'papageno.lanl.gov'
     print game_port, game_host
     sock = socket(AF_INET, SOCK_STREAM)
-    try_to_connect_msg = 'Trying to connect to host ' + game_host + ' at port ' + '%(game_port)d' % vars() + '\n'
+    try_to_connect_msg = 'Trying to connect to host %s at port %d\n' % (game_host, game_port)
     msg(try_to_connect_msg)
     sock.connect(game_host, game_port)
     serv_data = get_serv_string()
