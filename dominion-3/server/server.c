@@ -35,6 +35,7 @@ Snation *nation_list;
 int n_nations = 0;
 int main_socket = -1;
 Suser this_user;
+int terr_file_format, nat_file_format;
 
 void do_server_session(int msgsock, struct sockaddr_in sa);
 void parse_options(int argc, char *argv[]);
@@ -260,7 +261,7 @@ void prepare_user()
   /* FIXME: make sure that read_world should be done before forking,
      so we don't have to read it from file many times, and startup is
      faster */
-  terr_read_world(&world);
+  terr_read_world(&world, &terr_file_format);
   nation_list = (Snation *) malloc(1*sizeof(Snation));
-  n_nations = nat_read_all(&nation_list);
+  n_nations = nat_read_all(&nation_list, &nat_file_format);
 }

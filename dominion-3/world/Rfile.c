@@ -7,14 +7,13 @@
 #include "dom_world.h"
 #include "RWfile.h"
 
-void terr_read_world(Sworld *wp)
+void terr_read_world(Sworld *wp,   int *file_formatp)
 {
   FILE *fp;
   int (*Rint)(FILE *fp);
   void (*Rstring)(FILE *fp, char **sp);
   char c0, c1;
   int i, j;
-  int file_format;
 
   if ((fp = fopen(TERR_FNAME, "r")) == NULL) {
     clean_exit(2);
@@ -22,11 +21,11 @@ void terr_read_world(Sworld *wp)
 
   if (((c0 = fgetc(fp)) == FORMAT_ASCII_0)
       && ((c1 = fgetc(fp)) == FORMAT_ASCII_1)) {
-    file_format = TERR_FORMAT_ASCII;
+    *file_formatp = TERR_FORMAT_ASCII;
     Rint = read_int_ascii;
     Rstring = read_string_ascii;
   } else if ((c0 == FORMAT_BINARY_0) && (c1 == FORMAT_BINARY_1)) {
-    file_format = TERR_FORMAT_BINARY;
+    *file_formatp = TERR_FORMAT_BINARY;
     Rint = read_int_binary;
     Rstring = read_string_binary;
   } else {
@@ -36,7 +35,7 @@ void terr_read_world(Sworld *wp)
   }
 
   /* for ascii, read in the newline */
-  if (file_format == TERR_FORMAT_ASCII) {
+  if (*file_formatp == TERR_FORMAT_ASCII) {
     (void) fgetc(fp);
   }
 
@@ -56,7 +55,7 @@ void terr_read_world(Sworld *wp)
 
   for (i = 0; i < wp->xsize; ++i) {
     for (j = 0; j < wp->ysize; ++j) {
-      read_sector(fp, &wp->map[i][j], file_format, Rint, Rstring);
+      read_sector(fp, &wp->map[i][j], *file_formatp, Rint, Rstring);
     }
   }
 
@@ -77,7 +76,7 @@ void read_sector(FILE *fp, Ssector *sp, int file_format,
 }
 
 /* read in all nation structures */
-int nat_read_all(Snation **nation_listp)
+int nat_read_all(Snation **nation_listp, int *file_formatp)
 {
   FILE *fp;
   int n_nations;
@@ -86,7 +85,6 @@ int nat_read_all(Snation **nation_listp)
   void (*Rstring)(FILE *fp, char **sp);
   void (*Rstring_fixed)(FILE *fp, char *s);
   char c0, c1;
-  int file_format;
   int i;
   Snation *np;
   struct pt_list *ptlist, *tmp_ptlist;
@@ -97,13 +95,13 @@ int nat_read_all(Snation **nation_listp)
 
   if (((c0 = fgetc(fp)) == FORMAT_ASCII_0)
       && ((c1 = fgetc(fp)) == FORMAT_ASCII_1)) {
-    file_format = TERR_FORMAT_ASCII;
+    *file_formatp = TERR_FORMAT_ASCII;
     Rint = read_int_ascii;
     Rptr = read_ptr_ascii;
     Rstring = read_string_ascii;
     Rstring_fixed = read_string_fixed_ascii;
   } else if ((c0 == FORMAT_BINARY_0) && (c1 == FORMAT_BINARY_1)) {
-    file_format = NAT_FORMAT_BINARY;
+    *file_formatp = NAT_FORMAT_BINARY;
     Rint = read_int_binary;
     Rptr = read_ptr_binary;
     Rstring = read_string_binary;
@@ -115,7 +113,7 @@ int nat_read_all(Snation **nation_listp)
   }
 
   /* for ascii, read in the newline */
-  if (file_format == TERR_FORMAT_ASCII) {
+  if (*file_formatp == TERR_FORMAT_ASCII) {
     (void) fgetc(fp);
   }
 
@@ -166,11 +164,16 @@ int nat_read_all(Snation **nation_listp)
       ++n_nations;
       *nation_listp = realloc(*nation_listp, n_nations*sizeof(Snation));
     }
-    *(nation_listp[i]) = *np;
+/*     (*nation_listp)[i] = *np; */
+    strcpy((*nation_listp)[i].name, np->name);
+    strcpy((*nation_listp)[i].leader, np->leader);
+    strcpy((*nation_listp)[i].passwd, np->passwd);
+    (*nation_listp)[i].capital = np->capital;
+    (*nation_listp)[i].ptlist = np->ptlist;
   }
 
   free(np);
-  fclose(fp);
+/*   fclose(fp); */
   return n_nations;
 }
 

@@ -44,6 +44,8 @@ CC = @CC@
 VERSION = @VERSION@
 
 bin_SCRIPTS = pdom.py
+
+EXTRA_DIST = pdom.py
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 CONFIG_CLEAN_FILES = 
 SCRIPTS =  $(bin_SCRIPTS)

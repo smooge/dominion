@@ -9,13 +9,13 @@ void terr_write_world(Sworld *wp, int file_format);
 void write_sector(FILE *fp, Ssector sect, int file_format,
 		  void (*Wint)(), void (*Wstring)());
 
-void terr_read_world(Sworld *wp);
+void terr_read_world(Sworld *wp, int *file_formatp);
 void read_sector(FILE *fp, Ssector *sp, int file_format,
 		 int (*Rint)(), void (*Rstring)());
 
 /* nation related routines */
 void nat_write_all(Snation *nation_list, int n_nations, int file_format);
-int nat_read_all(Snation **nation_listp);
+int nat_read_all(Snation **nation_listp, int *file_formatp);
 
 /* utility routines */
 void write_magic_ascii(FILE *fp);

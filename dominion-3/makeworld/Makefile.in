@@ -47,7 +47,8 @@ bin_PROGRAMS = dom_make
 
 dom_make_SOURCES = dom_make.c
 
-dom_make_LDADD = ../world/libworld.a
+LDADD = ../world/libworld.a
+dom_make_DEPENDENCIES = ../world/libworld.a
 
 INCLUDES = -I$(srcdir)/../include -I$(srcdir)/../world
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
@@ -60,7 +61,7 @@ CPPFLAGS = @CPPFLAGS@
 LDFLAGS = @LDFLAGS@
 LIBS = @LIBS@
 dom_make_OBJECTS =  dom_make.o
-dom_make_DEPENDENCIES =  ../world/libworld.a
+dom_make_LDADD = $(LDADD)
 dom_make_LDFLAGS = 
 CFLAGS = @CFLAGS@
 COMPILE = $(CC) $(DEFS) $(INCLUDES) $(CPPFLAGS) $(CFLAGS)

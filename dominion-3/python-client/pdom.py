@@ -192,7 +192,7 @@ def prepare_widgets():
 
     bot_frame = Frame(mid_bot_frame)
     bot_frame.pack(side=BOTTOM)
-    Label(bot_frame, text='messages').pack(side=TOP)
+    Label(bot_frame, text='server log').pack(side=TOP)
     msg_win = Text(bot_frame, width=80, height=5, bd=3)
     msg_win.pack(side=BOTTOM)
     
@@ -201,22 +201,22 @@ parse_options()
 prepare_widgets()
 
 map_canvas.configure(background='black')
-map_canvas.create_rectangle(0, 0, 10, 10, fill='green')
-map_canvas.create_rectangle(0, mapW_width() - 10,
-			    10, mapW_width(), fill='blue')
-map_canvas.create_rectangle(mapW_height()-10, 0,
-			    mapW_height(), 10, fill='yellow')
-map_canvas.create_rectangle(mapW_height()-10, mapW_width()-10,
-			    mapW_height(), mapW_width(), fill='orange')
+#map_canvas.create_rectangle(0, 0, 10, 10, fill='green')
+#map_canvas.create_rectangle(0, mapW_width() - 10,
+#			    10, mapW_width(), fill='blue')
+#map_canvas.create_rectangle(mapW_height()-10, 0,
+#			    mapW_height(), 10, fill='yellow')
+#map_canvas.create_rectangle(mapW_height()-10, mapW_width()-10,
+#			    mapW_height(), mapW_width(), fill='orange')
 
 sect_canvas.configure(background='orange')
-sect_canvas.create_rectangle(0, 0, sectW_width, sectW_height, fill='orange')
-sect_canvas.create_rectangle(0, 0, 10, 10, fill='green')
-sect_canvas.create_rectangle(0, sectW_height - 10,
-			     10, sectW_height, fill='blue')
-sect_canvas.create_rectangle(sectW_width-10, 0,
-			     sectW_width, 10, fill='yellow')
-sect_canvas.create_rectangle(sectW_width-10, sectW_height-10,
-			     sectW_width, sectW_height, fill='red')
+#sect_canvas.create_rectangle(0, 0, sectW_width, sectW_height, fill='orange')
+#sect_canvas.create_rectangle(0, 0, 10, 10, fill='green')
+#sect_canvas.create_rectangle(0, sectW_height - 10,
+#			     10, sectW_height, fill='blue')
+#sect_canvas.create_rectangle(sectW_width-10, 0,
+#			     sectW_width, 10, fill='yellow')
+#sect_canvas.create_rectangle(sectW_width-10, sectW_height-10,
+#			     sectW_width, sectW_height, fill='red')
 
 main_frame.mainloop()
