@@ -1,0 +1,30 @@
+# this file describes magic powers available to magical order of
+# Demonology, which is mostly concerned with the conjuring of demons.
+#
+# the format for spirits is:
+#	name level cost
+# and for spells:
+#	name level cost duration
+#
+# where `level' is the magical skill level at which you get the power,
+# and `cost' is the cost in spell points to use the power.  `duration'
+# tells how long a spell will last.
+#
+#EXEC:
+summon_imp 50 9
+summon_lesser_demon 90 15
+summon_hellhound 150 25
+summon_tormented_soul 450 37
+summon_devil 500 31
+summon_major_demon 800 69
+summon_balrog 1500 156
+summon_demon_lord 2500 200
+#
+hide_army 200 5 2
+hide_sector 250 15 8
+mag_bonus 300 4 2
+fly_army 400 8 2
+fireburst 1000 30 4
+sacrifice 0 0 0
+#
+black_hole 1600 75 8

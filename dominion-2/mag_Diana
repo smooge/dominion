@@ -1,0 +1,33 @@
+# this file describes magic powers available to magical order of Diana,
+# which is mostly concerned with animals and hunting.
+#
+# the format is:
+# name level cost
+# begin
+#   series of exec lines
+# end
+#
+# where `level' is the magical skill level at which you get the power,
+# and `cost' is the cost in spell points to use the power.
+#
+EXEC:NEW_ARMY_TYPE:Hunters
+EXEC:NEW_ARMY_TYPE:Scouts
+# terraform 100 20
+summon_wolf 90 8
+summon_swarm 200 14
+summon_mole 200 15
+summon_snake 200 15
+summon_shark 300 17
+summon_hawk 500 38
+summon_bear 800 38
+summon_lion 900 56
+summon_terrasque 2000 143
+#
+hide_army 200 5 2
+hide_sector 250 15 8
+mag_bonus 300 4 2
+fly_army 400 8 2
+water_walk 500 4 2
+caltitude 1000 75 6
+#
+fertility 1500 15 6

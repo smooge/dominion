@@ -1,0 +1,32 @@
+# this file describes magic powers available to magical order of Aule,
+# which is concerned mostly with things of the earth and with mining.
+#
+# the format for spirits is:
+#	name level cost
+# and for spells:
+#	name level cost duration
+#
+# where `level' is the magical skill level at which you get the power,
+# and `cost' is the cost in spell points to use the power.  `duration'
+# tells how long a spell will last.
+#
+EXEC:CMINE:10
+#
+summon_gargoyle 50 9
+summon_mole 90 15
+summon_dust_devil 150 27
+summon_umber_hulk 250 40
+summon_stone_giant 400 51
+summon_earth_elemental 2000 173
+summon_mountain 3000 253
+#
+hide_army 200 5 2
+hide_sector 250 15 8
+mag_bonus 300 4 2
+burrow_army 350 4 2
+fly_army 400 8 2
+water_walk 800 3 2
+#
+cmetal 300 20 12
+cjewels 300 20 10
+caltitude 400 35 12

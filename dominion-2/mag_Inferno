@@ -1,0 +1,27 @@
+# this file describes magic powers available to magical order of Inferno,
+# which is concerned mostly with fire.
+#
+# the format for spirits is:
+#	name level cost
+# and for spells:
+#	name level cost duration
+#
+# where `level' is the magical skill level at which you get the power,
+# and `cost' is the cost in spell points to use the power.  `duration'
+# tells how long a spell will last.
+#
+summon_efreet 50 12
+summon_phoenix 90 14
+summon_fire_giant 400 31
+summon_fire_drake 800 56
+summon_lava_beast 1000 98
+summon_fire_elemental 2000 162
+summon_conflagration 3000 210
+#
+hide_army 200 5 2
+hide_sector 250 15 8
+mag_bonus 300 4 2
+fly_army 400 8 2
+fireburst 500 20 4
+#
+inferno 600 40 8

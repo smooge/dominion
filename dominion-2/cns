@@ -1,0 +1,36 @@
+# Format of CN descriptions
+# Nation :Leader :Passwd   :Race:Mark:Order :Aggr:Expan:Iso:Playertype
+# note: if passwd = '*', uses gamemaster passwd
+# note: playertypes: 0, pc; 1, npc; 2, npc w/mail
+# note: mark = '?' means choose next free nation mark
+26
+Asterix	 :Sariture	:* :E:?:Chess		:40:8:5:1
+Brukhan	 :Derikus	:* :S:?:Unity		:60:4:5:1
+Cerelias :Erisp_Dalidus	:* :A:?:Diana		:35:5:5:1
+Dusitari :Gruite	:* :D:?:Unity		:55:6:5:1
+Erigat	 :Anvlak	:* :o:?:Inferno		:65:8:5:1
+Fusigade :Lurivar	:* :S:?:Chess		:50:6:5:1
+Grenzell :Tarni		:* :h:?:Time		:30:3:5:1
+Hezra	 :Zerilla	:* :y:?:Insects		:75:5:5:1
+Icbrek	 :Ynavo_Pgirish	:* :I:?:Demonology	:70:4:5:1
+Jezertok :Grash		:* :O:?:Monsters	:95:3:5:1
+Krell	 :Zucchini	:* :A:?:Yavanna		:40:6:5:1
+Lhuvadan :Freziqua	:* :H:?:Avian		:25:9:5:1
+Murdika	 :Thrarish	:* :D:?:Aule		:50:4:5:1
+Nerisent :Namdas	:* :I:?:Yavanna		:20:5:5:1
+Oriesca	 :Bresk_Tinker	:* :G:?:Aule		:40:3:5:1
+Pnafari	 :Screrc	:* :y:?:Avian		:65:7:5:1
+Quavish	 :Wavariaus	:* :W:?:Insects		:80:6:5:1
+Rushard	 :Herni_Vaserus	:* :M:?:Demonology	:70:7:5:1
+Syntharc :Fondin	:* :E:?:Inferno		:55:5:5:1
+Tuvric	 :Walvrus	:* :W:?:Neptune		:65:5:5:1
+Utoprus	 :Savyur	:* :h:?:Diana		:15:1:5:1
+Vertuhl	 :Vortalk	:* :H:?:Time		:55:6:5:1
+Wendivar :Turugu	:* :o:?:Necromancy	:65:7:5:1
+Xeribar	 :Xerine	:* :G:?:Monsters	:60:4:5:1
+Yeperion :Hergi_Bendfin	:* :M:?:Neptune		:40:6:5:1
+Zuruiten :Jezikus	:* :O:?:Necromancy	:65:5:5:1
+
+
+
+
