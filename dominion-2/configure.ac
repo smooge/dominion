@@ -1,7 +1,7 @@
 dnl configure.in script for dominion
 dnl Process this file with autoconf to produce a configure script.
 AC_INIT(addnation.c)
-AM_INIT_AUTOMAKE(dominion, 2.8)
+AM_INIT_AUTOMAKE(dominion, 2.8+)
 
 dnl AM_MAINTAINER_MODE
 

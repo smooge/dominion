@@ -1,5 +1,8 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* configure.ac, dominion.spec: upped the version to 2.8+ after the
+	release.
+
 	* mail.c: included errno.h -- this makes it build correctly on
 	CygWin.
 
