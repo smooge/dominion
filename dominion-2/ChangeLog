@@ -1,5 +1,7 @@
 2003-06-09  Mark Galassi  <rosalia@galassi.org>
 
+	* configure.ac: upped version to 2.8 -- new release!
+
 	* Makefile.am (AM_CFLAGS): set a -DPREFIX since this seems to be
 	the right place to do it.
 
