@@ -22,6 +22,8 @@
  */
 
 #include <stdio.h>
+#include <errno.h>
+
 #ifdef AMIGA
 # include <exec/types.h>
 #else
@@ -32,6 +34,7 @@
 #include <signal.h>
 #include <fcntl.h>
 #include <sys/wait.h>
+#include <errno.h>
 
 #include "dominion.h"
 

@@ -1,3 +1,8 @@
+2003-06-11  Mark Galassi  <rosalia@galassi.org>
+
+	* mail.c: included errno.h -- this makes it build correctly on
+	CygWin.
+
 2003-06-09  Mark Galassi  <rosalia@galassi.org>
 
 	* configure.ac: upped version to 2.8 -- new release!
