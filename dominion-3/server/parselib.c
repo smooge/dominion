@@ -5,6 +5,7 @@
 #include <sys/socket.h>
 
 #include "dom_net.h"
+#include "dom_world.h"
 #include "user.h"
 
 #define CMD_NAME_LEN 100
@@ -90,16 +91,17 @@ void cmd_help(int sock, char *line, Scmd *self)
 }
 void cmd_quit(int sock, char *line, Scmd *self)
 {
-  write(sock, "received a QUIT\n", strlen("received a QUIT\n"));
-  sock_print_str(sock, "# you just resquested a QUIT\n");
-  sock_print_str(sock, "OK\n");
+  sock_print_str(sock, "received a QUIT\n");
+/*   sock_print_str(sock, "# you just resquested a QUIT\n"); */
+/*   sock_print_str(sock, "OK\n"); */
+  global_done = 1;
 }
 void cmd_close(int sock, char *line, Scmd *self)
 {
   printf("socket number is %d\n", sock);
   fflush(stdout);
-  sock_print_str(sock, "received a CLOSE\n");
-  sock_print_str(sock, "OK\n");
+/*   sock_print_str(sock, "# received a CLOSE\n"); */
+/*   sock_print_str(sock, "OK\n"); */
   global_done = 1;
 }
 void cmd_shutdown(int sock, char *line, Scmd *self)
@@ -117,10 +119,10 @@ void cmd_shutdown(int sock, char *line, Scmd *self)
 }
 void cmd_set_login(int sock, char *line, Scmd *self)
 {
-  char login_name[NAME_LEN];
+  char login_name[NAMELEN];
 
-  strncpy(login_name, strtok(line, " "), NAME_LEN-1);
-  strncpy(login_name, strtok(NULL, " "), NAME_LEN-1);
+  strncpy(login_name, strtok(line, " "), NAMELEN-1);
+  strncpy(login_name, strtok(NULL, " "), NAMELEN-1);
   if (login_name[strlen(login_name)-1] == '\r') {
     login_name[strlen(login_name)-1] = '\0';
   }
@@ -128,18 +130,25 @@ void cmd_set_login(int sock, char *line, Scmd *self)
     login_name[strlen(login_name)-1] = '\0';
   }
 
-  write(sock, "# welcome, user ", strlen("# welcome, user "));
-  write(sock, login_name, strlen(login_name));
-  write(sock, "\n", strlen("\n"));
-  sock_print_str(sock, "OK\n");
-  strcpy(this_user.nation_name, login_name);
+  if (nation_exists(login_name)) {
+    sock_print_str(sock, "# welcome, user ");
+    sock_print_str(sock, login_name);
+    sock_print_str(sock, "\n");
+    sock_print_str(sock, "OK\n");
+    strcpy(this_user.nation_name, login_name);
+  } else {
+    sock_print_str(sock, "# sorry, dude: ");
+    sock_print_str(sock, login_name);
+    sock_print_str(sock, "is not a valid nation\n");
+    sock_print_str(sock, "OK\n");
+  }
 }
 void cmd_passwd(int sock, char *line, Scmd *self)
 {
-  char pass[NAME_LEN];
+  char pass[NAMELEN];
 
-  strncpy(pass, strtok(line, " "), NAME_LEN-1);
-  strncpy(pass, strtok(NULL, " "), NAME_LEN-1);
+  strncpy(pass, strtok(line, " "), NAMELEN-1);
+  strncpy(pass, strtok(NULL, " "), NAMELEN-1);
   if (pass[strlen(pass)-1] == '\r') {
     pass[strlen(pass)-1] = '\0';
   }
@@ -148,7 +157,7 @@ void cmd_passwd(int sock, char *line, Scmd *self)
   }
 
   sock_print(sock, "sss", "# you chose password ", pass, "\n");
-  if (strcmp(pass, "dude") == 0) {
+  if (passwd_is_correct(this_user.nation_name, pass)) {
     this_user.is_auth = 1;
     printf("user properly authenticated with password %s\n", pass);
     sock_print_str(sock, "authentication successful\n");
@@ -182,7 +191,7 @@ void cmd_get_sector_info(int sock, char *line, Scmd *self)
 
 void cmd_set_client_info(int sock, char *line, Scmd *self)
 {
-  char rest_of_line[NAME_LEN];
+  char rest_of_line[NAMELEN];
 
   strcpy(rest_of_line, line + strlen(self->name) + 1);
   strcpy(this_user.client_info, rest_of_line);

@@ -34,6 +34,22 @@
 
 #define TERR_TOPOLOGY_TORUS 0
 
+/* nation-related constants */
+#define NAT_FNAME "nations"
+
+#define NAT_FORMAT_ASCII 0
+#define NAT_FORMAT_BINARY 1
+
+struct pt {
+  int x, y;
+};
+typedef struct pt Pt;
+
+struct pt_list {
+  Pt pt;
+  struct pt_list *next;
+};
+
 struct s_sector {
   int x, y;
   short int terrain, altitude, climate, designation, soil, metal, jewels;
@@ -44,8 +60,19 @@ struct s_sector {
   long flags;
   char *name;
 };
-
 typedef struct s_sector Ssector;
+
+
+struct s_nation {
+  int id;
+  char name[NAMELEN];
+  char leader[NAMELEN];
+  char passwd[NAMELEN];
+  Pt capital;
+  struct pt_list  *ptlist;
+};
+typedef struct s_nation Snation;
+
 
 struct s_world {
   char *name;
@@ -54,7 +81,10 @@ struct s_world {
   int xsize, ysize;
   Ssector **map;
 };
-
 typedef struct s_world Sworld;
+
+/* an API for world and nation-related information */
+int nation_exists(char *nation);
+int passwd_is_correct(char *nation, char *passwd);
 
 #endif /* _WORLD_H___ */

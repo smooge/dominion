@@ -1,14 +1,16 @@
+#include <stdio.h>
+#include <fcntl.h>
+#include <string.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <signal.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <netinet/in.h>
 #include <netdb.h>
-#include <stdio.h>
-#include <fcntl.h>
 #include <sys/ioctl.h>
-#include <string.h>
-#include <unistd.h>
-#include <signal.h>
+
 #include <opt.h>
 
 #define TRUE 1
@@ -20,8 +22,6 @@
 #include "dom_world.h"
 #include "RWfile.h"
 
-Sworld world;
-
 /* global variables */
 
 /* variables set by opt */
@@ -30,6 +30,9 @@ int do_background_self = 0;
 int debug = 0;
 
 /* other global variables */
+Sworld world;
+Snation *nation_list;
+int n_nations = 0;
 int main_socket = -1;
 Suser this_user;
 
@@ -125,11 +128,13 @@ void do_server_session(int msgsock, struct sockaddr_in sa)
 {
   char buf[1024];
   int n_read;
-  char hostname[NAME_LEN];
+  char hostname[NAMELEN];
+#undef FORK_SERVER
+#ifdef FORK_SERVER
   int child_pid;
+#endif /* FORK_SERVER */
   int done = 0;
 
-#define FORK_SERVER
 #ifdef FORK_SERVER
   if ((child_pid = fork()) == -1) {
     perror("fork");
@@ -142,17 +147,13 @@ void do_server_session(int msgsock, struct sockaddr_in sa)
   terminal_detach();
 
   /* give a welcoming message */
-  gethostname(hostname, NAME_LEN-1);
+  gethostname(hostname, NAMELEN-1);
   sock_print(msgsock, "sssssds", "# ", hostname,
 	     " - dominion server, version ", "3.0-interim",
 	     ", on port ", ntohs(sa.sin_port), "\n");
   sock_print_str(msgsock,
 		 "# type HELP for a list of possible commands\n");
   sock_print_str(msgsock, "OK\n");
-  /* 	sprintf(welcome_message, */
-  /* 		"# %s - dominion server, version %s, starting on port %d\n", */
-  /* 		hostname, "3.0-interim", ntohs(sa.sin_port)); */
-  /* 	write(msgsock, welcome_message, strlen(welcome_message)); */
   if (msgsock == -1) {
     perror("accept");
   } else do {
@@ -166,14 +167,19 @@ void do_server_session(int msgsock, struct sockaddr_in sa)
       printf("msgsock=%d --> %s\n", msgsock, buf);
       printf("about to parse the received message\n");
       done = parse_input(buf, n_read, msgsock);
+#ifndef FORK_SERVER
+      done = 0;			/* never close if we don't fork */
+#endif /* ! FORK_SERVER */
       fflush(stdout);
     }
   } while ((n_read > 0) && (!done));
 
   /* clean exit from the child process */
   /* FIXME: this is still not clean; zombies are left over */
+#ifdef FORK_SERVER
   shutdown(msgsock, 2);
   exit(0);
+#endif /* FORK_SERVER */
 }
 
 void terminal_detach()
@@ -255,4 +261,6 @@ void prepare_user()
      so we don't have to read it from file many times, and startup is
      faster */
   terr_read_world(&world);
+  nation_list = (Snation *) malloc(1*sizeof(Snation));
+  n_nations = nat_read_all(&nation_list);
 }
