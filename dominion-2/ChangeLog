@@ -1,5 +1,10 @@
 2003-06-09  Mark Galassi  <rosalia@galassi.org>
 
+	* configure.ac: took out some definitions which are probably
+	obsolete, like the version string and the info path.
+
+	* autogen.sh: added autoheader invocation.
+
 	* autogen.sh: new file for developers to bootstrap the
 	configure/build process.
 
