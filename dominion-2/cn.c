@@ -489,11 +489,15 @@ void do_cn_merge(Snation *np)
   }
 
   for(ap = np->armies ;ap ;ap = ap->next){	/* for all cns armies */
-    printf("%s -- 0x%08lx\n", np->name, (unsigned long) ap);
-    printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    if (debug > 2) {
+      printf("%s -- 0x%08lx\n", np->name, (unsigned long) ap);
+      printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    }
     i = max (opt_army_size * np->cn_params->merge_size_pct / 100,
 	     OCCUPYING_SOLDIERS);
-    printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    if (debug > 2) {
+      printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    }
     if((ap->n_soldiers >= i) &&
 	(!atwar || (ap->n_soldiers * (ap->sp_bonus + 100) / 100 >= i)))
       continue;					/* skip loop if army ok. */
@@ -547,12 +551,20 @@ void do_cn_merge(Snation *np)
       cmd_amove(np,args);		/* move army to new location */
       args[1].data.num = ap->id;
       args[2].data.num = bestarmy->id;
-      printf("%s -- 0x%08lx about to cmd_amerge\n", np->name, (unsigned long) ap);
-      printf("%s -- 0x%08lx  %d about to cmd_amerge %d\n", np->name, (unsigned long) ap, ap->id, bestarmy->id);
+      if (debug > 2) {
+        printf("%s -- 0x%08lx about to cmd_amerge\n", np->name,
+               (unsigned long) ap);
+        printf("%s -- 0x%08lx  %d about to cmd_amerge %d\n", np->name,
+               (unsigned long) ap, ap->id, bestarmy->id);
+      }
       cmd_amerge(np,args);
     }
-    printf("%s -- 0x%08lx end of ap loop\n", np->name, (unsigned long) ap);
-    printf("%s -- 0x%08lx  %d end of ap loop\n", np->name, (unsigned long) ap, ap->id);
+    if (debug > 2) {
+      printf("%s -- 0x%08lx end of ap loop\n", np->name,
+             (unsigned long) ap);
+      printf("%s -- 0x%08lx  %d end of ap loop\n", np->name,
+             (unsigned long) ap, ap->id);
+    }
   }		/* for ap */
 }
 

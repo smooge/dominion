@@ -1,5 +1,8 @@
 2005-02-03  Mark Galassi  <mark@galassi.org>
 
+	* cn.c (do_cn_merge): a bit of cleanup -- put if (debug > 2) for
+	some of the army merge debugging statements.
+
 	* configure.ac, dominion.spec: upped the version to 2.8.2+ after
 	the release.
 
