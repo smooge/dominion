@@ -1,0 +1,25 @@
+For non-developers: see the INSTALL file for the standard installation
+instructions.
+
+This is a bare skeleton prototype implementation of the dominion-3
+design, which splits dominion into a client and a server.
+
+To get going you should:
+
+1. check it out from CVS (or use a tarball) -- all can be found at
+   http://savannah.gnu.org/projects/dominion/
+
+2. configure and build and install in the usual way
+   * if you are building from CVS start with "./autogen.sh", then do
+     "./configure" and "make" and "make install"
+   * if you are building from a tarball you just unpack the tarball
+     and do "./configure" and "make" and "make install".
+
+3. dom_make  (this makes a simple world)
+
+4. dom_add --name nation_name --leader leader_name --passwd passwd
+
+5. dserver &  (this starts the dominion server)
+
+6. pdom.py nation_name & (this runs the simple python client which
+   connects to the server and does basic display of the world)

@@ -3,9 +3,7 @@ AC_INIT(comm/comm.c)
 AM_INIT_AUTOMAKE(dominion, 2.99+)
 
 dnl things required by automake
-AC_ARG_PROGRAM
 AC_PROG_MAKE_SET
-AM_PROG_INSTALL
 
 dnl PACKAGE=dominion
 dnl AC_SUBST(PACKAGE)

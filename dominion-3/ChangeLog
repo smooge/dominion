@@ -1,5 +1,7 @@
 2003-06-11  Mark Galassi  <rosalia@galassi.org>
 
+	* README: put in a simple README for developers to get going.
+
 	* configure.ac, dominion.spec: upped the version to 2.99+ now that
 	the release is done.
 
