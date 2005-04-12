@@ -106,5 +106,14 @@ void background_self()
 
 void do_server_session(int msgsock, struct sockaddr_in sa)
 {
+  FILE *fpw, *fpr;
+  char str[1000];
   printf("dude, doing server session\n");
+/*   write(msgsock, "dude\n", 5); */
+  fpw = fdopen(msgsock, "a");
+  fpr = fdopen(msgsock, "r");
+  fprintf(fpw, "dude, I'm the server; who are you?\n");
+  fflush(fpw);
+  fscanf(fpr, "%s", str);
+  printf("the user typed <%s>\n", str);
 }

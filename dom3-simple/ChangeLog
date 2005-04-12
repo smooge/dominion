@@ -1,3 +1,8 @@
+2005-04-11  Mark Galassi  <mark@galassi.org>
+
+	* server.c (do_server_session): added examples of reading and
+	writing from/to the client.
+
 2005-04-03  Mark Galassi  <mark@galassi.org>
 
 	* world.c: fully implemented the writer and reader for the
