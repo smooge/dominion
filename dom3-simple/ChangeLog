@@ -1,3 +1,8 @@
+2005-04-14  Cody VanRaden <mark@galassi.org>
+
+	* server.c (Authenticate): new routine to start modularizing the
+	server code.
+
 2005-04-11  Mark Galassi  <mark@galassi.org>
 
 	* server.c (do_server_session): added examples of reading and

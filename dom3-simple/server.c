@@ -7,14 +7,18 @@
 #include <strings.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "world.h"
 
 #define DOMINION_DEFAULT_PORT 8980
 int port = DOMINION_DEFAULT_PORT; /* this is the host form of the integer */
 
+World *worldp;
+
 void background_self();
 void do_server_session(int msgsock, struct sockaddr_in sa);
+int Authenticate(FILE *fpr,FILE *fpw);
 
 int main(int argc, char *argv[])
 {
@@ -26,7 +30,6 @@ int main(int argc, char *argv[])
   int sock, length;
   int main_socket = -1;
 
-  World *worldp;
   worldp = world_read("dom_world");
   assert(worldp);
   world_print_nation(worldp);
@@ -94,7 +97,7 @@ int main(int argc, char *argv[])
 void background_self()
 {
   int pid;
-
+  
   if ((pid = fork()) == -1) {
     perror("fork");
     exit(1);
@@ -106,14 +109,41 @@ void background_self()
 
 void do_server_session(int msgsock, struct sockaddr_in sa)
 {
+
   FILE *fpw, *fpr;
-  char str[1000];
-  printf("dude, doing server session\n");
-/*   write(msgsock, "dude\n", 5); */
+  printf("Running server session...\n");
+  /*   write(msgsock, "dude\n", 5); */
   fpw = fdopen(msgsock, "a");
   fpr = fdopen(msgsock, "r");
-  fprintf(fpw, "dude, I'm the server; who are you?\n");
+  fprintf(fpw, "Please enter your user name\n:");
   fflush(fpw);
+   Authenticate(fpr, fpw);
+}
+
+
+/*Authenticaton*/
+int Authenticate(FILE *fpr,FILE *fpw)  
+{
+  int i;
+  int nation_id = -1;
+  char str[1000];
   fscanf(fpr, "%s", str);
   printf("the user typed <%s>\n", str);
+  for (i = 0; i < worldp->n_nations; ++i) {
+    printf("%d %s\n", i, worldp->nations[i].name);
+    if (strcmp(str, worldp->nations[i].name) == 0) {
+      printf("Dude, the nation %s is recognized\n", str);
+      fprintf(fpw, "SELF_IDENTITY %s OK\n", str);
+      nation_id = worldp->nations[i].id;
+      return 1;
+      break;
+    }
+  }
+  fprintf(fpw, "UNKNOWN_NATION SELF_IDENTITY %s\n", str);
+  fflush(fpw);
+  return 0;
+
+}
+void get_request(FILE *fpr,FILE *fp)
+{
 }
