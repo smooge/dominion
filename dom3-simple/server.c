@@ -8,8 +8,11 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <ctype.h>
 
 #include "world.h"
+
+#define INPUT_STR_LEN 1000
 
 #define DOMINION_DEFAULT_PORT 8980
 int port = DOMINION_DEFAULT_PORT; /* this is the host form of the integer */
@@ -19,6 +22,12 @@ World *worldp;
 void background_self();
 void do_server_session(int msgsock, struct sockaddr_in sa);
 int Authenticate(FILE *fpr,FILE *fpw);
+void get_request(FILE *fpr,FILE *fpw, char *str);
+void execute_request(FILE *fpr,FILE *fpw, char *str);
+
+void exe_get_nations_list(FILE *fpr, FILE *fpw, char *args_str);
+void exe_get_nation_info(FILE *fpr, FILE *fpw, char *args_str);
+void exe_get_sector_info(FILE *fpr, FILE *fpw, char *args_str);
 
 int main(int argc, char *argv[])
 {
@@ -29,6 +38,7 @@ int main(int argc, char *argv[])
   int msgsock;
   int sock, length;
   int main_socket = -1;
+  unsigned sock_opt;
 
   worldp = world_read("dom_world");
   assert(worldp);
@@ -47,6 +57,11 @@ int main(int argc, char *argv[])
   if (sock < 0) {
     perror("opening stream socket");
     exit(1);
+  }
+  sock_opt = 1;
+  if (setsockopt(main_socket, SOL_SOCKET, SO_REUSEADDR,
+                 (char*)&sock_opt, sizeof(sock_opt)) < 0) {
+    perror("server.c: setsockopt");
   }
 
   /* bind socket to the address sa, set above */
@@ -109,15 +124,24 @@ void background_self()
 
 void do_server_session(int msgsock, struct sockaddr_in sa)
 {
-
+  int done = 0;
+  int auth_result;
   FILE *fpw, *fpr;
+
   printf("Running server session...\n");
   /*   write(msgsock, "dude\n", 5); */
   fpw = fdopen(msgsock, "a");
   fpr = fdopen(msgsock, "r");
-  fprintf(fpw, "Please enter your user name\n:");
-  fflush(fpw);
-   Authenticate(fpr, fpw);
+  auth_result = Authenticate(fpr, fpw);
+  printf("auth result was %d\n", auth_result);
+  do{
+    char req_str[1000];
+    get_request(fpr, fpw, req_str);
+
+/*     parse_request(); */
+
+    execute_request(fpr, fpw, req_str);
+  } while (!done);
 }
 
 
@@ -126,24 +150,70 @@ int Authenticate(FILE *fpr,FILE *fpw)
 {
   int i;
   int nation_id = -1;
-  char str[1000];
+  char str[INPUT_STR_LEN];
+
+  fprintf(fpw, "Please enter your user name:\n");
+  fflush(fpw);
+
   fscanf(fpr, "%s", str);
   printf("the user typed <%s>\n", str);
+
   for (i = 0; i < worldp->n_nations; ++i) {
     printf("%d %s\n", i, worldp->nations[i].name);
     if (strcmp(str, worldp->nations[i].name) == 0) {
       printf("Dude, the nation %s is recognized\n", str);
-      fprintf(fpw, "SELF_IDENTITY %s OK\n", str);
+      fprintf(fpw, "SELF_IDENTITY <%s> OK\n", str);
+      fflush(fpw);
+      printf("after printing SELF_IDENTITY\n");
       nation_id = worldp->nations[i].id;
       return 1;
-      break;
     }
   }
   fprintf(fpw, "UNKNOWN_NATION SELF_IDENTITY %s\n", str);
   fflush(fpw);
   return 0;
-
+  
 }
-void get_request(FILE *fpr,FILE *fp)
+
+/*Request handler*/
+void get_request(FILE *fpr, FILE *fpw, char *str)
 {
+/*   fscanf(fpr, "%s",str); */
+  fgets(str, INPUT_STR_LEN-1, fpr);
+}
+
+void execute_request(FILE *fpr,FILE *fpw, char *str)
+{
+  char cmd_str[INPUT_STR_LEN];
+  char *args_str;
+  while (isspace(str[strlen(str)-1])) {
+    str[strlen(str)-1] = '\0';
+  }
+  printf("dude, he requested <%s>\n",str);
+  fprintf(fpw, "# you requested <%s>\n", str);
+  fflush(fpw);
+  /* now we parse commands */
+  
+  sscanf(str, "%s", cmd_str);
+  if (strlen(str) == strlen(cmd_str)) {
+    /* is it just a command with no args? */
+    printf("dude, no args\n");
+    args_str = NULL;
+  } else {
+    args_str = str + strlen(cmd_str);
+  }
+  /* now run through the list of possible commands and see if we have
+     a match */
+  if (strncmp(cmd_str, "GET_NATIONS_LIST",
+              strlen("GET_NATIONS_LIST")) == 0) {
+    exe_get_nations_list(fpr, fpw, args_str);
+  } else if (strncmp(cmd_str, "GET_NATION_INFO",
+                     strlen("GET_NATION_INFO")) == 0) {
+    exe_get_nation_info(fpr, fpw, args_str);
+  } else if (strncmp(cmd_str, "GET_SECTOR_INFO",
+                     strlen("GET_SECTOR_INFO")) == 0) {
+    exe_get_sector_info(fpr, fpw, args_str);
+  } else {
+    fprintf(fpw, "ERROR: unknown command %s\n", cmd_str);
+  }
 }

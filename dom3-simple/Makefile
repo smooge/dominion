@@ -7,9 +7,12 @@ all: dom_make dom_server
 dom_make: makeworld.o world.o
 	$(CC) $(CFLAGS) $^ -lm -o $@
 
-dom_server: server.o world.o
+dom_server: server.o world.o server_commands.o
 	$(CC) $(CFLAGS) $^ -lm -o $@
 
-makeworld.o: $(INCLUDE_FILES)
-server.o: $(INCLUDE_FILES)
-world.o: $(INCLUDE_FILES)
+#%.o : %.c $(INCLUDE_FILES)
+%.o: %.c world.h
+
+makeworld.o: makeworld.c $(INCLUDE_FILES)
+server.o: server.c $(INCLUDE_FILES)
+world.o: world.c $(INCLUDE_FILES)

@@ -1,3 +1,17 @@
+2005-04-29  Mark Galassi  <mark@galassi.org>
+
+	* server.c (execute_request): started implementing some command
+	parsing.
+
+	* server_commands.c, Makefile: new file with implementation of
+	server commands; one is implemented, two others are stubbed, and a
+	bit of infrastructure is given.
+
+2005-04-26  Cody VanRaden <pixelatedragon@gmail.com>
+
+	* server.c: some enhancements, started a loop for getting
+	commands.
+
 2005-04-14  Cody VanRaden <mark@galassi.org>
 
 	* server.c (Authenticate): new routine to start modularizing the
