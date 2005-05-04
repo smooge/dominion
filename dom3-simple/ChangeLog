@@ -1,3 +1,11 @@
+2005-05-03  Mark Galassi  <mark@galassi.org>
+
+	* server.c (server_output): new routine to make the server's
+	output more uniform.  This helps coordinate with client.py.
+
+	* client.py: started dusting off client.py, from dominion-3, and
+	adapting it and the server to work together.
+
 2005-04-26  Cody VanRaden <pixelatedragon@gmail.com>
 
 	* server.c: some enhancements, started a loop for getting
