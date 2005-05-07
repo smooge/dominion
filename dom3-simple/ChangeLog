@@ -1,3 +1,9 @@
+2005-05-06  Mark Galassi  <mark@galassi.org>
+
+	* server.c, server_commands.c: more updates to work well with the
+	client.  In particular making sure that the server output
+	terminator is only printed once.
+
 2005-05-03  Mark Galassi  <mark@galassi.org>
 
 	* server.c (server_output): new routine to make the server's

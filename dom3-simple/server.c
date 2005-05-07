@@ -15,7 +15,7 @@
 
 #define INPUT_STR_LEN 10000
 #define OUTPUT_STR_LEN 10000
-#define SERVER_OUTPUT_TERMINATOR ("SERVER_OUTPUT_COMPLETE\n")
+#define SERVER_OUTPUT_TERMINATOR ("#SERVER_OUTPUT_COMPLETE\n")
 
 #define DOMINION_DEFAULT_PORT 8980
 int port = DOMINION_DEFAULT_PORT; /* this is the host form of the integer */
@@ -29,10 +29,12 @@ int Authenticate(FILE *fpr,FILE *fpw);
 void get_request(FILE *fpr,FILE *fpw, char *str);
 void execute_request(FILE *fpr,FILE *fpw, char *str);
 void server_output(FILE *fpw, char *str);
+void server_output_terminator(FILE *fpw, char *str);
 
 void exe_get_nations_list(FILE *fpr, FILE *fpw, char *args_str);
 void exe_get_nation_info(FILE *fpr, FILE *fpw, char *args_str);
 void exe_get_sector_info(FILE *fpr, FILE *fpw, char *args_str);
+void exe_get_world_size(FILE *fpr, FILE *fpw, char *args_str);
 void exe_quit(FILE *fpr, FILE *fpw, char *args_str);
 
 int main(int argc, char *argv[])
@@ -161,8 +163,8 @@ int Authenticate(FILE *fpr,FILE *fpw)
   char str[INPUT_STR_LEN];
   char output_str[OUTPUT_STR_LEN];
 
-  sprintf(output_str, "Please enter your user name:\n");
-  server_output(fpw, output_str);
+  sprintf(output_str, "login:\n");
+  server_output_terminator(fpw, output_str);
 
   fscanf(fpr, "%s", str);
   printf("the user typed <%s>\n", str);
@@ -171,15 +173,14 @@ int Authenticate(FILE *fpr,FILE *fpw)
     printf("%d %s\n", i, worldp->nations[i].name);
     if (strcmp(str, worldp->nations[i].name) == 0) {
       printf("Dude, the nation %s is recognized\n", str);
-      sprintf(output_str, "SELF_IDENTITY <%s> OK\n", str);
-      server_output(fpw, output_str);
-      printf("after printing SELF_IDENTITY\n");
+      sprintf(output_str, "LOGIN <%s> OK\n", str);
+      server_output_terminator(fpw, output_str);
       nation_id = worldp->nations[i].id;
       return 1;
     }
   }
   sprintf(output_str, "UNKNOWN_NATION SELF_IDENTITY %s\n", str);
-  server_output(fpw, output_str);
+  server_output_terminator(fpw, output_str);
   return 0;
   
 }
@@ -200,14 +201,14 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
     str[strlen(str)-1] = '\0';
   }
   printf("dude, he requested <%s>\n",str);
-  sprintf(output_str, "# you requested <%s>\n", str);
-  server_output(fpw, output_str);
+/*   sprintf(output_str, "# you requested <%s>\n", str); */
+/*   server_output(fpw, output_str); */
   /* now we parse commands */
   
   sscanf(str, "%s", cmd_str);
   if (strlen(str) == strlen(cmd_str)) {
     /* is it just a command with no args? */
-    printf("dude, no args\n");
+/*     printf("dude, no args\n"); */
     args_str = NULL;
   } else {
     args_str = str + strlen(cmd_str);
@@ -223,6 +224,9 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
   } else if (strncmp(cmd_str, "GET_SECTOR_INFO",
                      strlen("GET_SECTOR_INFO")) == 0) {
     exe_get_sector_info(fpr, fpw, args_str);
+  } else if (strncmp(cmd_str, "GET_WORLD_SIZE",
+                     strlen("GET_WORLD_SIZE")) == 0) {
+    exe_get_world_size(fpr, fpw, args_str);
   } else if (strncmp(cmd_str, "QUIT",
                      strlen("QUIT")) == 0) {
     exe_quit(fpr, fpw, args_str);
@@ -230,11 +234,18 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
     sprintf(output_str, "ERROR: unknown command %s\n", cmd_str);
     server_output(fpw, output_str);
   }
+  server_output_terminator(fpw, "");
 }
 
 void server_output(FILE *fpw, char *str)
 {
   fwrite(str, strlen(str), 1, fpw);
+  fflush(fpw);
+}
+
+void server_output_terminator(FILE *fpw, char *str)
+{
+  server_output(fpw, str);
   fwrite(SERVER_OUTPUT_TERMINATOR, strlen(SERVER_OUTPUT_TERMINATOR),
          1, fpw);
   fflush(fpw);

@@ -8,9 +8,9 @@ void server_close_socket();
 void exe_start_common(FILE *fpr, FILE *fpw, char *args_str)
 {
   if (args_str) {
-    fprintf(fpw, "# dude, args are %s\n", args_str);
+/*     fprintf(fpw, "# dude, args are %s\n", args_str); */
   } else {
-    fprintf(fpw, "# dude, no args given\n");
+/*     fprintf(fpw, "# dude, no args given\n"); */
   }
 }
 
@@ -40,6 +40,14 @@ void exe_get_nation_info(FILE *fpr, FILE *fpw, char *args_str)
 void exe_get_sector_info(FILE *fpr, FILE *fpw, char *args_str)
 {
   exe_start_common(fpr, fpw, args_str);
+  exe_end_common(fpr, fpw, args_str);
+}
+
+void exe_get_world_size(FILE *fpr, FILE *fpw, char *args_str)
+{
+  World *worldp = get_world_ptr();
+  exe_start_common(fpr, fpw, args_str);
+  fprintf(fpw, "WORLD_SIZE: %d %d\n", worldp->xdim, worldp->ydim);
   exe_end_common(fpr, fpw, args_str);
 }
 

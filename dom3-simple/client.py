@@ -8,7 +8,7 @@ import sys
 
 # set some global variables, until I learn better how to do
 # this in python (maybe via modules)
-SERVER_OUTPUT_TERMINATOR = ("SERVER_OUTPUT_COMPLETE\n")
+SERVER_OUTPUT_TERMINATOR = ("#SERVER_OUTPUT_COMPLETE\n")
 game_host = 'localhost'
 #game_host = 'unive.physics.sunysb.edu'
 game_port = 8980
@@ -23,8 +23,8 @@ currentX = 0
 currentY = 0
 
 # world parameters
-world_size = [40, 40]			# bogus; server will soon tell us size
-nation_list = []
+world_size = [-1, -1]			# bogus; server will soon tell us size
+nation_dict = {}
 
 # constants that refer to how we draw the screen
 map_quantumX = 5
@@ -38,6 +38,22 @@ sect_label = None
 sectW_height = 140
 sectW_width = 110
 sect_canvas = None
+
+
+
+def __MAIN__():
+  parse_options()
+  prepare_widgets()
+
+  map_canvas.configure(background='black')
+
+
+  sect_canvas.configure(background='orange')
+  #sect_canvas.create_rectangle(sectW_width-10, sectW_height-10,
+  #			     sectW_width, sectW_height, fill='red')
+
+  main_frame.mainloop()
+
 
 # simple utility functions used to compute the desired canvas size
 def mapW_height():
@@ -65,9 +81,31 @@ def parse_options():
 
 # get_serv_string() reads data from the server until the server returns
 # (at the end of its text) the characters 'OK\n'.
+def get_serv_string_experimental():
+  serv_data = ''
+  new_serv_data = sock.recv(1024)
+  serv_data += new_serv_data
+  sock.setblocking(False)
+  while len(new_serv_data) > 0:
+    try:
+      new_serv_data = sock.recv(1024)
+      serv_data += new_serv_data
+    except:
+      print 'exception on sock.recv(1024)'
+      new_serv_data = ''
+  sock.setblocking(True)
+  print '#### FINAL serv_data START'
+  print serv_data
+  print '#### FINAL serv_data END'
+  return serv_data
+
 def get_serv_string():
+  """get_serv_string() reads data from the server until the
+  server returns (at the end of its text) the terminator string."""
   serv_data = sock.recv(1024)
-  print 'serv_data is', serv_data
+  print '    #### INTERMEDIATE serv_data is'
+  print serv_data
+  print '    #### INTERMEDIATE end of serv_data is'
   #sleep(1)
   while 1:
     if (len(serv_data) > 3):
@@ -75,13 +113,35 @@ def get_serv_string():
           == SERVER_OUTPUT_TERMINATOR):
         break
     serv_data = serv_data + sock.recv(1024)
+  print '#### FINAL serv_data START'
+  print serv_data
+  print '#### FINAL serv_data END'
   return serv_data
 
 # serv_send_get() sends a string to the server and receives the data
 # back; the received data is returned
 def serv_send_get(str):
+  # first flush any trailing input
+  sock.setblocking(False)
+  remaining_input = 'no_remaining_input'
+  try:
+    remaining_input = sock.recv(1024)
+  except:
+    pass
+  sock.setblocking(True)
+  print 'serv_send_get() -- remaining_input is', remaining_input
+  serv_data = 'serv_send_get() nothing yet'
+  print '##__## about to send <', str, '> to server'
   sock.send(str)
   serv_data = get_serv_string()
+  print '#### about to print serv_data in serv_send_get'
+  print serv_data
+  print '#### done printing serv_data in serv_send_get'
+      
+  return serv_data
+
+def serv_get():
+  serv_data = sock.recv(1024)
   return serv_data
 
 # put a message into the message window
@@ -107,37 +167,51 @@ def start_connection():
 def authenticate():
   if (not sock):
     start_connection()
-  msg('CLIENT\n' + 'SET_LOGIN ' + nation + '\n')
+##   msg('CLIENT\n' + 'SET_LOGIN ' + nation + '\n')
+  serv_data = serv_get()
+  while string.find(serv_data, 'login:') == -1:
+    print 'serv_data_returned is:', serv_data
+    serv_data = serv_send_get('')
   msg(nation + '\n')
-##     serv_data = serv_send_get('SET_LOGIN ' + nation + '\n')
   serv_data = serv_send_get(nation + '\n')
   msg(serv_data)
   serv_data = serv_send_get('PASSWD ' + passwd + '\n')
+  print '-----------'
+  print 'just gave PASSWD; serv_data in response is:', serv_data
+  print '-----------'
+  msg(serv_data)
+  serv_data = serv_get()
   msg(serv_data)
 
 def get_world_info():
   global nation_list, world_size
   # get the nation list from the server
-  serv_data = serv_send_get('GET_NATION_LIST\n')
+  serv_data = serv_send_get('GET_NATIONS_LIST\n')
   print serv_data
   msg(serv_data)
-  nation_list = string.split(serv_data)
-  del nation_list[len(nation_list)-1]
-  print 'nation list is'
-  print nation_list
+  nation_dict = {}
+  for line in string.split(serv_data, '\n'):
+    print 'line:', line
+    if len(line) > 0 and line[0] != '#':
+      line_words = string.split(line)
+      # third word is the nation name
+      name = line_words[2]
+      id = int(line_words[1])
+      nation_dict[name] = {}
+      nation_dict[name]['id'] = id
+  #del nation_list[len(nation_list)-1]
+  print 'nation dict is'
+  print nation_dict
+
+  #return                                # FIXME: to keep it simple
 
   # get the world dimensions from the server
   serv_data = serv_send_get('GET_WORLD_SIZE\n')
   print serv_data
   msg(serv_data)
   serv_data = string.strip(serv_data)
-  serv_data = string.split(serv_data, '\n')
-  print serv_data
-  del serv_data[0]
-  print serv_data
-  del serv_data[1]
-  print serv_data
-  world_size = map(string.atoi, string.split(serv_data[0]))
+  serv_lines = string.split(serv_data, '\n')
+  world_size = map(string.atoi, string.split(serv_lines[0])[1:])
   print 'world size is'
   print world_size
 
@@ -147,6 +221,22 @@ def get_world_info():
 # ask the server for all the information we are allowed to
 # know about our nation
 def get_my_nation_info():
+  global ptlist
+  serv_data = serv_send_get('GET_POINT_LIST %s\n' % nation)
+  msg(serv_data)
+  str_ptlist = string.split(string.strip(serv_data), '\n')
+  del str_ptlist[len(str_ptlist)-1]
+  del str_ptlist[0]
+  print 'str_ptlist is'
+  print str_ptlist
+  # now convert the list of strings to a list of [x, y] pairs
+  ptlist = []
+  for line in str_ptlist:
+    print line
+    ptlist.append(map(string.atoi, string.split(line, ' ')))
+  print ptlist
+
+def get_my_nation_info_old():
   global ptlist
   serv_data = serv_send_get('GET_POINT_LIST\n')
   msg(serv_data)
@@ -171,8 +261,8 @@ def play():
   authenticate()
   get_world_info()
   get_my_nation_info()
-  highlight_points()
-  represent_sector(currentX, currentY)
+##   highlight_points()
+##   represent_sector(currentX, currentY)
 
 def quit():
   print('Quitting; good bye...')
@@ -265,14 +355,5 @@ def prepare_widgets():
   msg_win.pack(side=BOTTOM)
 
 
-parse_options()
-prepare_widgets()
-
-map_canvas.configure(background='black')
-
-
-sect_canvas.configure(background='orange')
-#sect_canvas.create_rectangle(sectW_width-10, sectW_height-10,
-#			     sectW_width, sectW_height, fill='red')
-
-main_frame.mainloop()
+## now run the main function
+__MAIN__()
