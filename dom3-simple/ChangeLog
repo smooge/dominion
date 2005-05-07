@@ -1,5 +1,10 @@
 2005-05-06  Mark Galassi  <mark@galassi.org>
 
+	* server_commands.c: applied Cody's latest code.  New commands:
+	GET_NATION_INFO is implemented, and GET_SECTOR_INFO is started.
+
+	* client.py: more work advancing hand in hand with the server.
+
 	* server.c, server_commands.c: more updates to work well with the
 	client.  In particular making sure that the server output
 	terminator is only printed once.

@@ -1,6 +1,9 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "world.h"
+
+#define INPUT_STR_LEN 1000
 
 World *get_world_ptr();
 void server_close_socket();
@@ -33,13 +36,50 @@ void exe_get_nations_list(FILE *fpr, FILE *fpw, char *args_str)
 
 void exe_get_nation_info(FILE *fpr, FILE *fpw, char *args_str)
 {
+  char first_arg[INPUT_STR_LEN];
+  int nargs;
+  int i;
+  int nation_id;
+  
+  World *worldp = get_world_ptr();
   exe_start_common(fpr, fpw, args_str);
+  nargs = sscanf(args_str, "%s", first_arg);
+  printf("nargs is %d\n", nargs);
+  if (nargs < 1) {
+    return;
+  }
+  printf("first arg is <%s>\n",first_arg);
+  
+  for (i = 0; i < worldp->n_nations; ++i) {
+    printf("%d %s\n", i, worldp->nations[i].name);
+    if (strcmp(first_arg, worldp->nations[i].name) == 0) {
+      printf("Dude, the nation %s is recognized\n", first_arg);
+      nation_id = worldp->nations[i].id;
+      break;
+    }
+
+  }
+  fprintf(fpw, "NATION_INFO: %s %s\n", "NAME", worldp->nations[i].name);
+  fprintf(fpw, "NATION_INFO: %s %d\n", "ID", worldp->nations[i].id);
+
+  
+  
   exe_end_common(fpr, fpw, args_str);
 }
 
 void exe_get_sector_info(FILE *fpr, FILE *fpw, char *args_str)
 {
+  int nargs;
+  int x;
+  int y;
+
   exe_start_common(fpr, fpw, args_str);
+  nargs = sscanf(args_str,"%d%d" ,&x,&y);
+  printf("nargs is %d\n", nargs);
+  if (nargs != 2) {
+    return;
+  }
+  printf("X=<%d>,Y=<%d>\n",x,y);
   exe_end_common(fpr, fpw, args_str);
 }
 

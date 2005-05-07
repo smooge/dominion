@@ -15,4 +15,5 @@ dom_server: server.o world.o server_commands.o
 
 makeworld.o: makeworld.c $(INCLUDE_FILES)
 server.o: server.c $(INCLUDE_FILES)
+server_commands.o: server_commands.c $(INCLUDE_FILES)
 world.o: world.c $(INCLUDE_FILES)

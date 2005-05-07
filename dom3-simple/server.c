@@ -126,7 +126,7 @@ void background_self()
     perror("fork");
     exit(1);
   }
-  if (pid != 0) {		/* parent */
+  if (pid != 0) {		/* Parent */
     exit(0);
   }
 }
@@ -197,6 +197,7 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
   char cmd_str[INPUT_STR_LEN];
   char output_str[OUTPUT_STR_LEN];
   char *args_str;
+  /* remove trailing white space/newlines/etc... */
   while (isspace(str[strlen(str)-1])) {
     str[strlen(str)-1] = '\0';
   }
@@ -206,13 +207,16 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
   /* now we parse commands */
   
   sscanf(str, "%s", cmd_str);
+  printf("str is <%s>, cmd_str is <%s>\n", str, cmd_str);
   if (strlen(str) == strlen(cmd_str)) {
     /* is it just a command with no args? */
 /*     printf("dude, no args\n"); */
     args_str = NULL;
   } else {
     args_str = str + strlen(cmd_str);
+    printf("args are <%s>\n",args_str);
   }
+  fflush(fpw);
   /* now run through the list of possible commands and see if we have
      a match */
   if (strncmp(cmd_str, "GET_NATIONS_LIST",

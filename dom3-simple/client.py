@@ -23,7 +23,7 @@ currentX = 0
 currentY = 0
 
 # world parameters
-world_size = [-1, -1]			# bogus; server will soon tell us size
+world_size = [40, 40]			# bogus; server will soon tell us size
 nation_dict = {}
 
 # constants that refer to how we draw the screen
@@ -168,24 +168,25 @@ def authenticate():
   if (not sock):
     start_connection()
 ##   msg('CLIENT\n' + 'SET_LOGIN ' + nation + '\n')
-  serv_data = serv_get()
+  serv_data = serv_send_get('')
   while string.find(serv_data, 'login:') == -1:
     print 'serv_data_returned is:', serv_data
     serv_data = serv_send_get('')
   msg(nation + '\n')
   serv_data = serv_send_get(nation + '\n')
   msg(serv_data)
-  serv_data = serv_send_get('PASSWD ' + passwd + '\n')
-  print '-----------'
-  print 'just gave PASSWD; serv_data in response is:', serv_data
-  print '-----------'
-  msg(serv_data)
-  serv_data = serv_get()
-  msg(serv_data)
+##   serv_data = serv_send_get('PASSWD ' + passwd + '\n')
+##   print '-----------'
+##   print 'just gave PASSWD; serv_data in response is:', serv_data
+##   print '-----------'
+##   msg(serv_data)
+##   serv_data = serv_get()
+##   msg(serv_data)
 
 def get_world_info():
   global nation_list, world_size
   # get the nation list from the server
+  print 'about to GET_NATIONS_LIST'
   serv_data = serv_send_get('GET_NATIONS_LIST\n')
   print serv_data
   msg(serv_data)
