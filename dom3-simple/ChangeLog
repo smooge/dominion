@@ -1,3 +1,22 @@
+2005-05-10  Mark Galassi  <mark@galassi.org>
+
+	* world.c (point2rel_point, point_renorm, nation_name2id): new
+	routines to help abstraction a bit.
+
+	* world.c, makeworld.c, world.h: new file format -- some fields
+	added, per-nation sector lists introduced and written out/read in
+	to world file.
+
+	* server_commands.c (exe_get_point_list): implemented this
+	service.
+
+	* server.c (execute_request): started working on the command map
+	with Cody.
+	(execute_request): added get_point_list.
+
+	* client.py: more updates to work with the growing dom3-simple
+	server.
+
 2005-05-06  Mark Galassi  <mark@galassi.org>
 
 	* server_commands.c: applied Cody's latest code.  New commands:

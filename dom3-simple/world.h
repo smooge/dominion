@@ -6,6 +6,12 @@
 #define YMAX 20
 #define N_NATIONS 4
 
+struct s_point {
+  int x;
+  int y;
+};
+typedef struct s_point Point;
+
 struct s_sector {
   int x;
   int y;
@@ -17,6 +23,9 @@ typedef struct s_sector Sector;
 struct s_nation {
   int id;
   char name[NAMELEN];
+  Point capital;
+  int n_points;
+  Point *point_list;
 };
 typedef struct s_nation Nation;
 
@@ -33,4 +42,6 @@ void world_write(World *the_world, char *filename);
 World *world_read(char *filename);
 void world_print_nation(World *the_world);
 void world_print_altitude(World *the_world);
-
+int nation_name2id(World *the_world, char *nation_name);
+void point_renorm(World *worldp, int *xp, int *yp);
+Point point2rel_point(World *worldp, int nation_id, Point p);

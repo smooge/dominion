@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <string.h>
+#include <assert.h>
 
 #include "world.h"
 
 #define INPUT_STR_LEN 1000
 
 World *get_world_ptr();
+int get_current_nation_id();
 void server_close_socket();
 
 void exe_start_common(FILE *fpr, FILE *fpw, char *args_str)
@@ -88,6 +90,26 @@ void exe_get_world_size(FILE *fpr, FILE *fpw, char *args_str)
   World *worldp = get_world_ptr();
   exe_start_common(fpr, fpw, args_str);
   fprintf(fpw, "WORLD_SIZE: %d %d\n", worldp->xdim, worldp->ydim);
+  exe_end_common(fpr, fpw, args_str);
+}
+
+void exe_get_point_list(FILE *fpr, FILE *fpw, char *args_str)
+{
+  World *worldp = get_world_ptr();
+  char name[INPUT_STR_LEN];
+  int i, nargs;
+  int nid;
+  exe_start_common(fpr, fpw, args_str);
+  nargs = sscanf(args_str, "%s", name);
+  assert(nargs == 1);
+  nid = nation_name2id(worldp, name);
+  assert(nid != -1);
+  fprintf(fpw, "SECTOR_LIST_FOR_NATION: %s\n", name);
+  for (i = 0; i < worldp->nations[nid].n_points; ++i) {
+    Point p;
+    p = point2rel_point(worldp, nid, worldp->nations[nid].point_list[i]);
+    fprintf(fpw, "SECTOR: %d %d\n", p.x, p.y);
+  }
   exe_end_common(fpr, fpw, args_str);
 }
 

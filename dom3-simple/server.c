@@ -22,6 +22,7 @@ int port = DOMINION_DEFAULT_PORT; /* this is the host form of the integer */
 
 static World *worldp;
 static int current_msg_socket = -1;
+static int current_nation_id = -1;
 
 void background_self();
 void do_server_session(int msgsock, struct sockaddr_in sa);
@@ -30,11 +31,13 @@ void get_request(FILE *fpr,FILE *fpw, char *str);
 void execute_request(FILE *fpr,FILE *fpw, char *str);
 void server_output(FILE *fpw, char *str);
 void server_output_terminator(FILE *fpw, char *str);
+int get_current_nation_id();
 
 void exe_get_nations_list(FILE *fpr, FILE *fpw, char *args_str);
 void exe_get_nation_info(FILE *fpr, FILE *fpw, char *args_str);
 void exe_get_sector_info(FILE *fpr, FILE *fpw, char *args_str);
 void exe_get_world_size(FILE *fpr, FILE *fpw, char *args_str);
+void exe_get_point_list(FILE *fpr, FILE *fpw, char *args_str);
 void exe_quit(FILE *fpr, FILE *fpw, char *args_str);
 
 int main(int argc, char *argv[])
@@ -194,9 +197,26 @@ void get_request(FILE *fpr, FILE *fpw, char *str)
 
 void execute_request(FILE *fpr,FILE *fpw, char *str)
 {
+  int i;
   char cmd_str[INPUT_STR_LEN];
-  char output_str[OUTPUT_STR_LEN];
+/*   char output_str[OUTPUT_STR_LEN]; */
   char *args_str;
+
+  struct s_command_map {
+/*     char cmd_name[INPUT_STR_LEN]; */
+    char *cmd_name;
+    void (*cmd_ptr)(FILE *fpr, FILE *fpw, char *args_str);
+  };
+  static struct s_command_map command_table[] =
+    {
+      {"GET_NATIONS_LIST", exe_get_nations_list},
+      {"GET_NATION_INFO", exe_get_nation_info},
+      {"GET_SECTOR_INFO", exe_get_sector_info},
+      {"GET_WORLD_SIZE", exe_get_world_size},
+      {"GET_POINT_LIST", exe_get_point_list},
+      {"QUIT", exe_quit}
+    };      
+
   /* remove trailing white space/newlines/etc... */
   while (isspace(str[strlen(str)-1])) {
     str[strlen(str)-1] = '\0';
@@ -219,6 +239,15 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
   fflush(fpw);
   /* now run through the list of possible commands and see if we have
      a match */
+  for (i = 0; i < sizeof(command_table)/sizeof(struct s_command_map);
+       ++i) {
+    if (strncmp(cmd_str, command_table[i].cmd_name,
+                strlen(command_table[i].cmd_name)) == 0) {
+      command_table[i].cmd_ptr(fpr, fpw, args_str);
+    }
+  }
+    
+#if 0
   if (strncmp(cmd_str, "GET_NATIONS_LIST",
               strlen("GET_NATIONS_LIST")) == 0) {
     exe_get_nations_list(fpr, fpw, args_str);
@@ -231,6 +260,9 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
   } else if (strncmp(cmd_str, "GET_WORLD_SIZE",
                      strlen("GET_WORLD_SIZE")) == 0) {
     exe_get_world_size(fpr, fpw, args_str);
+  } else if (strncmp(cmd_str, "GET_POINT_LIST",
+                     strlen("GET_POINT_LIST")) == 0) {
+    exe_get_point_list(fpr, fpw, args_str);
   } else if (strncmp(cmd_str, "QUIT",
                      strlen("QUIT")) == 0) {
     exe_quit(fpr, fpw, args_str);
@@ -238,6 +270,7 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
     sprintf(output_str, "ERROR: unknown command %s\n", cmd_str);
     server_output(fpw, output_str);
   }
+#endif /* 0 */
   server_output_terminator(fpw, "");
 }
 
@@ -278,4 +311,9 @@ void server_close_socket()
 World *get_world_ptr()
 {
   return worldp;
+}
+
+int get_current_nation_id()
+{
+  return current_nation_id;
 }

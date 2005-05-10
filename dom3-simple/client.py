@@ -234,7 +234,7 @@ def get_my_nation_info():
   ptlist = []
   for line in str_ptlist:
     print line
-    ptlist.append(map(string.atoi, string.split(line, ' ')))
+    ptlist.append(map(string.atoi, string.split(line, ' ')[1:]))
   print ptlist
 
 def get_my_nation_info_old():
