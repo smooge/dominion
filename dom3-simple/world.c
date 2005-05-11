@@ -32,6 +32,7 @@ void world_write(World *worldp, char *filename)
     Nation *np = &worldp->nations[i];
     fprintf(fp, "%d %s\n", np->id, np->name);
     fprintf(fp, "______START_NATION_INFO______\n");
+    fprintf(fp, "CAPITAL: %d %d\n", np->capital.x, np->capital.y);
     fprintf(fp, "N_POINTS: %d\n", np->n_points);
     for (s = 0; s < np->n_points; ++s) {
       fprintf(fp, "SECT:     %d %d\n",
@@ -80,7 +81,9 @@ World *world_read(char *filename)
     Nation *np = &worldp->nations[nid];
     fscanf(fp, "%d %s\n", &np->id, np->name);
     fscanf(fp, "______START_NATION_INFO______\n");
-    /* read in how many sectors that nation owns */
+    /* read in capital location and how many sectors that nation
+       owns */
+    fscanf(fp, "CAPITAL: %d %d\n", &np->capital.x, &np->capital.y);
     fscanf(fp, "N_POINTS: %d\n", &np->n_points);
     if (np->n_points > 0) {
       np->point_list = (Point *) malloc(np->n_points*sizeof(Point));
@@ -208,6 +211,18 @@ Point point2rel_point(World *worldp, int nation_id, Point p)
   capital = worldp->nations[nation_id].capital;
   rel_point.x = p.x - capital.x;
   rel_point.y = p.y - capital.y;
-  point_renorm(worldp, &rel_point.x, &rel_point.y);
+  /* NOTE: for relative coordinates we don't renormalize */
   return rel_point;
+}
+
+Point rel_point2point(World *worldp, int nation_id, Point rel_point)
+{
+  Point capital;
+  Point abs_point;
+  assert(nation_id >= 0 && nation_id < worldp->n_nations);
+  capital = worldp->nations[nation_id].capital;
+  abs_point.x = rel_point.x + capital.x;
+  abs_point.y = rel_point.y + capital.y;
+  point_renorm(worldp, &abs_point.x, &abs_point.y);
+  return abs_point;
 }

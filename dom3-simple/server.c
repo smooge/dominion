@@ -247,30 +247,6 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
     }
   }
     
-#if 0
-  if (strncmp(cmd_str, "GET_NATIONS_LIST",
-              strlen("GET_NATIONS_LIST")) == 0) {
-    exe_get_nations_list(fpr, fpw, args_str);
-  } else if (strncmp(cmd_str, "GET_NATION_INFO",
-                     strlen("GET_NATION_INFO")) == 0) {
-    exe_get_nation_info(fpr, fpw, args_str);
-  } else if (strncmp(cmd_str, "GET_SECTOR_INFO",
-                     strlen("GET_SECTOR_INFO")) == 0) {
-    exe_get_sector_info(fpr, fpw, args_str);
-  } else if (strncmp(cmd_str, "GET_WORLD_SIZE",
-                     strlen("GET_WORLD_SIZE")) == 0) {
-    exe_get_world_size(fpr, fpw, args_str);
-  } else if (strncmp(cmd_str, "GET_POINT_LIST",
-                     strlen("GET_POINT_LIST")) == 0) {
-    exe_get_point_list(fpr, fpw, args_str);
-  } else if (strncmp(cmd_str, "QUIT",
-                     strlen("QUIT")) == 0) {
-    exe_quit(fpr, fpw, args_str);
-  } else {
-    sprintf(output_str, "ERROR: unknown command %s\n", cmd_str);
-    server_output(fpw, output_str);
-  }
-#endif /* 0 */
   server_output_terminator(fpw, "");
 }
 

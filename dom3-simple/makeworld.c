@@ -35,6 +35,7 @@ int main(int argc, char *argv[])
   }
   
   /* fill out the list of nations */
+  /* first set up their capitals */
   nid = 0;
   the_world.nations[nid].n_points = 0;
   strcpy(the_world.nations[nid].name, "Gamemaster");
@@ -56,6 +57,7 @@ int main(int argc, char *argv[])
   the_world.nations[nid].capital.x = 8*(nid + nid/2);
   the_world.nations[nid].capital.y = 8*(nid + (nid/2)*(nid+1)%2);
 
+  /* now give them 8 sectors around their capitals */
   for (nid = 1; nid < the_world.n_nations; ++nid) {
     /* initialize each nation with a basic set of 9 sectors */
     Nation *np = &the_world.nations[nid];

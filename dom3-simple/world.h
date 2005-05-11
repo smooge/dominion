@@ -45,3 +45,4 @@ void world_print_altitude(World *the_world);
 int nation_name2id(World *the_world, char *nation_name);
 void point_renorm(World *worldp, int *xp, int *yp);
 Point point2rel_point(World *worldp, int nation_id, Point p);
+Point rel_point2point(World *worldp, int nation_id, Point rel_point);

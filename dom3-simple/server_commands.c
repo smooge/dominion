@@ -71,17 +71,25 @@ void exe_get_nation_info(FILE *fpr, FILE *fpw, char *args_str)
 
 void exe_get_sector_info(FILE *fpr, FILE *fpw, char *args_str)
 {
+  World *worldp = get_world_ptr();
   int nargs;
-  int x;
-  int y;
+  Point rel_pt;
+  Point abs_pt;
+  int nid;
+  char nation[INPUT_STR_LEN];
+  Sector *sp;
 
   exe_start_common(fpr, fpw, args_str);
-  nargs = sscanf(args_str,"%d%d" ,&x,&y);
+  nargs = sscanf(args_str,"%s%d%d", nation, &rel_pt.x, &rel_pt.y);
   printf("nargs is %d\n", nargs);
-  if (nargs != 2) {
+  if (nargs != 3) {
     return;
   }
-  printf("X=<%d>,Y=<%d>\n",x,y);
+  nid = nation_name2id(worldp, nation);
+  abs_pt = rel_point2point(worldp, nid, rel_pt);
+  sp = &worldp->sect_list[abs_pt.x][abs_pt.y];
+  fprintf(fpw, "SECTOR_INFO_OWNER: %d\n", nid);
+  fprintf(fpw, "SECTOR_INFO_ALTITUDE: %d\n", sp->altitude);
   exe_end_common(fpr, fpw, args_str);
 }
 
@@ -108,7 +116,7 @@ void exe_get_point_list(FILE *fpr, FILE *fpw, char *args_str)
   for (i = 0; i < worldp->nations[nid].n_points; ++i) {
     Point p;
     p = point2rel_point(worldp, nid, worldp->nations[nid].point_list[i]);
-    fprintf(fpw, "SECTOR: %d %d\n", p.x, p.y);
+    fprintf(fpw, "SECTOR_RELATIVE: %d %d\n", p.x, p.y);
   }
   exe_end_common(fpr, fpw, args_str);
 }

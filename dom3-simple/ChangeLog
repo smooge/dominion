@@ -1,3 +1,17 @@
+2005-05-11  Mark Galassi  <mark@galassi.org>
+
+	* world.c, world.h: introduced some relative/absolute coordinate
+	conversion code and added CAPITAL location info.
+
+	* server_commands.c: started implementing difference between
+	relative and absolute coordinates -- clients only see relative
+	coordinate information.
+
+	* makeworld.c: small changes to comments.
+
+	* client.py: sector information is now better integrated and
+	displayed -- interaction with the server is mostly complete.
+
 2005-05-10  Mark Galassi  <mark@galassi.org>
 
 	* world.c (point2rel_point, point_renorm, nation_name2id): new
