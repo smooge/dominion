@@ -90,8 +90,13 @@ void exe_get_sector_info(FILE *fpr, FILE *fpw, char *args_str)
   sp = &worldp->sect_list[abs_pt.x][abs_pt.y];
   fprintf(fpw, "SECTOR_INFO_X: %d\n", rel_pt.x);
   fprintf(fpw, "SECTOR_INFO_Y: %d\n", rel_pt.y);
-  fprintf(fpw, "SECTOR_INFO_OWNER_ID: %d\n", nid);
-  fprintf(fpw, "SECTOR_INFO_OWNER_NAME: %s\n", worldp->nations[nid].name);
+  fprintf(fpw, "SECTOR_INFO_OWNER_ID: %d\n", sp->owner);
+/*   if (sp->owner != 0) { */
+/*     printf("dude, sector %d %d has owner %d %s\n", */
+/*            rel_pt.x, rel_pt.y, sp->owner, worldp->nations[sp->owner].name); */
+/*   } */
+  fprintf(fpw, "SECTOR_INFO_OWNER_NAME: %s\n",
+          worldp->nations[sp->owner].name);
   fprintf(fpw, "SECTOR_INFO_ALTITUDE: %d\n", sp->altitude);
   fprintf(fpw, "SECTOR_INFO_POPULATION: %d\n", sp->pop);
   exe_end_common(fpr, fpw, args_str);

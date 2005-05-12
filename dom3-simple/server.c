@@ -221,20 +221,13 @@ void execute_request(FILE *fpr,FILE *fpw, char *str)
   while (isspace(str[strlen(str)-1])) {
     str[strlen(str)-1] = '\0';
   }
-  printf("dude, he requested <%s>\n",str);
-/*   sprintf(output_str, "# you requested <%s>\n", str); */
-/*   server_output(fpw, output_str); */
   /* now we parse commands */
-  
   sscanf(str, "%s", cmd_str);
-  printf("str is <%s>, cmd_str is <%s>\n", str, cmd_str);
   if (strlen(str) == strlen(cmd_str)) {
     /* is it just a command with no args? */
-/*     printf("dude, no args\n"); */
     args_str = NULL;
   } else {
     args_str = str + strlen(cmd_str);
-    printf("args are <%s>\n",args_str);
   }
   fflush(fpw);
   /* now run through the list of possible commands and see if we have

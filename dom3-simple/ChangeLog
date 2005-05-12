@@ -1,5 +1,7 @@
 2005-05-11  Mark Galassi  <mark@galassi.org>
 
+	* client.py: large overhaul -- now it somewhat works.
+
 	* client.py (represent_sector): fixes for new sector info.  Also
 	fixed sector canvas size to 120x120.
 

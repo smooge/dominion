@@ -23,7 +23,7 @@ int main(int argc, char *argv[])
       the_world.sect_list[i][j].y = j;
 /*       the_world.sect_list[i][j].altitude = random() % 7 - 3; */
 /*       the_world.sect_list[i][j].altitude = (i + j) % 7 - 3; */
-      alt = (sin(i*0.2 + j*0.02) + 1) * 3.5;
+      alt = (sin(i*0.2 + j*0.02)) * 3.5;
       the_world.sect_list[i][j].altitude = alt;
       /*
       if (alt < 0) {

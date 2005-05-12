@@ -4,7 +4,6 @@ from ScrolledText import ScrolledText
 from socket import *
 import string 
 import sys
-#from time import sleep
 
 # set some global variables, until I learn better how to do
 # this in python (maybe via modules)
@@ -27,8 +26,8 @@ world_size = [40, 40]			# bogus; server will soon tell us size
 nation_dict = {}
 
 # constants that refer to how we draw the screen
-map_quantumX = 5
-map_quantumY = 5
+map_quantumX = 10
+map_quantumY = 10
 
 # window stuff
 main_frame = None
@@ -68,6 +67,15 @@ def draw_map_sect(x, y, color):
                               (mapx+1)*map_quantumX, (mapy+1)*map_quantumY,
                               fill=color)
 
+def represent_map(x, y):
+  """update the entire map -- x, y is the currently shown sector"""
+  for i in range(world_size[0]):
+    for j in range(world_size[1]):
+      draw_sector(i, j)
+  ## at the end we represent the current one so it stays visible
+  represent_sector(x, y)
+##   draw_map_sect(x, y, 'red')
+
 def represent_sector(x, y):
   """ask for the sector info and display it"""
   serv_data = serv_send_get("GET_SECTOR_INFO %s %d %d\n"
@@ -85,16 +93,55 @@ def represent_sector(x, y):
         sect_info[words[0]] = words[1]
       sect_label_text += (line + '\n')
   sect_label.configure(text=sect_label_text)
-  draw_map_sect(x, y, 'red')
   global water_image, land_image, marsh_image
-  if sect_info['SECTOR_INFO_ALTITUDE:'] > 0:
+  altitude = sect_info['SECTOR_INFO_ALTITUDE:']
+  owner = sect_info['SECTOR_INFO_OWNER_NAME:']
+
+  # show different colors depending on ownership and
+  # current cursor position
+  draw_sector(x, y)
+
+  # show different images depending on altitude
+  if altitude > 0:
     sect_image = sect_image_land
-  elif sect_info['SECTOR_INFO_ALTITUDE:'] == 0:
+  elif altitude == 0:
     sect_image = sect_image_marsh
   else:
     sect_image = sect_image_water
   sect_canvas.create_image(0, 0, image=sect_image,
                            anchor=NW, tag="image")
+
+def draw_sector(x, y):
+  """draw appropriate coloring on the map ane sector
+  canvas for this sector; this does not draw any of the
+  other widgets"""
+  serv_data = serv_send_get("GET_SECTOR_INFO %s %d %d\n"
+                            % (nation, x, y))
+  sect_info_lines = string.split(serv_data, '\n')
+  sect_info = {}                        # a dictionary for all the results
+  sect_label_text = 'Sector Info\n'
+  for line in sect_info_lines:
+    if len(line) > 0 and line[0] != '#':
+      words = string.split(line)
+      try:
+        sect_info[words[0]] = int(words[1])
+      except ValueError:
+        sect_info[words[0]] = words[1]
+  owner = sect_info['SECTOR_INFO_OWNER_NAME:']
+
+  # show different colors depending on ownership and
+  # current cursor position
+  if owner == 'Gamemaster':
+    owner = 'unowned'
+
+  if x == currentX and y == currentY:
+    draw_map_sect(x, y, 'red')
+  elif owner == nation:
+    draw_map_sect(x, y, 'purple')
+  elif owner == 'unowned':
+    draw_map_sect(x, y, 'black')
+  else:
+    draw_map_sect(x, y, 'blue')
 
 def parse_options():
   global nation
@@ -125,19 +172,12 @@ def get_serv_string():
   """get_serv_string() reads data from the server until the
   server returns (at the end of its text) the terminator string."""
   serv_data = sock.recv(1024)
-##   print '    #### INTERMEDIATE serv_data is'
-##   print serv_data
-##   print '    #### INTERMEDIATE end of serv_data is'
-  #sleep(1)
   while 1:
     if (len(serv_data) > 3):
       if (serv_data[-len(SERVER_OUTPUT_TERMINATOR):]
           == SERVER_OUTPUT_TERMINATOR):
         break
     serv_data = serv_data + sock.recv(1024)
-##   print '#### FINAL serv_data START'
-##   print serv_data
-##   print '#### FINAL serv_data END'
   return serv_data
 
 # serv_send_get() sends a string to the server and receives the data
@@ -254,7 +294,11 @@ def get_my_nation_info_old():
 
 def rel_point2map_coord(x, y):
   """transforms relative coordinates to a point on the map"""
-  return (world_size[0]/2 + x, world_size[1]/2 + y)
+  map_coords = (world_size[0]/2 + x, world_size[1]/2 + y)
+  map_coords = renormalize(map_coords[0], map_coords[1])
+##   print 'rel_point (%d, %d) -> map_coord (%d, %d)' \
+##         % (x, y, map_coords[0], map_coords[1])
+  return map_coords
 
 def highlight_points():
   for pt in ptlist:
@@ -265,7 +309,7 @@ def play():
   get_world_info()
   get_my_nation_info()
   highlight_points()
-  represent_sector(currentX, currentY)
+  represent_map(currentX, currentY)
 
 def quit():
   msg('Quitting; good bye...\n')
@@ -277,31 +321,44 @@ def quit():
 
 def up():
   global currentX, currentY
+  prev = (currentX, currentY)
 ##   currentY = (currentY - 1 + world_size[1]) % world_size[1]
   currentY = (currentY - 1);
+  (currentX, currentY) = renormalize(currentX, currentY)
   represent_sector(currentX, currentY)
-  print currentX, currentY
+  represent_sector(prev[0], prev[1])
 
 def down():
   global currentX, currentY
+  prev = (currentX, currentY)
 ##   currentY = (currentY + 1) % world_size[1]
   currentY = (currentY + 1)
+  (currentX, currentY) = renormalize(currentX, currentY)
   represent_sector(currentX, currentY)
-  print currentX, currentY
+  represent_sector(prev[0], prev[1])
 
 def right():
   global currentX, currentY
+  prev = (currentX, currentY)
 ##   currentX = (currentX + 1) % world_size[0]
   currentX = (currentX + 1)
+  (currentX, currentY) = renormalize(currentX, currentY)
   represent_sector(currentX, currentY)
-  print currentX, currentY
+  represent_sector(prev[0], prev[1])
 
 def left():
   global currentX, currentY
+  prev = (currentX, currentY)
 ##   currentX = (currentX - 1 + world_size[0]) % world_size[0]
   currentX = (currentX - 1)
+  (currentX, currentY) = renormalize(currentX, currentY)
   represent_sector(currentX, currentY)
-  print currentX, currentY
+  represent_sector(prev[0], prev[1])
+
+def renormalize(x, y):
+  x = (x + world_size[0]) % world_size[0]
+  y = (y + world_size[1]) % world_size[1]
+  return (x, y)
 
 def prepare_widgets():
   global msg_win, main_frame, map_canvas
