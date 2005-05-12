@@ -74,7 +74,7 @@ def represent_sector(x, y):
                             % (nation, x, y))
   msg(serv_data)
   sect_info_lines = string.split(serv_data, '\n')
-  sect_info = {}
+  sect_info = {}                        # a dictionary for all the results
   sect_label_text = 'Sector Info\n'
   for line in sect_info_lines:
     if len(line) > 0 and line[0] != '#':
@@ -274,7 +274,8 @@ def quit():
 
 def up():
   global currentX, currentY
-  currentY = (currentY - 1 + world_size[1]) % world_size[1]
+##   currentY = (currentY - 1 + world_size[1]) % world_size[1]
+  currentY = (currentY - 1);
   represent_sector(currentX, currentY)
   print currentX, currentY
 

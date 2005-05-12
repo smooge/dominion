@@ -8,6 +8,7 @@
 int main(int argc, char *argv[])
 {
   int nid, i, j;
+  int alt;
 
   World the_world;
 
@@ -22,7 +23,19 @@ int main(int argc, char *argv[])
       the_world.sect_list[i][j].y = j;
 /*       the_world.sect_list[i][j].altitude = random() % 7 - 3; */
 /*       the_world.sect_list[i][j].altitude = (i + j) % 7 - 3; */
-      the_world.sect_list[i][j].altitude = (sin(i*0.2 + j*0.02) + 1) * 3.5;
+      alt = (sin(i*0.2 + j*0.02) + 1) * 3.5;
+      the_world.sect_list[i][j].altitude = alt;
+      /*
+      if (alt < 0) {
+	strcpy(lt_str, "water");
+      }
+
+	else if(alt == 1, lt_str == marsh)
+	else if(alt == 1, lt_str == marsh)
+	else if(alt == 1, lt_str == marsh)
+     strcpy(the_world.sect_list[i][j].l_type, lt_str); 
+      */
+
 /*       if (i < 5 && j < 5) { */
 /*         the_world.sect_list[i][j].owner = 1; */
 /*       } else if (i < 10 && j < 5) { */
@@ -30,6 +43,7 @@ int main(int argc, char *argv[])
 /*       } else { */
 /*         the_world.sect_list[i][j].owner = (i+j) % 4; */
 /*       } */
+      the_world.sect_list[i][j].pop = 10; /*POPULATION CONTROL if only it was that easy*/
       the_world.sect_list[i][j].owner = 0; /* at first no owner */
     }
   }

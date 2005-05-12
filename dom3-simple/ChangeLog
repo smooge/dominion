@@ -1,3 +1,7 @@
+2005-05-11  Cody VanRaden  <pixelatedragon@gmail.com>
+
+	* world.h, world.c, makeworld.c: introduced population.
+
 2005-05-11  Mark Galassi  <mark@galassi.org>
 
 	* world.c, world.h: introduced some relative/absolute coordinate

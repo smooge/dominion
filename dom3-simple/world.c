@@ -46,8 +46,8 @@ void world_write(World *worldp, char *filename)
   for (i = 0; i < worldp->xdim; ++i) {
     for (j = 0; j < worldp->ydim; ++j) {
       Sector sect = worldp->sect_list[i][j];
-      fprintf(fp, "%d %d %d %d\n", sect.x, sect.y,
-              sect.altitude, sect.owner);
+      fprintf(fp, "%d %d %d %d %d\n", sect.x, sect.y,
+              sect.altitude, sect.owner, sect.pop );
     }
   }
   fprintf(fp, "____END_SECTOR_LIST____\n");
@@ -102,8 +102,8 @@ World *world_read(char *filename)
     for (j = 0; j < worldp->ydim; ++j) {
       Sector sect;
 /*       Sector sect = worldp->sect_list[i][j]; */
-      fscanf(fp, "%d %d %d %d\n", &sect.x, &sect.y,
-              &sect.altitude, &sect.owner);
+      fscanf(fp, "%d %d %d %d %d\n", &sect.x, &sect.y,
+              &sect.altitude, &sect.owner, &sect.pop);
       worldp->sect_list[i][j] = sect;
     }
   }
@@ -149,6 +149,8 @@ void world_print_altitude(World *worldp)
   for (i = 0; i < worldp->xdim; ++i) {
     for (j = 0; j < worldp->ydim; ++j) {
 /*       int nation_id = worldp->sect_list[i][j].owner; */
+      /* add 3 to the altitude so that we print single digits and it
+         looks OK as an ASCII map */
       printf("%d ", worldp->sect_list[i][j].altitude + 3);
     }
     printf("\n");
@@ -169,10 +171,10 @@ int nation_name2id(World *worldp, char *nation_name)
   int i;
 
   for (i = 0; i < worldp->n_nations; ++i) {
-    printf("%d %s\n", i, worldp->nations[i].name);
+/*     printf("%d %s\n", i, worldp->nations[i].name); */
     if (strncmp(nation_name, worldp->nations[i].name,
                 strlen(nation_name)) == 0) {
-      printf("Dude, the nation %s is recognized\n", nation_name);
+/*       printf("Dude, the nation %s is recognized\n", nation_name); */
       return worldp->nations[i].id;
     }
   }

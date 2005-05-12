@@ -17,6 +17,7 @@ struct s_sector {
   int y;
   int altitude;
   int owner;
+  int pop;
 };
 typedef struct s_sector Sector;
 
