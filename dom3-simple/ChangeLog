@@ -1,3 +1,8 @@
+2005-05-11  Mark Galassi  <mark@galassi.org>
+
+	* client.py (represent_sector): fixes for new sector info.  Also
+	fixed sector canvas size to 120x120.
+
 2005-05-11  Cody VanRaden  <pixelatedragon@gmail.com>
 
 	* world.h, world.c, makeworld.c: introduced population.

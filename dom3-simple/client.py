@@ -35,8 +35,8 @@ main_frame = None
 map_canvas = None
 sect_label = None
 
-sectW_height = 140
-sectW_width = 110
+sectW_height = 120
+sectW_width = 120
 sect_canvas = None
 
 
@@ -79,9 +79,12 @@ def represent_sector(x, y):
   for line in sect_info_lines:
     if len(line) > 0 and line[0] != '#':
       words = string.split(line)
-      sect_info[words[0]] = int(words[1])
+      try:
+        sect_info[words[0]] = int(words[1])
+      except ValueError:
+        sect_info[words[0]] = words[1]
       sect_label_text += (line + '\n')
-  sect_label.configure(text='sect_label_text')
+  sect_label.configure(text=sect_label_text)
   draw_map_sect(x, y, 'red')
   global water_image, land_image, marsh_image
   if sect_info['SECTOR_INFO_ALTITUDE:'] > 0:
