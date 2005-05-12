@@ -180,9 +180,9 @@ def get_serv_string():
     serv_data = serv_data + sock.recv(1024)
   return serv_data
 
-# serv_send_get() sends a string to the server and receives the data
-# back; the received data is returned
 def serv_send_get(str):
+  """serv_send_get() sends a string to the server and receives the data
+  back; the received data is returned"""
   # first flush any trailing input
   sock.setblocking(False)
   remaining_input = 'no_remaining_input'
@@ -201,8 +201,8 @@ def serv_get():
   serv_data = sock.recv(1024)
   return serv_data
 
-# put a message into the message window
 def msg(text):
+  """put a message into the message window"""
   msg_win.insert('end', 'SERVER:\n')
   msg_win.insert('end', text)
   # now make sure that the last part of the text is visible
@@ -218,8 +218,6 @@ def start_connection():
                         % (game_host, game_port))
   msg(try_to_connect_msg)
   sock.connect((game_host, game_port))
-##   serv_data = get_serv_string()
-##   msg(serv_data)
 
 def authenticate():
   if (not sock):
@@ -264,9 +262,9 @@ def get_world_info():
   # now resize the map canvas
   map_canvas.configure(height=mapW_height(), width=mapW_width())
 
-# ask the server for all the information we are allowed to
-# know about our nation
 def get_my_nation_info():
+  """ask the server for all the information we are allowed to
+  know about our nation"""
   global ptlist
   serv_data = serv_send_get('GET_POINT_LIST %s\n' % nation)
   msg(serv_data)
@@ -356,6 +354,8 @@ def left():
   represent_sector(prev[0], prev[1])
 
 def renormalize(x, y):
+  """returns x and y renormalized for the world's topology (which
+  is a torus)"""
   x = (x + world_size[0]) % world_size[0]
   y = (y + world_size[1]) % world_size[1]
   return (x, y)
