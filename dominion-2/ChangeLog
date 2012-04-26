@@ -1,5 +1,9 @@
 2012-04-26  Mark Galassi  <mark@galassi.org>
 
+	* dominion.texi: took out the : from the body of @strong{NOTE:},
+	since the : causes errors related to indexing in modern makeinfo
+	and texi2dvi.
+
 	* c_news.c, commands.c, int_mail.c, mail.c: changed /usr/tmp to
 	/tmp, since /usr/tmp is not used anymore.  In the future I should
 	use mkstemp() or tmpfile().

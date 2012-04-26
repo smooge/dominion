@@ -982,7 +982,7 @@ and hospitals, and many other things.
 @node Debt
 @subsubsection Debt
 
-[@strong{NOTE:} the section on bonds described here is not yet
+[@strong{NOTE}: the section on bonds described here is not yet
 implemented; for now a debt simply means negative money]
 
 If your nation's money balance goes negative, you will be forced to
