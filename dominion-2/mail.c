@@ -241,7 +241,7 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
 
 #endif
 
-      strcpy(tmp_fname, "/usr/tmp/domXXXXXX");
+      strcpy(tmp_fname, "/tmp/domXXXXXX");
       if ((fd = mkstemp(tmp_fname)) == -1) {
         fprintf(stderr, "Error getting temp file name\n");
         return 1;
@@ -273,7 +273,7 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
       getchar();
       getchar();
 */
-      system(command);
+      (void) system(command);
       unlink(tmp_fname);
       unlink(mailfile);		/* remove the file the message was kept in */
       return 0;			/* we've forwarded, so that's all */

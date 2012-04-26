@@ -24,6 +24,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
+#include <assert.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -116,7 +117,8 @@ void get_tech_entry(FILE *fp, Snation *np, FILE *mailfile)
   struct argument exec_args[N_EXEC_ARGS];
 
   do {
-    fgets(line, EXECLEN, fp);
+    char *ret = fgets(line, EXECLEN, fp);
+    assert(ret);
   } while ((strlen(line) == 0) || (line[0] == '#')); /* skip blank lines */
   if (strncmp(line, "begin", strlen("begin")) != 0) {
     printf("syntax error:  did not find a begin\n");
@@ -126,7 +128,8 @@ void get_tech_entry(FILE *fp, Snation *np, FILE *mailfile)
     }
   }
   for (;;) {
-    fgets(line, EXECLEN, fp);
+    char *ret = fgets(line, EXECLEN, fp);
+    assert(ret);
     if (line[strlen(line)-1] == '\n') {
       line[strlen(line)-1] = '\0';
     }
@@ -157,7 +160,8 @@ void skip_tech_entry(FILE *fp)
 {
   char line[EXECLEN];
   do {
-    fgets(line, EXECLEN, fp);
+    char *ret = fgets(line, EXECLEN, fp);
+    assert(ret);
   } while (strncmp(line, "end", strlen("end")) != 0);
 }
 

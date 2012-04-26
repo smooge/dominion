@@ -660,7 +660,7 @@ void news()
     clear();
     if(g_temp!=NULL) {
       int fd;
-      strcpy(tmp_fname, "/usr/tmp/domXXXXXX");
+      strcpy(tmp_fname, "/tmp/domXXXXXX");
       if ((fd = mkstemp(tmp_fname)) == -1) {
         fprintf(stderr,"Error getting temp file name\n");
         fflush(stderr);
@@ -679,7 +679,9 @@ void news()
 	refresh();
 */
       cleanup();
-      chdir("/usr/tmp");
+      if (chdir("/tmp") == -1) {
+        perror("chdir");
+      }
       edit(tmp_fname);
       chdir(current_dir);
       chdir(libdir);

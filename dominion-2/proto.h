@@ -100,7 +100,7 @@ void show_nation(Snation *np);
 int get_n_civil(Snation *np);
 int free_nation_mark(Sworld *wp, Symbol c);
 int get_n_soldiers(Snation *np);
-void getline(char s[], int n);
+void dom_getline(char s[], int n);
 void get_crypt_pass(char prompt[], char pass[], WINDOW *w, char def_pass[]);
 void cpass(Snation *np, char pass[]);
 int which_mark(int x, int y, Suser *up);

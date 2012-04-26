@@ -92,7 +92,7 @@ void mail_read(int reader)
 /*      sprintf(mail_command, "chmod 666 \"%s/mail.%d\"", MAIL_DIR, reader);
       system(mail_command);
 */
-    strcpy(tmp_fname,"/usr/tmp/dom_XXXXXX");
+    strcpy(tmp_fname,"/tmp/dom_XXXXXX");
     mkstemp(tmp_fname);
     sprintf(mail_command, "cp %s/mail.%d %s", MAIL_DIR, reader,tmp_fname);
     system(mail_command);

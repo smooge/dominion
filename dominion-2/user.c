@@ -61,7 +61,7 @@ void init_user(int innation, char nation[])
   if (!innation)
     {
       printf("which nation would you like to play? ");
-      getline(nation, NAMELEN);
+      dom_getline(nation, NAMELEN);
     }
   if ((user.id = get_nation_id(nation)) == -1) {
     printf ("\r\nnation does not exist, sorry\r\n");
@@ -353,7 +353,10 @@ void ask_for_editor(WINDOW *win)
 
   if (user.np->opts->editor) { free(user.np->opts->editor); }
   if ((fp = fopen(EDITORS_FILE, "r"))) {
-    fgets(buf, 199, fp);
+    if (fgets(buf, 199, fp) == NULL) {
+      abort();
+      exit(1);
+    }
     if (sscanf(buf, "%d",&num) < 1) {
       mvwprintw(win, 9, 2, "You are not allowed to change editors. ");
       wrefresh(win);
@@ -415,7 +418,11 @@ void handle_locks(int id)
 
     /* see if there is a lock file for this nation */
   if ((lock_fp = is_locked(id))) {
-    fscanf(lock_fp, "%ld", &secs);
+    if (fscanf(lock_fp, "%ld", &secs) != 1) {
+      perror("fscanf");
+      abort();
+      exit(1);
+    }
     fclose(lock_fp);
     timestr = ctime(&secs);
     printf("\r\nYour nation is already being played.\n\r");

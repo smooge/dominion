@@ -25,6 +25,7 @@
 #include <math.h>
 #include <unistd.h>
 #include <string.h>
+#include <assert.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -608,13 +609,15 @@ void ctech_skill(Snation *np, int change)
 	  "You get technology power <%s>, level %d, giving you:\n",name,level);
         }
         do {
-          fgets(s, EXECLEN, fp);
+          char *ret =fgets(s, EXECLEN, fp);
+          assert(ret);
         } while ((strlen(s) == 0) && (s[0] == '#'));
         if (strncmp(s, "begin", strlen("begin")) != 0) {
           printf("syntax error:  did not find a begin\n");
 	}
         while (1) {
-          fgets(s, EXECLEN, fp);
+          char *ret = fgets(s, EXECLEN, fp);
+          assert(ret);
           if (s[0] == '#' ) { continue; }
           should_send = 1;
           for (line2 = s; *line2 == ' ' || *line2 == '\t'; line2++); 
@@ -738,7 +741,7 @@ void mail_write()
 	clear();
       } else {
         int fd;
-	strcpy(tmp_fname, "/usr/tmp/domedXXXXXX");
+	strcpy(tmp_fname, "/tmp/domedXXXXXX");
 	if ((fd = mkstemp(tmp_fname)) == -1) {
 	  fprintf(stderr,"Error getting temp file name\n");
 	  fflush(stderr);
@@ -749,10 +752,19 @@ void mail_write()
 	refresh();
 	wget_name(stdscr, subject);
 	cleanup();
-	chdir("/usr/tmp");
+	if (chdir("/tmp") == -1) {
+          perror("chdir");
+          exit(1);
+        }
 	edit(tmp_fname);
-	chdir(current_dir);
-	chdir(libdir);
+	if (chdir(current_dir) == -1) {
+          perror("chdir");
+          exit(1);
+        }
+	if (chdir(libdir) == -1) {
+          perror("chdir");
+          exit(1);
+        }
 	erase();		/* get curses going again */
 	touchwin(stdscr);
 	refresh();

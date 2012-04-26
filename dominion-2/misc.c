@@ -26,7 +26,7 @@
 /* int interrupt() - handles interupts                             */
 /* show_nation(np) - displays a nation's characteristics           */
 /* free_nation_mark(wp,c) - tell us if the symbol is available     */
-/* getline(s,n) - read a line from stdin, remove \n                */
+/* dom_getline(s,n) - read a line from stdin, remove \n            */
 /* get_crypt_pass(prompt,s,w) - get password and encrypt           */
 /* critical() - while writing, don't bug me!!                      */
 /* noncritical() - normal operation                                */
@@ -59,6 +59,7 @@
 #include <ctype.h>
 /* #include <signal.h> */
 #include <string.h>
+#include <assert.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -161,9 +162,10 @@ int free_nation_mark(Sworld *wp, Symbol c)
   return 1;
 }
 
-void getline(char s[], int n)	/* read a line from stdin, remove \n */
+void dom_getline(char s[], int n) /* read a line from stdin, remove \n */
 {
-  fgets(s, n, stdin);
+  char *ret = fgets(s, n, stdin);
+  assert(ret != NULL);
   if (s[strlen(s)-1] == '\n') {	/* remove \n if it is there */
     s[strlen(s)-1] = '\0';
   }
@@ -805,7 +807,8 @@ int is_good_order(char name[])
   }
   /*  printf("there are %d magical orders\n", n_orders); */
   for (i = 0; i < n_orders; ) {
-    fgets(line, NAMELEN, fp);
+    char *ret = fgets(line, NAMELEN, fp);
+    assert(ret != NULL);
     if (line[strlen(line)-1] == '\n') {
       line[strlen(line)-1] = '\0';
     }

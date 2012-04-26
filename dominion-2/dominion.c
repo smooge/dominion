@@ -106,7 +106,10 @@ int main(int argc, char *argv[])
       strcpy(libdir, optarg);
       break;
     case 'h':			/* just give the online help */
-      chdir(libdir);
+      if (chdir(libdir) == -1) {
+        perror("chdir");
+        exit(1);
+      }
       init_screen();
       online_info();
       resetty();
@@ -114,14 +117,20 @@ int main(int argc, char *argv[])
       exit(1);
     case 'p':			/* print out the list of nations; don't play */
       printf("Dominion, version %s; prefix is\n%s\n\n", VERSION, PREFIX);
-      chdir(libdir);
+      if (chdir(libdir) == -1) {
+        perror("chdir");
+        exit(1);
+      }
       read_races();
       read_world(&world, WORLD_FILE);
       load_master_execs();
       print_nations();
       exit(1);
     case 'c':			/* print last update time */
-      chdir(libdir);
+      if (chdir(libdir) == -1) {
+        perror("chdir");
+        exit(1);
+      }
       printf("Last update at %s\n", get_update_time());
       exit(0);
       /* -t: play with the timeout option (undocumented). Should

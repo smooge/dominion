@@ -23,6 +23,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <assert.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -463,7 +464,8 @@ void load_army_types()
   }
 
   do {
-    fgets(line, 200, fp);
+    char *ret = fgets(line, 200, fp);
+    assert(ret);
   } while (line[0] == '#');
     /* we should have the line with the number of army types in file */
   sscanf(line, "%d", &total_army_types);
@@ -472,7 +474,8 @@ void load_army_types()
     (struct army_type *)malloc(total_army_types*sizeof(struct army_type));
 
   for (i = 0; i < total_army_types; ) {
-    fgets(line, 200, fp);
+    char *ret = fgets(line, 200, fp);
+    assert(ret);
     line[strlen(line)-1] = '\0';
     if (line[0] != '#') {		/* ignore comments */
       sscanf(line,
@@ -648,7 +651,8 @@ void get_avail_armies(Suser *up, int skill)
       sscanf(line, "%s%d", name, &level); /* a new tech entry */
       if (level <= skill) {
 	do {
-	  fgets(line, EXECLEN, fp);
+	  char *ret = fgets(line, EXECLEN, fp);
+          assert(ret);
 	  if (strncmp(line+2,"NEW_ARMY_TYPE:",strlen("NEW_ARMY_TYPE:")) == 0) {
 	    add_army_type(up, line+2+strlen("NEW_ARMY_TYPE:"));
 	  }

@@ -481,7 +481,10 @@ void my_scr_dump(WINDOW *w, char fname[])
   if ((child = fork()) == 0) {	/* child has fork() == 0 */
       /* first change back to the user's current directory */
     setuid(ruid);
-    chdir(current_dir);
+    if (chdir(current_dir) == -1) {
+      perror("chdir");
+      exit(1);
+    }
 /*    printf("\r\nnow I am %d, changed to %s\n\r", ruid, current_dir); */
       /* dilemma:  should we overwrite or append? */
     if ((fp = fopen(fname, "w")) == NULL) {
@@ -533,7 +536,10 @@ void my_scr_restore(char fname[])
 #ifdef UID_SECURITY
   if ((child = fork()) == 0) {
     setuid(ruid);
-    chdir(current_dir);
+    if (chdir(current_dir) == -1) {
+      perror("chdir");
+      exit(1);
+    }
     if ((fp = fopen(fname, "r")) == NULL) {
       exit(1);
     }

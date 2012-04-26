@@ -1,3 +1,17 @@
+2012-04-26  Mark Galassi  <mark@galassi.org>
+
+	* c_news.c, commands.c, int_mail.c, mail.c: changed /usr/tmp to
+	/tmp, since /usr/tmp is not used anymore.  In the future I should
+	use mkstemp() or tmpfile().
+
+	* *.[ch]: updated to make it pass "gcc -Wall" with modern compiler
+	warnings.  Mostly this involves checking the return values of
+	various system and library calls, such as *scanf(), chmod(),
+	fgets() and so forth.
+
+	* autogen.sh: removed it since nowadays you start with "autoreconf
+	-i".
+
 2005-04-03  Mark Galassi  <mark@galassi.org>
 
 	* autogen.sh: fixed the order of aclocal and autoheader; works
