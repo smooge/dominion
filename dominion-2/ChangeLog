@@ -1,3 +1,10 @@
+2012-04-27  Mark Galassi  <mark@galassi.org>
+
+	* dominion.texi: small texinfo fix which makes it work with
+	makeinfo, but it still does not pass through the bug in texi2dvi.
+
+	* Makefile.am: changed from dvi/ps to pdf output for some cases.
+
 2012-04-26  Mark Galassi  <mark@galassi.org>
 
 	* dominion.texi: took out the : from the body of @strong{NOTE:},

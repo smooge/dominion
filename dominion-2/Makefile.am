@@ -73,15 +73,13 @@ gm.info: gm.tex
 #	echo "Please contact the Dominion authors, or get the latexinfo"
 #	echo "package."
 
-gm.dvi: gm.tex
-	latex gm.tex
-	latex gm.tex		# run latex twice to get the indices right
+gm.pdf: gm.tex
+	pdflatex gm.tex
+	pdflatex gm.tex		# run latex twice to get the indices right
 #dominion.dvi: dominion.tex
 #	latex dominion.tex
 #	latex dominion.tex	# run latex twice to get the indices right
 
-gm.ps: gm.dvi
-	dvips gm.dvi
 #dominion.ps: dominion.dvi
 #	dvips dominion.dvi
 

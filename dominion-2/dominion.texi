@@ -660,7 +660,7 @@ the amount of jewels you invest in magical R&D, but @emph{not} from
 your money investment.  Your budget report indicates how many spell
 points you will earn from your jewel investment.
 
-@strong{Please note:} spell points do @emph{not} accumulate: if you don't use
+@strong{Please note}: spell points do @emph{not} accumulate: if you don't use
 your spell points, two thirds of them will be lost the next thon. It is
 advisable to use all the spell points made in a thon, or to wait and
 save up jewels and then invest them all at once.
