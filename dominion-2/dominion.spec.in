@@ -1,0 +1,42 @@
+## Copyright (C) 1990-2014 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details.
+Summary: Dominion -- an empire-style multiplayer role playing game
+Name: @PACKAGE@
+Packager: mark@galassi.org
+%define version @VERSION@
+%define release 0
+Version: %{version}
+Release: %{release}
+Vendor: The Dominion Team
+Distribution: games
+License: GPL version 3 or later
+Source0: %{name}-%{version}.tar.gz
+Group: Games
+#%define mybuildroot /var/tmp/%{name}-build
+#%define installroot /install-tmp
+BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
+
+%description
+  Dominion -- empire-style multiplayer role playing game.  Players
+  run a nation with its economy and military.
+
+
+%prep
+%setup -q
+
+%build
+%configure
+make %{?_smp_mflags}
+
+%install
+%makeinstall
+
+%post
+
+%postun
+
+%files
+%defattr(-, root, root)
+%doc README INSTALL NEWS AUTHORS ChangeLog COPYRIGHT LICENSE
+/usr/*

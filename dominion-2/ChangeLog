@@ -1,5 +1,8 @@
 2014-01-24  Mark Galassi  <mark@galassi.org>
 
+	* dominion.spec.in: did the mercurial renaming of dominion.spec to
+	dominion.spec.in.
+
 	* Makefile.am: various fixes related to the new filenames.
 
 	* dominion.spec.in: updated the spec file and changed it so that
