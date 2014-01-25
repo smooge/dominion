@@ -63,7 +63,7 @@ install-data-local:
 	-$(mkinstalldirs) $(libdir)/dominion/news
 
 man_MANS = $(srcdir)/dominion.6
-EXTRA_DIST = COPYRIGHT LICENSE MACHINES TASKS dominion.tex gm.tex \
+EXTRA_DIST = COPYRIGHT LICENSE MACHINES TASKS INSTALL dominion.tex gm.tex \
 	dominion.info gm.info tabular.sty latexinfo.sty addnews.sh \
 	make-new-world.sh $(DATA) $(man_MANS) dominion.spec dominion.spec.in
 
