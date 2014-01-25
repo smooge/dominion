@@ -4,6 +4,8 @@
 ## this file is part of dominion
 ## Please see top level file COPYRIGHT for copyright and license details. */
 
+AUTOMAKE_OPTIONS = foreign
+
 bin_PROGRAMS = dominion dom_make dom_add dom_update dom_print
 
 bin_SCRIPTS = addnews.sh make-new-world.sh
@@ -61,9 +63,9 @@ install-data-local:
 	-$(mkinstalldirs) $(libdir)/dominion/news
 
 man_MANS = $(srcdir)/dominion.6
-EXTRA_DIST = MACHINES TASKS dominion.tex gm.tex dominion.info gm.info \
-	tabular.sty latexinfo.sty addnews.sh make-new-world.sh $(DATA) \
-	$(man_MANS) dominion.spec
+EXTRA_DIST = COPYRIGHT LICENSE MACHINES TASKS dominion.tex gm.tex \
+	dominion.info gm.info tabular.sty latexinfo.sty addnews.sh \
+	make-new-world.sh $(DATA) $(man_MANS) dominion.spec dominion.spec.in
 
 #CFLAGS = -DVERSION=\"$(VERSION)\" -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
 AM_CFLAGS = -DDEF_LIBDIR=\"$(libdir)/dominion\" -DPREFIX=\"@prefix@\" -g 

@@ -111,4 +111,4 @@
 #define HAVE_LIMITS
 #endif
 
-#define _DOM_CONFIG_H
+#endif /* _DOM_CONFIG_H */

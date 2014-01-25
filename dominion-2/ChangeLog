@@ -1,5 +1,11 @@
 2014-01-24  Mark Galassi  <mark@galassi.org>
 
+	* Makefile.am: various fixes related to the new filenames.
+
+	* dominion.spec.in: updated the spec file and changed it so that
+	configure reads dominion.spec.in and puts out dominion.spec.  We
+	can now build RPMs from the tarballs.
+
 	* cn.h, dom_config.h: added multiple inclusion protection.
 
 	* all files: updated copyright notice.

@@ -63,4 +63,7 @@ AC_CHECK_FUNCS(cbreak)
 AC_CHECK_FUNCS(crmode)
 AC_CHECK_FUNCS(strstr strchr)
 
-AC_OUTPUT(Makefile)
+AC_CONFIG_FILES([
+Makefile
+dominion.spec])
+AC_OUTPUT

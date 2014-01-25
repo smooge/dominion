@@ -25,4 +25,4 @@ struct desire{
   int base,final,patrol,inter;
 };
 
-#endif _CN_H
+#endif /* _CN_H */
