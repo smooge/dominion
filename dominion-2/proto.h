@@ -1,9 +1,13 @@
 /* prototype declarations for Dominion: I plan on switching to ANSI C */
 
-#include "dominion.h"
-
 #ifndef _PROTO_H___
 #define _PROTO_H___
+
+/* Copyright (C) 1990-2014 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
+
+#include "dominion.h"
 
 char *contents(int money, int metal, int jewels, int food,
 	       int people, int army, Pt *title, int sp);

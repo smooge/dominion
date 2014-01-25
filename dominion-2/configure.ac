@@ -1,5 +1,10 @@
 dnl configure.in script for dominion
 dnl Process this file with autoconf to produce a configure script.
+
+## Copyright (C) 1990-2014 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details. */
+
 AC_INIT([dominion], [2.8.2plus])
 AM_INIT_AUTOMAKE
 

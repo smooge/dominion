@@ -1,3 +1,6 @@
+## Copyright (C) 1990-2014 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details.
 # format of file (similar to races file):
 # <number of army types defined>
 # name:char:move_factor:bonus:money_draft:met_draft:jewel_draft:spellpt_draft:money_maint:metal_maint:jewel_maint:spellpt_maint:flags

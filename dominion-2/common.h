@@ -1,10 +1,13 @@
 /* common.h - macros needed by all files, including other .h files;
-              this means that it must be included in dominion.h before
-              almost all other files.
- */
+   this means that it must be included in dominion.h before almost all
+   other files. */
 
 #ifndef _COMMON_H
 #define _COMMON_H
+
+/* Copyright (C) 1990-2014 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 /* get the control char corresponding to char c; checking if c is
    lower case or upper before converting.  NOTE: will probably only

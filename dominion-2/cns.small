@@ -1,3 +1,6 @@
+## Copyright (C) 1990-2014 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details.
 # Format of CN descriptions
 # Nation :Leader :Passwd   :Race:Mark:Order :Aggr:Expan:Iso:Playertype
 # note: if passwd = '*', uses gamemaster passwd
