@@ -1,5 +1,7 @@
 2014-01-24  Mark Galassi  <mark@galassi.org>
 
+	* dominion.spec.in (%doc): took out the INSTALL file.
+
 	* Makefile.am (EXTRA_DIST): added missing INSTALL file.
 
 	* dominion.spec.in: did the mercurial renaming of dominion.spec to
