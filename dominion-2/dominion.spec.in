@@ -38,5 +38,5 @@ make %{?_smp_mflags}
 
 %files
 %defattr(-, root, root)
-%doc README INSTALL NEWS AUTHORS ChangeLog COPYRIGHT LICENSE
+%doc README NEWS AUTHORS ChangeLog COPYRIGHT LICENSE
 /usr/*
