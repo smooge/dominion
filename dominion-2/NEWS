@@ -1,3 +1,12 @@
+* New in version 2.8.3
+
+
+
+* New in version 2.8.2
+
+** Fixed an important memory handling bug in the deleting of armies
+   from a nation's list.
+
 * New in version 2.8.1
 
 ** Now it should compile and work well on Cygwin; try it out!
@@ -37,3 +46,7 @@
 
 ** no real user-visible changes, but completely re-worked
    the installation process and all.
+
+## Copyright (C) 1990-2016 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details. */

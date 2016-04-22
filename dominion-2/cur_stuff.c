@@ -1,25 +1,8 @@
-  /* cur_stuff.c -- stuff that uses curses a lot */
+/* cur_stuff.c -- stuff that uses curses a lot */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 /* pager(fname) - pages through a file                             */
 /* mygetch() - runs to_getch(), and gives help if user types '?'   */
@@ -30,11 +13,13 @@
 /* wget_string(w, str, len) - gets a string in a curses window     */
 /* wget_number(w, p) - gets a number in a curses window            */
 
+#include <stdio.h>
+#include <unistd.h>
+#include <string.h>
+
 #include "dominion.h"
 #include "misc.h"
 #include "cur_stuff.h"
-#include <stdio.h>
-#include <unistd.h>
 
 extern Suser user;
 extern Sworld world;

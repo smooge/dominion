@@ -1,40 +1,22 @@
+## Copyright (C) 1990-2016 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details.
+
 WHAT IS THIS?
 -------------
 
-This is a release of Dominion (version 2.0alpha), a world simulation
-and conquest game.  Dominion runs on every version of UNIX to which we
+This is a release of Dominion (version 2.8.2), a world simulation and
+conquest game.  Dominion runs on every version of UNIX to which we
 have access.
 
-The dominion source code is available by anonymous ftp on
-max.physics.sunysb.edu [129.49.21.100], in the directory
-pub/dominion-version.  For example, to get version 2.00alpha you would
-type:
-
-	ftp -i max.physics.sunysb.edu		(or ftp -i 129.49.21.100)
-	<log in as "anonymous", with your email address as password>
-	cd pub/unix/dominion-2.00alpha
-	ls
-	binary
-	mget <files you want; typically "dominion-2.00alpha.tar.gz">
-
-You can also use the Web (!) to access dominion stuff: look at URL
-	http://sst.lanl.gov/~rosalia/
-and you will find the README file, documentation in hypertext and
-postscript, and a pointer to the anonymous ftp directory.
-
-Dominion is stored in several formats.  You can retrieve
-"dominion-<version>.tar.gz" or you can retrieve the files beginning
-with "DOM".
+The dominion source code is available on the web at
+http://www.galassi.org/mark/dominion/
 
 If you get the tar file, you can type "zcat dom*tar.gz | tar xf -" to
-uncompress and extract all the files (you might have to use "tar xof -"
-on some machines).
-
-If you get the "DOM" files (shell archive format), uncompress them
-with "gunzip DOM*", and un-bundle them with the Bourne shell.
+uncompress and extract all the files.
 
 Send bug reports to:
-	rosalia@galassi.org
+	mark@galassi.org
 
 Send flames to /dev/tty :-).
 
@@ -51,7 +33,7 @@ Check out the file MACHINES to see which architectures, versions of
 UNIX and compilers are known to work.
 
 Once you have unpacked all the files, you should be able to just type
-"make" followed by "make new-world".
+"./configure", and then "make", followed by "make new-world".
 
 You should browse the Makefile, and modify the top part of it.  There
 are some customization options:

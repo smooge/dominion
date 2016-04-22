@@ -1,26 +1,9 @@
-  /* mailer.c -- dominion mail reading system by Stephen Underwood */
-  /*                                          and Doug Novellano :) */
+/* mailer.c -- dominion mail reading system by Stephen Underwood and
+   Doug Novellano */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <unistd.h>
@@ -30,6 +13,7 @@
 # include <sys/types.h>
 #endif
 #include <sys/wait.h>
+#include <string.h>
 
 #include <time.h>
 #include <ctype.h>
@@ -91,12 +75,26 @@ void mail_read(int reader)
 /*      sprintf(mail_command, "chmod 666 \"%s/mail.%d\"", MAIL_DIR, reader);
       system(mail_command);
 */
-    strcpy(tmp_fname,"/usr/tmp/dom_XXXXXX");
-    mktemp(tmp_fname);
+    strcpy(tmp_fname,"/tmp/dom_XXXXXX");
+    int ret = mkstemp(tmp_fname);
+    if (ret == -1) {
+      perror("could not open temp file");
+      exit(1);
+    }
     sprintf(mail_command, "cp %s/mail.%d %s", MAIL_DIR, reader,tmp_fname);
-    system(mail_command);
+    ret = system(mail_command);
+    if (ret != 0) {
+      fprintf(stderr, "could not execute <%s>\n", mail_command);
+      perror("system() failed");
+      exit(1);
+    }
     sprintf(mail_command, "chmod 666 %s", tmp_fname);
-    system(mail_command);
+    ret = system(mail_command);
+    if (ret != 0) {
+      fprintf(stderr, "could not execute <%s>\n", mail_command);
+      perror("system() failed");
+      exit(1);
+    }
 
 #ifdef UID_SECURITY
       /* we must fork, so that in the child we set the
@@ -105,10 +103,19 @@ void mail_read(int reader)
 	 */
 
     if ((pid=fork()) == 0) {	/* child has fork() == 0 */
-      setuid(getuid());		/* so this user cannot poke around */
+      int ret = setuid(getuid()); /* so this user cannot poke around */
+      if (ret != 0) {
+        perror("setuid()");
+        exit(1);
+      }
 #endif
     sprintf(mail_command, "%s -f %s", mail_prog, tmp_fname);
-    system(mail_command);
+    ret = system(mail_command);
+    if (ret != 0) {
+      fprintf(stderr, "could not execute <%s>\n", mail_command);
+      perror("system() failed");
+      exit(1);
+    }
 #ifdef UID_SECURITY
       exit(0);
     }
@@ -124,7 +131,12 @@ void mail_read(int reader)
 #endif /* UID_SECURITY */
 
     sprintf(mail_command,"cp %s %s/mail.%d",tmp_fname,MAIL_DIR,reader);
-    system(mail_command);
+    ret = system(mail_command);
+    if (ret != 0) {
+      fprintf(stderr, "could not execute <%s>\n", mail_command);
+      perror("system() failed");
+      exit(1);
+    }
     unlink(tmp_fname);
 
     init_screen(); /* Resetup the screen after coming back */
@@ -242,8 +254,16 @@ void put_mesg_to_file(struct message_body *mbody)
 #ifdef UID_SECURITY
   if ((child = fork()) == 0) {		/* child has fork() == 0 */
       /* first change back to the user's current directory */
-    setuid(ruid);
-    chdir(current_dir);
+    int ret = setuid(ruid);
+    if (ret != 0 || chdir(current_dir) == -1) {
+      perror("setuid()");
+      exit(1);
+    }
+    ret = chdir(current_dir);
+    if (ret != 0) {
+      perror("chdir()");
+      exit(1);
+    }
     if ((fp = fopen(fname, "w")) == NULL) {
       fprintf(stderr,"Error: could not write to file %s", fname);
       exit(0);

@@ -1,5 +1,11 @@
 ## Process this file with automake to produce Makefile.in
 
+## Copyright (C) 1990-2016 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details. */
+
+AUTOMAKE_OPTIONS = foreign
+
 bin_PROGRAMS = dominion dom_make dom_add dom_update dom_print
 
 bin_SCRIPTS = addnews.sh make-new-world.sh
@@ -57,9 +63,9 @@ install-data-local:
 	-$(mkinstalldirs) $(libdir)/dominion/news
 
 man_MANS = $(srcdir)/dominion.6
-EXTRA_DIST = MACHINES TASKS dominion.tex gm.tex dominion.info gm.info \
-	tabular.sty latexinfo.sty addnews.sh make-new-world.sh $(DATA) \
-	$(man_MANS) dominion.spec
+EXTRA_DIST = COPYRIGHT LICENSE MACHINES TASKS INSTALL dominion.tex gm.tex \
+	dominion.info gm.info tabular.sty latexinfo.sty addnews.sh \
+	make-new-world.sh $(DATA) $(man_MANS) dominion.spec dominion.spec.in
 
 #CFLAGS = -DVERSION=\"$(VERSION)\" -DDEF_LIBDIR=\"$(libdir)/dominion\" -g
 AM_CFLAGS = -DDEF_LIBDIR=\"$(libdir)/dominion\" -DPREFIX=\"@prefix@\" -g 
@@ -73,15 +79,13 @@ gm.info: gm.tex
 #	echo "Please contact the Dominion authors, or get the latexinfo"
 #	echo "package."
 
-gm.dvi: gm.tex
-	latex gm.tex
-	latex gm.tex		# run latex twice to get the indices right
+gm.pdf: gm.tex
+	pdflatex gm.tex
+	pdflatex gm.tex		# run latex twice to get the indices right
 #dominion.dvi: dominion.tex
 #	latex dominion.tex
 #	latex dominion.tex	# run latex twice to get the indices right
 
-gm.ps: gm.dvi
-	dvips gm.dvi
 #dominion.ps: dominion.dvi
 #	dvips dominion.dvi
 

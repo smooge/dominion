@@ -1,28 +1,12 @@
 /* maglib.c -- routines having to do with magic powers */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <math.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -366,7 +350,7 @@ void load_spirit_types()
   }
 
   do {
-    fgets(line, 200, fp);
+    char *ret = fgets(line, 200, fp);
   } while (line[0] == '#');
     /* we should have the line with the number of spirit types in file */
   sscanf(line, "%d", &user.n_spirit_types);
@@ -375,7 +359,7 @@ void load_spirit_types()
  (struct spirit_type *) malloc(user.n_spirit_types*sizeof(struct spirit_type));
 
   for (i = 0; i < user.n_spirit_types; ) {
-    fgets(line, 100, fp);
+    char *ret = fgets(line, 100, fp);
     line[strlen(line)-1] = '\0';
     if (line[0] != '#') {		/* ignore comments */
       sscanf(line,"%s : %1s : %d : %f : %d : %d : %d : %d : %d",

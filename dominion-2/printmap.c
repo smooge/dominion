@@ -1,34 +1,19 @@
- /* printmap.c -- print the nation */
+/* printmap.c -- print the nation */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
-#include "dominion.h"
-#include "misc.h"
-#include "army.h"
 #include <stdio.h>
 /* #include <signal.h> */
 #include <math.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <string.h>
+
+#include "dominion.h"
+#include "misc.h"
+#include "army.h"
 
 void dom_print_intro();
 void get_user();
@@ -143,7 +128,11 @@ int main(int argc, char *argv[])
   abs_ycenter = user.np->capital.y + rel_ycenter;
 
 #ifdef UID_SECURITY
-  setuid(ruid);
+  int ret = setuid(ruid);
+  if (ret != 0) {
+    perror("setuid()");
+    exit(1);
+  }
 #endif
 #ifdef ANDREW
   if (beroot == 1) {
@@ -370,19 +359,19 @@ void get_map_info(int *x, int *y, int *size, int *type1, int *type2)
   *size = 30;
   fprintf(stderr, "\nCenter the map around what sector?\n");
   fprintf(stderr, "       x coordinate [0]: ");
-  gets(buff);
+  char *ret = fgets(buff, NAMELEN-1, stdin);
   if (strlen(buff)) {
     sscanf(buff, "%d", &temp);
     *x = temp;
   }
   fprintf(stderr, "       y coordinate [0]: ");
-  gets(buff);
+  ret = fgets(buff, NAMELEN-1, stdin);
   if (strlen(buff)) {
     sscanf(buff, "%d", &temp);
     *y = temp;
   }
   fprintf(stderr, "\nHow many sectors across the map [30]: ");
-  gets(buff);
+  ret = fgets(buff, NAMELEN-1, stdin);
   if (strlen(buff)) {
     sscanf(buff, "%d", &temp);
     if ( (float)(temp) / 2.0 != (float)(temp / 2) ) /* even number */
@@ -403,7 +392,7 @@ void get_display_type(int *t1, int *t2)
   fprintf(stderr, "B: Both above and below water displayed");
   fprintf(stderr, "\nSelect sector shading from above list [None]: ");
 
-  gets(buff);
+  char *ret = fgets(buff, NAMELEN-1, stdin);
   a = buff[0];
 
   switch (a) {
@@ -442,7 +431,7 @@ void get_display_type(int *t1, int *t2)
   fprintf(stderr, "\nn: Nation Mark\t d: Designation\t N: None\n");
   fprintf(stderr, "\nSelect sector text from above list [designation]: ");
 
-  gets(buff);
+  ret = fgets(buff, NAMELEN-1, stdin);
   a = buff[0];
 
   switch (a) {
@@ -468,7 +457,7 @@ void get_user()
 
   read_world(&world, WORLD_FILE);
   fprintf(stderr, "Enter nation name: ");
-  getline(nation, NAMELEN);
+  dom_getline(nation, NAMELEN);
   user.id = get_nation_id(nation);
   get_crypt_pass("Your password: ", passwd, NULL, NULL);
   if (strcmp(world.nations[user.id].passwd, passwd)) {
@@ -502,7 +491,11 @@ void get_user()
     user.visible_sectors[i] = (int *) malloc(world.ymax*sizeof(int));
   find_visible_sectors(user.visible_sectors);
 
-  chdir("..");
+  int ret = chdir("..");
+  if (ret != 0) {
+    perror("chdir(..)");
+    exit(1);
+  }
 }
 
 

@@ -1,31 +1,16 @@
-  /* techno.c -- updates technology for a nation in dominion */
+/* techno.c -- updates technology for a nation in dominion */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
-
-#include "dominion.h"
-#include "misc.h"
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <math.h>
+#include <string.h>
+#include <assert.h>
+
+#include "dominion.h"
+#include "misc.h"
 
 extern int debug;
 extern Suser user;
@@ -115,7 +100,8 @@ void get_tech_entry(FILE *fp, Snation *np, FILE *mailfile)
   struct argument exec_args[N_EXEC_ARGS];
 
   do {
-    fgets(line, EXECLEN, fp);
+    char *ret = fgets(line, EXECLEN, fp);
+    assert(ret);
   } while ((strlen(line) == 0) || (line[0] == '#')); /* skip blank lines */
   if (strncmp(line, "begin", strlen("begin")) != 0) {
     printf("syntax error:  did not find a begin\n");
@@ -125,7 +111,8 @@ void get_tech_entry(FILE *fp, Snation *np, FILE *mailfile)
     }
   }
   for (;;) {
-    fgets(line, EXECLEN, fp);
+    char *ret = fgets(line, EXECLEN, fp);
+    assert(ret);
     if (line[strlen(line)-1] == '\n') {
       line[strlen(line)-1] = '\0';
     }
@@ -156,7 +143,8 @@ void skip_tech_entry(FILE *fp)
 {
   char line[EXECLEN];
   do {
-    fgets(line, EXECLEN, fp);
+    char *ret = fgets(line, EXECLEN, fp);
+    assert(ret);
   } while (strncmp(line, "end", strlen("end")) != 0);
 }
 

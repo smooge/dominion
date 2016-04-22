@@ -1,27 +1,11 @@
-  /* army.c -- visual army stuff;  see also armylib.c */
+/* army.c -- visual army stuff;  see also armylib.c */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -388,11 +372,8 @@ void army_merge(Sarmy *ap)
 void army_split(Sarmy *ap)
 {
   struct argument args[N_EXEC_ARGS];
-  Ssector * sp;
   char stmp [EXECLEN];
   int num_troops;
-
-  sp = &world.map[user.cursor.x][user.cursor.y];
 
   sprintf (stmp, "Split how many units from army %d? ", ap->id);
 
@@ -1193,7 +1174,6 @@ void zoom_armies(Suser *up, Ssector *sp)
   WINDOW *azlw, * azmw;
   Sarmy * armies;
   int army_count, maxlen_win;
-  int num_shown;
   int show_cargo = 0;
   int done = 0;
   int page = 1;
@@ -1215,7 +1195,6 @@ void zoom_armies(Suser *up, Ssector *sp)
 
   if (army_count <= maxlen_win - 4) { /* Don't use the entire window len? */
     maxlen_win = army_count + 4;
-    num_shown = army_count;
     if (user.xmode) {
       azlw = newwin (maxlen_win, COLS, LINES - (2 + maxlen_win), 0);
     }
@@ -1224,7 +1203,6 @@ void zoom_armies(Suser *up, Ssector *sp)
     }
   }
   else {
-    num_shown = maxlen_win - 4;
     azlw = newwin (maxlen_win, COLS, 1, 0);
   }
   maxpage = army_count / (maxlen_win - 4); 

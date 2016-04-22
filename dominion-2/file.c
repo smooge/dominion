@@ -1,25 +1,8 @@
 /* file.c -- file operations */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 /* this module contains routines that read and write the
    world data file, and also routines that handle lock files.
@@ -32,6 +15,8 @@
 #include <sys/types.h>
 #include <netinet/in.h>
 #include <unistd.h>
+#include <string.h>
+#include <assert.h>
 
 #define IN_FILE_C
 #include "dominion.h"
@@ -365,13 +350,15 @@ void read_races()
     /* now get the number of races from the file
        (we trust that the file is consistent)
      */
-  fgets(s, 180, fp);
+  char *ret = fgets(s, 180, fp);
+  assert(ret != NULL);
   while (s[0] == '#') {		/* ignore comments */
 /*    if (debug) {
       printf("<%s>", s);
     }
 */
-    fgets(s, 180, fp);
+    ret = fgets(s, 180, fp);
+    assert(ret != NULL);
   }
 /*  if (debug) {
     printf("<%s>", s);
@@ -380,7 +367,8 @@ void read_races()
   sscanf(s, "%d", &n_races);	/* first line has number of races */
 
   for (i = 0; i < n_races; ) { /* now read them in!! */
-    fgets(s, 180, fp);
+    ret = fgets(s, 180, fp);
+    assert(ret != NULL);
     s[strlen(s)-1] = '\0';
     if (s[0] != '#') {		/* skip comments */
       ++i;
@@ -545,7 +533,8 @@ char *get_update_time()
     clean_exit(1);
     exit(1);
   }
-  fgets(s, 299, fp);
+  char *ret = fgets(s, 299, fp);
+  assert(ret != NULL);
   if ((rtvl = (char *) malloc(strlen(s) * sizeof(char))) == NULL) {
     mem_error();
   }
@@ -996,7 +985,8 @@ void write_diplo(FILE *fp, Sdiplo *dm)
 /* This reads a diplo item from a file */
 void read_diplo_item(FILE *fp, Sdiplo *dm)
 {
-  fread(dm, sizeof(Sdiplo), 1, fp);
+  int n = fread(dm, sizeof(Sdiplo), 1, fp);
+  assert(n == 1);
   dm->self_id = ntohl(dm->self_id);
   dm->neighbor_id = ntohl(dm->neighbor_id);
   dm->status = ntohl(dm->status);
@@ -1068,9 +1058,11 @@ int write_army(FILE *fp, Sarmy *ap)
 /* This reads an army structure in from file */
 int read_army(FILE *fp, Sarmy *ap)
 {
-  int rtvl;
-
-  fread(ap, sizeof(Sarmy), 1, fp);
+  int n = fread(ap, sizeof(Sarmy), 1, fp);
+  if (n != 1) {
+    fprintf(stderr, "Could not read full army structure from file\n");
+    exit(1);
+  }
   ap->n_soldiers = ntohl(ap->n_soldiers);
   ap->status = ntohl(ap->status);
   ap->id = ntohl(ap->id);
@@ -1085,7 +1077,7 @@ int read_army(FILE *fp, Sarmy *ap)
   ap->spell_pts_maint = ntohl(ap->spell_pts_maint);
   convert_point_to_host(&(ap->pos), &(ap->pos));
   convert_cargo_to_host(&(ap->cargo),&(ap->cargo));
-  return rtvl;
+  return 1;
 }
 
 /* This writes a cargo out to file */
@@ -1120,7 +1112,8 @@ int write_point_list(FILE *fp, struct pt_list *plist)
 /* Reads a point in from file */
 void read_point_list(FILE *fp, struct pt_list *plist)
 {
-  fread(plist, sizeof(struct pt_list), 1, fp);
+  int n = fread(plist, sizeof(struct pt_list), 1, fp);
+  assert(n == 1);
   convert_point_to_net(&(plist->pt), &(plist->pt));
 }
 
@@ -1193,9 +1186,11 @@ void read_sector(FILE *fp, Ssector *sp)
 
   sprintf(form_str, "%%[%c-%c]", 1, 255);
 
-  fread(sp, sizeof(Ssector), 1, fp);
+  int n = fread(sp, sizeof(Ssector), 1, fp);
+  assert(n == 1);
   if (sp->name != NULL) {
-    fscanf(fp, form_str, tmp_name);
+    int n = fscanf(fp, form_str, tmp_name);
+    assert(n == 2);
     sp->name = malloc(strlen(tmp_name)+1);
     strcpy(sp->name, tmp_name);
     /* now discard the null char in the input file, since it was
@@ -1332,6 +1327,10 @@ void read_nation_struct(FILE *fp, Snation *np)
   int rtvl;
 
   rtvl = fread(np, sizeof(Snation), 1, fp);
+  if (rtvl != 1) {
+    fprintf(stderr, "Could not read full nation from nation file\n");
+    exit(1);
+  }
   convert_point_to_host(&np->capital, &np->capital);
   convert_race_to_host(&np->race, &np->race);
   convert_const_to_host(&np->consts, &np->consts);

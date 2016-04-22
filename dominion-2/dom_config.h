@@ -1,27 +1,13 @@
 /* dom_config.h - Things the user should configure */
 
-#include <config.h>
+#ifndef _DOM_CONFIG_H
+#define _DOM_CONFIG_H
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
+
+#include <config.h>
 
 /* Here you should define what kind of system you are compiling on.  Note
    that more than one of these can be defined simultaneously.
@@ -124,3 +110,5 @@
 #if !defined(ridge) && !defined(u3b2) && !defined(sun2)
 #define HAVE_LIMITS
 #endif
+
+#endif /* _DOM_CONFIG_H */

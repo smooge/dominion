@@ -1,3 +1,10 @@
+#ifndef _CN_H
+#define _CN_H
+
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
+
 typedef struct comp_params {
   int hos;			/* percent chance of lowering status */
   int dip_chan;			/* percent chance of changing status */
@@ -17,3 +24,5 @@ struct tmp_map{
 struct desire{
   int base,final,patrol,inter;
 };
+
+#endif /* _CN_H */

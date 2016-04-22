@@ -1,28 +1,13 @@
 /* c_news.c : Curses routines for the news subsystem of Dominion */
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <ctype.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "news.h"
@@ -108,11 +93,26 @@ void write_newsrc(Sarticle **art_arr, Sgroup *g_choice)
       fclose(tmp_fp);
       fclose(nr_fp);
       sprintf(cmd,"rm -f %s",nr_fn);
-      system(cmd);
+      int ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
       sprintf(cmd,"cp %s %s",tmp_fn,nr_fn);
-      system(cmd);
+      ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
       sprintf(cmd,"rm -f %s",tmp_fn);
-      system(cmd);
+      ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
     } /* else */
 } /* write_newsrc */
 
@@ -258,20 +258,20 @@ void news_arts_menu(Sgroup *g_choice, int turn)
       if (a_fp!=NULL) {
 	strcpy(a_temp->subject,"");
 	while (!strcmp(a_temp->subject,"")) {
-	  fscanf(a_fp,"%s",type);
+	  int ret = fscanf(a_fp,"%s",type);
 	  if (!strcmp(type,"Date:")) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	    strcpy(a_temp->date,text);
 	  }
 	  if (!strcmp(type,"From:")) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	    strcpy(a_temp->sender,text);
 	  }
 	  if (!strcmp(type,"Author:")) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	  }
 	  if (strcmp(type,"Subj:") == 0 || strcmp(type, "Subject:") == 0) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	    strcpy(a_temp->subject,text);
 	  }
 	}
@@ -657,17 +657,18 @@ void news()
     clear();
     g_temp=news_groups_menu(1,0); /* 1=human, 0=posting(!reading) */
     clear();
-    if(g_temp!=NULL)
-      {
-	strcpy(tmp_fname, "/usr/tmp/domXXXXXX");
-	if (mktemp(tmp_fname) == NULL) {
-	  fprintf(stderr,"Error getting temp file name\n");
-	  fflush(stderr);
-	  return;
-	}
-	statline("Enter Subject","Posting News");
-	mvaddstr(2,1,"Subject: ");
-	wget_name(stdscr, subj);
+    if(g_temp!=NULL) {
+      int fd;
+      strcpy(tmp_fname, "/tmp/domXXXXXX");
+      if ((fd = mkstemp(tmp_fname)) == -1) {
+        fprintf(stderr,"Error getting temp file name\n");
+        fflush(stderr);
+        return;
+      }
+      close(fd);
+      statline("Enter Subject","Posting News");
+      mvaddstr(2,1,"Subject: ");
+      wget_name(stdscr, subj);
 /*	echo();
 	nocbreak();
 	refresh();
@@ -676,13 +677,25 @@ void news()
 	cbreak();
 	refresh();
 */
-	cleanup();
-	chdir("/usr/tmp");
-	edit(tmp_fname);
-	chdir(current_dir);
-	chdir(libdir);
-	{
-	  refresh();
+      cleanup();
+      if (chdir("/tmp") == -1) {
+        perror("chdir");
+      }
+      edit(tmp_fname);
+      int ret = chdir(current_dir);
+      if (ret != 0) {
+        fprintf(stderr, "could not chdir to <%s>\n", current_dir);
+        perror("chdir() failed");
+        exit(1);
+      }
+      ret = chdir(libdir);
+      if (ret != 0) {
+        fprintf(stderr, "could not chdir to <%s>\n", libdir);
+        perror("chdir() failed");
+        exit(1);
+      }
+      {
+        refresh();
 /*	  init_screen(); */
 /*	  initscr();
 	  savetty();
@@ -691,40 +704,39 @@ void news()
 	  noecho();
 	  clear();
 */
-	}
-	mvaddstr(2,0,"Choices: S)end news or A)bort posting ");
-	refresh();
-	not_done=1;
-	while(not_done) {
-	    switch(to_getch()) {
-	    case 'S':
-	    case 's':
-	      mvaddstr(3,9,"Posting News...");
-	      refresh();
-	      post_news_file(tmp_fname, g_temp->name, subj, user.id);
-	      mvaddstr(3,24,"done.");
-	      refresh();
-	      not_done=0;
-	      unlink(tmp_fname);
-	      break;
-	    case 'A':
-	      mvaddstr(3,23,"OK. Aborting...");
-	      refresh();
-	      unlink(tmp_fname);
-	      not_done=0;
-	      break;
-	    } /* switch */
-	  } /* while */
-	{
+      }
+      mvaddstr(2,0,"Choices: S)end news or A)bort posting ");
+      refresh();
+      not_done=1;
+      while(not_done) {
+        switch(to_getch()) {
+        case 'S':
+        case 's':
+          mvaddstr(3,9,"Posting News...");
+          refresh();
+          post_news_file(tmp_fname, g_temp->name, subj, user.id);
+          mvaddstr(3,24,"done.");
+          refresh();
+          not_done=0;
+          unlink(tmp_fname);
+          break;
+        case 'A':
+          mvaddstr(3,23,"OK. Aborting...");
+          refresh();
+          unlink(tmp_fname);
+          not_done=0;
+          break;
+        } /* switch */
+      } /* while */
+      {
 /*	  cleanup(); */
-
-	  erase();
-	  touchwin(stdscr);
-	  refresh();
-
+        erase();
+        touchwin(stdscr);
+        refresh();
+        
 /*	  init_screen(); */
-	}
-      } /* if g_temp!=NULL */
+      }
+    } /* if g_temp!=NULL */
     break;
   } /* switch */
   user.just_moved = 1;

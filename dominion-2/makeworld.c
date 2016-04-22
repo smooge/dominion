@@ -1,24 +1,9 @@
 /* makeworld.c   A world generation program by Stephen H. Underwood */
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -26,6 +11,7 @@
 #include <signal.h>
 #include <time.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -1183,12 +1169,10 @@ int  get_int(char *prompt, int help_num, int *value)
   while (rtvl == -100)
   {
     printf("%s",prompt);
-    fgets(tmp, 99,stdin);
-    if (sscanf(tmp,"%d",value) == 1)
-    {
+    char *ret = fgets(tmp, 99,stdin);
+    if (sscanf(tmp,"%d",value) == 1) {
       rtvl = 0;
-    } else if (tmp[0] == '?')
-    {
+    } else if (tmp[0] == '?') {
       explain(help_num);
     }
   }
@@ -1204,7 +1188,7 @@ int  get_double(char *prompt, int help_num, double *value)
   while (rtvl == -100)
   {
     printf("%s",prompt);
-    fgets(tmp, 99,stdin);
+    char *ret = fgets(tmp, 99,stdin);
     if (sscanf(tmp,"%lf",value) == 1)
     {
       rtvl = 0;
@@ -1221,7 +1205,7 @@ void set_compressed()
   char s[100];
 
   printf("\nDo you wish the world file to be compressed? ");
-  fgets(s,99,stdin);
+  char *ret = fgets(s,99,stdin);
   if ((s[0] == 'y') || (s[0] == 'Y'))
   {
     compressed_world = 1;

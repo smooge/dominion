@@ -7,7 +7,7 @@ Here is a list of the people who actually wrote code for sbw/dominion
 that is in the current release.  The order is that in which they wrote
 their first piece of code.
 
-Mark Galassi (rosalia@galassi.org) Wrote the original game.  User
+Mark Galassi (mark@galassi.org) Wrote the original game.  User
 interface (in curses), basic data structures, world generator,
 economy, technology, magic, basic army work, manual and formatting of
 manual with LaTeXinfo, miscellaneous.  Currently maintains dominion.
@@ -54,3 +54,7 @@ names that come to mind.  Please send us mail if we have forgotten
 any.  Tony Matranga, Tim Poplaski, Chris Adami, and everyone else who
 participated in the FALL SBW and SPRING DOMINION games at Stony Brook
 in the fall 1990 and spring 1991 semesters.
+
+%% Copyright (C) 1990-2016 Free Software Foundation, Inc.
+%% this file is part of dominion
+%% Please see top level file COPYRIGHT for copyright and license details. */

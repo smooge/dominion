@@ -1,34 +1,20 @@
-   /* cn.c -- modules involved in CN movemaking */
+/* cn.c -- modules involved in CN movemaking */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
-#include "config.h"
-#include "dominion.h"
-#include "misc.h"
-#include "army.h"
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
+
 #include <math.h>
 #include <curses.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <signal.h>
+#include <string.h>
+
+#include "config.h"
+#include "dominion.h"
+#include "misc.h"
+#include "army.h"
 
 /* some prototypes used here */
 void init_cn(Snation *np);
@@ -442,7 +428,7 @@ void do_cn_summon(Snation *np)
     army.next = NULL;
     army.flags = this_stype.flags;
 
-  /*============ now insert it into the list ============*/
+    /***************** now insert it into the list *****************/
 
     ++np->n_armies;
     if (np->armies == NULL) { 		/* special case:  empty list */
@@ -487,11 +473,15 @@ void do_cn_merge(Snation *np)
   }
 
   for(ap = np->armies ;ap ;ap = ap->next){	/* for all cns armies */
-    printf("%s -- 0x%08lx\n", np->name, (unsigned long) ap);
-    printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    if (debug > 2) {
+      printf("%s -- 0x%08lx\n", np->name, (unsigned long) ap);
+      printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    }
     i = max (opt_army_size * np->cn_params->merge_size_pct / 100,
 	     OCCUPYING_SOLDIERS);
-    printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    if (debug > 2) {
+      printf("%s -- 0x%08lx  %d\n", np->name, (unsigned long) ap, ap->id);
+    }
     if((ap->n_soldiers >= i) &&
 	(!atwar || (ap->n_soldiers * (ap->sp_bonus + 100) / 100 >= i)))
       continue;					/* skip loop if army ok. */
@@ -532,7 +522,7 @@ void do_cn_merge(Snation *np)
       }		/* for y */
     }		/* for x */
 
-  /* now move the army to the correct location and merge.  */
+    /* now move the army to the correct location and merge.  */
     if (bestarmy && (bestarmy->id != ap->id)){
       if (debug >= 2) {
         printf("cn army %d merges with %d.\n",ap->id,bestarmy->id);
@@ -545,12 +535,20 @@ void do_cn_merge(Snation *np)
       cmd_amove(np,args);		/* move army to new location */
       args[1].data.num = ap->id;
       args[2].data.num = bestarmy->id;
-      printf("%s -- 0x%08lx about to cmd_amerge\n", np->name, (unsigned long) ap);
-      printf("%s -- 0x%08lx  %d about to cmd_amerge\n", np->name, (unsigned long) ap, ap->id);
+      if (debug > 2) {
+        printf("%s -- 0x%08lx about to cmd_amerge\n", np->name,
+               (unsigned long) ap);
+        printf("%s -- 0x%08lx  %d about to cmd_amerge %d\n", np->name,
+               (unsigned long) ap, ap->id, bestarmy->id);
+      }
       cmd_amerge(np,args);
     }
-    printf("%s -- 0x%08lx end of ap loop\n", np->name, (unsigned long) ap);
-    printf("%s -- 0x%08lx  %d end of ap loop\n", np->name, (unsigned long) ap, ap->id);
+    if (debug > 2) {
+      printf("%s -- 0x%08lx end of ap loop\n", np->name,
+             (unsigned long) ap);
+      printf("%s -- 0x%08lx  %d end of ap loop\n", np->name,
+             (unsigned long) ap, ap->id);
+    }
   }		/* for ap */
 }
 

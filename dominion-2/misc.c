@@ -1,32 +1,14 @@
-/* misc.c -- routines for which a better place has yet to be found */
-/*           or routines which are needed in many places           */
+/* misc.c -- routines for which a better place has yet to be found or
+   routines which are needed in many places */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
-
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 /* int interrupt() - handles interupts                             */
 /* show_nation(np) - displays a nation's characteristics           */
 /* free_nation_mark(wp,c) - tell us if the symbol is available     */
-/* getline(s,n) - read a line from stdin, remove \n                */
+/* dom_getline(s,n) - read a line from stdin, remove \n            */
 /* get_crypt_pass(prompt,s,w) - get password and encrypt           */
 /* critical() - while writing, don't bug me!!                      */
 /* noncritical() - normal operation                                */
@@ -55,13 +37,16 @@
 /* next_free_nation_mark() - returns the next free nation mark */
 /* hex_mark() - return the mark associated with a number, in hex */
 
+#include <stdio.h>
+#include <ctype.h>
+/* #include <signal.h> */
+#include <string.h>
+#include <assert.h>
+
 #include "dominion.h"
 #include "misc.h"
 #include "army.h"
 #include "cur_stuff.h"
-#include <stdio.h>
-#include <ctype.h>
-/* #include <signal.h> */
 
 extern int (*wrapx)(), (*wrapy)();
 
@@ -159,9 +144,10 @@ int free_nation_mark(Sworld *wp, Symbol c)
   return 1;
 }
 
-void getline(char s[], int n)	/* read a line from stdin, remove \n */
+void dom_getline(char s[], int n) /* read a line from stdin, remove \n */
 {
-  fgets(s, n, stdin);
+  char *ret = fgets(s, n, stdin);
+  assert(ret != NULL);
   if (s[strlen(s)-1] == '\n') {	/* remove \n if it is there */
     s[strlen(s)-1] = '\0';
   }
@@ -508,7 +494,7 @@ int subtsector(Snation *np, int x, int y)
 void destroy_nation(int id)
 {
   struct pt_list *ptlist, *pt_tmp;
-  Sarmy *army_list, *ap_tmp;
+  Sarmy *army_list;
   Snation *np = &world.nations[id];
   Ssector *sp;
 
@@ -532,12 +518,9 @@ void destroy_nation(int id)
   army_list = np->armies;
     /* delete armies while we still have armies in the nation */
   while (army_list) {
-    ap_tmp = army_list->next;
     sp = &world.map[army_list->pos.x][army_list->pos.y];
     delete_army_sector(sp, army_list);
     delete_army_nation(np, army_list);
-    /*    free(army_list); */
-    /*    army_list = ap_tmp; */
     army_list = np->armies;
   }
   np->armies = NULL;
@@ -803,7 +786,8 @@ int is_good_order(char name[])
   }
   /*  printf("there are %d magical orders\n", n_orders); */
   for (i = 0; i < n_orders; ) {
-    fgets(line, NAMELEN, fp);
+    char *ret = fgets(line, NAMELEN, fp);
+    assert(ret != NULL);
     if (line[strlen(line)-1] == '\n') {
       line[strlen(line)-1] = '\0';
     }

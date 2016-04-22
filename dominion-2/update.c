@@ -1,29 +1,8 @@
- /* update.c -- update the dominion world */
+/* update.c -- update the dominion world */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
-
-#include "dominion.h"
-#include "misc.h"
-#include "army.h"
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <signal.h>
@@ -32,6 +11,11 @@
 #include <time.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <string.h>
+
+#include "dominion.h"
+#include "misc.h"
+#include "army.h"
 
 extern Sworld world;
 extern Suser user;
@@ -239,7 +223,13 @@ int main(int argc, char *argv[])
   fflush(stdout);
   write_world(&world, WORLD_FILE);
 
-  system("rm -f exec/exec*");
+  char *cmd = "rm -f exec/exec*";
+  int ret = system(cmd);
+  if (ret != 0) {
+    fprintf(stderr, "could not execute <%s>\n", cmd);
+    perror("system() failed");
+    exit(1);
+  }
 
   printf("\n DOMINION UPDATE FINISHED\n\n");
     /* at the end, remove the cargo file */
@@ -1100,16 +1090,16 @@ void post_statistics()
   FILE *tmp_fp, *fopen();
   char tmp_name[PATHLEN];
   char subj[100];
+  int fd;
 
   /* a temporary file name for this news posting */
 /*  tmp_name = tmpnam(NULL, "dominion"); */
   strcpy(tmp_name, "dominionXXXXXX");
-  mktemp(tmp_name);
-
-  if (strlen(tmp_name) == 0) {
+  if ((fd = mkstemp(tmp_name)) == -1) {
     fprintf(stderr, "Error getting temp file name\n");
     return;
   }
+  close(fd);
   if ((tmp_fp = fopen(tmp_name, "w")) == NULL) {
     fprintf(stderr, "Error opening file %s for writing\n", tmp_name);
     return;

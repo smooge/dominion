@@ -1,29 +1,14 @@
-  /* commands.c -- various commands in dominion */
+/* commands.c -- various commands in dominion */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <math.h>
 #include <unistd.h>
+#include <string.h>
+#include <assert.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -171,7 +156,6 @@ void zoom_sector()
   int x = user.cursor.x, y = user.cursor.y;
   Ssector *sp = &world.map[x][y];
   Snation *np;
-  double race_factor;
   int done = 0, old_desig = sp->designation;
   int new_desig = sp->designation, quantity, fraction, total;
   int visibility = user.visible_sectors[x][y];
@@ -343,8 +327,6 @@ void zoom_sector()
 	}
 	wclrtoeol(zoomw);
       }
-
-      race_factor = sqrt(world.nations[sp->owner].race.repro / 10.0);
 
       mvwprintw(zoomw, 10, 40, "Min Employed: %d",
 		desig_map[sp->designation].min_employed);
@@ -607,13 +589,15 @@ void ctech_skill(Snation *np, int change)
 	  "You get technology power <%s>, level %d, giving you:\n",name,level);
         }
         do {
-          fgets(s, EXECLEN, fp);
+          char *ret =fgets(s, EXECLEN, fp);
+          assert(ret);
         } while ((strlen(s) == 0) && (s[0] == '#'));
         if (strncmp(s, "begin", strlen("begin")) != 0) {
           printf("syntax error:  did not find a begin\n");
 	}
         while (1) {
-          fgets(s, EXECLEN, fp);
+          char *ret = fgets(s, EXECLEN, fp);
+          assert(ret);
           if (s[0] == '#' ) { continue; }
           should_send = 1;
           for (line2 = s; *line2 == ' ' || *line2 == '\t'; line2++); 
@@ -736,20 +720,31 @@ void mail_write()
 	statline2_err("Press space to return","write_mail");
 	clear();
       } else {
-	strcpy(tmp_fname, "/usr/tmp/domedXXXXXX");
-	if (mktemp(tmp_fname) == NULL) {
+        int fd;
+	strcpy(tmp_fname, "/tmp/domedXXXXXX");
+	if ((fd = mkstemp(tmp_fname)) == -1) {
 	  fprintf(stderr,"Error getting temp file name\n");
 	  fflush(stderr);
 	  return;
 	}
+        close(fd);
 	mvprintw(4,0,"Mail %s; Subject: ", world.nations[id].name);
 	refresh();
 	wget_name(stdscr, subject);
 	cleanup();
-	chdir("/usr/tmp");
+	if (chdir("/tmp") == -1) {
+          perror("chdir");
+          exit(1);
+        }
 	edit(tmp_fname);
-	chdir(current_dir);
-	chdir(libdir);
+	if (chdir(current_dir) == -1) {
+          perror("chdir");
+          exit(1);
+        }
+	if (chdir(libdir) == -1) {
+          perror("chdir");
+          exit(1);
+        }
 	erase();		/* get curses going again */
 	touchwin(stdscr);
 	refresh();

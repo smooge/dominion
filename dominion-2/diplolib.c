@@ -1,25 +1,8 @@
 /* diplolib.c -- basic, non-visual diplomacy routines */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 /* what follows here is a list of ALL routines in this file and
    a one-line blurb stating what it does......
@@ -103,7 +86,12 @@ void init_diplo(int n)
   }
   fclose(fp);
   sprintf(cmd_str, "cp %s %s\n", DIPLO_FILE, INIT_DIPLO_FILE);
-  system(cmd_str);
+  int ret = system(cmd_str);
+  if (ret != 0) {
+    fprintf(stderr, "could not execute <%s>\n", cmd_str);
+    perror("system() failed");
+    exit(1);
+  }
   noncritical();
 }
 
@@ -265,7 +253,12 @@ void update_diplo()
   dump_diplo(NULL, dm, world.n_nations);
   free_diplo(dm, world.n_nations);
   sprintf(cmd_str, "cp %s %s\n", DIPLO_FILE, INIT_DIPLO_FILE);
-  system(cmd_str);
+  int ret = system(cmd_str);
+  if (ret != 0) {
+    fprintf(stderr, "could not execute <%s>\n", cmd_str);
+    perror("system() failed");
+    exit(1);
+  }
 /*    printf("done with diplomacy... too slow??\n"); */
 }
 
@@ -426,8 +419,16 @@ int diplo_is_locked()
     return 0;			/* there is no lock file */
   }
     /* now see if the lock file is outdated.  if so, remove it */
-  fscanf(lock_fp, "%s", line);
-  sscanf(line, "%ld", &lock_secs);
+  int ret = fscanf(lock_fp, "%s", line);
+  if (ret != 1) {
+    perror("error: fscanf() could not read line form diplo.lock\n");
+    exit(1);
+  }
+  ret = sscanf(line, "%ld", &lock_secs);
+  if (ret != 1) {
+    perror("error: malformed line form diplo.lock\n");
+    exit(1);
+  }
   now_secs = time(0L);
   if (abs(now_secs - lock_secs) > 2*30) { /* older than 2 minutes? */
     unlink("diplo.lock");

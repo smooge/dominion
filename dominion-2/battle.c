@@ -1,32 +1,17 @@
 /* battle.c -- functions relating to resolving battles between nations    */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
+
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+#include <unistd.h>
 
 #include "dominion.h"
 #include "misc.h"
 #include "army.h"
-
-#include <stdio.h>
-#include <math.h>
 
 struct army_info {
   struct armyid *armyid;	/* pointer to army in sector list */
@@ -74,18 +59,18 @@ void dobattles()
   char tmp_name[100];
   char subj[100];
   int had_battles = 0;
+  int fd;
 
   dm = allocate_diplo(world.n_nations);
   read_in_diplo(dm,world.n_nations);
 
   /* a temporary file name for this news posting */
   strcpy(tmp_name, "dominionXXXXXX");
-  mktemp(tmp_name);
-
-  if (strlen(tmp_name) == 0) {
+  if ((fd = mkstemp(tmp_name)) == -1) {
     fprintf(stderr, "Error getting temp file name\n");
     return;
   }
+  close(fd);
   if ((news_fp = fopen(tmp_name, "w")) == NULL) {
     fprintf(stderr, "Error opening file %s for writing\n", tmp_name);
     return;

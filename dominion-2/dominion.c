@@ -1,25 +1,8 @@
-  /* dominion.c -- main loop of dominion */
+/* dominion.c -- main loop of dominion */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include "dominion.h"
 #include "misc.h"
@@ -31,6 +14,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 
 /* most of these data structures are declared in ext.c */
 extern Suser user;
@@ -105,7 +89,10 @@ int main(int argc, char *argv[])
       strcpy(libdir, optarg);
       break;
     case 'h':			/* just give the online help */
-      chdir(libdir);
+      if (chdir(libdir) == -1) {
+        perror("chdir");
+        exit(1);
+      }
       init_screen();
       online_info();
       resetty();
@@ -113,14 +100,20 @@ int main(int argc, char *argv[])
       exit(1);
     case 'p':			/* print out the list of nations; don't play */
       printf("Dominion, version %s; prefix is\n%s\n\n", VERSION, PREFIX);
-      chdir(libdir);
+      if (chdir(libdir) == -1) {
+        perror("chdir");
+        exit(1);
+      }
       read_races();
       read_world(&world, WORLD_FILE);
       load_master_execs();
       print_nations();
       exit(1);
     case 'c':			/* print last update time */
-      chdir(libdir);
+      if (chdir(libdir) == -1) {
+        perror("chdir");
+        exit(1);
+      }
       printf("Last update at %s\n", get_update_time());
       exit(0);
       /* -t: play with the timeout option (undocumented). Should

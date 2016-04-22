@@ -1,7 +1,7 @@
 Summary: Dominion -- an empire-style multiplayer role playing game
 Name: dominion
 Packager: rosalia@galassi.org
-%define version 2.8+
+%define version 2.99+
 %define release 0
 Version: %{version}
 Release: %{release}
@@ -16,7 +16,8 @@ BuildRoot: %{mybuildroot}
 
 %description
   Dominion -- empire-style multiplayer role playing game.  Players
-  run a nation with its economy and military.
+  run a nation with its economy and military.  This is the dominion-3
+  prototype.
 
 
 %prep

@@ -1,33 +1,18 @@
- /* reports.c -- all things from the [r] and [r][i] menus */
+/* reports.c -- all things from the [r] and [r][i] menus */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
-#include "dominion.h"
-#include "misc.h"
-#include "cur_stuff.h"
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <string.h>
+
+#include "dominion.h"
+#include "misc.h"
+#include "cur_stuff.h"
 
 extern Sworld world;
 extern Suser user;
@@ -478,8 +463,11 @@ void my_scr_dump(WINDOW *w, char fname[])
 #ifdef UID_SECURITY
   if ((child = fork()) == 0) {	/* child has fork() == 0 */
       /* first change back to the user's current directory */
-    setuid(ruid);
-    chdir(current_dir);
+    int ret = setuid(ruid);
+    if (ret != 0 || chdir(current_dir) == -1) {
+      perror("chdir()");
+      exit(1);
+    }
 /*    printf("\r\nnow I am %d, changed to %s\n\r", ruid, current_dir); */
       /* dilemma:  should we overwrite or append? */
     if ((fp = fopen(fname, "w")) == NULL) {
@@ -530,8 +518,11 @@ void my_scr_restore(char fname[])
 
 #ifdef UID_SECURITY
   if ((child = fork()) == 0) {
-    setuid(ruid);
-    chdir(current_dir);
+    int ret = setuid(ruid);
+    if (ret != 0 || chdir(current_dir) == -1) {
+      perror("setuid()");
+      exit(1);
+    }
     if ((fp = fopen(fname, "r")) == NULL) {
       exit(1);
     }

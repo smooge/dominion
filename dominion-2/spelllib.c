@@ -1,30 +1,13 @@
-  /* spelllib.c -- handls loading spells for a nation, and keeping
-                   them "hanging" for a certain number of turns.
-   */
+/* spelllib.c -- handls loading spells for a nation, and keeping them
+   "hanging" for a certain number of turns. */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -187,9 +170,9 @@ void load_dead_hspells(int id)
       done = 1;			/* useless? */
       break;
     }
-    fscanf(dead_fp, "%d", &h_spell.nat_id);
-    fscanf(dead_fp, "%d", &h_spell.thons_left);
-    fscanf(dead_fp, "%d", &h_spell.n_lines);
+    int ret = fscanf(dead_fp, "%d", &h_spell.nat_id);
+    ret = fscanf(dead_fp, "%d", &h_spell.thons_left);
+    ret = fscanf(dead_fp, "%d", &h_spell.n_lines);
     if (debug >= 1) {
       printf("nation %d, spell <%s>, time_left = %d, n_lines = %d\n",
 	   h_spell.nat_id, h_spell.name, h_spell.thons_left, h_spell.n_lines);
@@ -198,7 +181,7 @@ void load_dead_hspells(int id)
 
     for (i = 0; i < h_spell.n_lines; ++i) { /* read in the exec lines */
       h_spell.lines[i] = (char *)malloc(EXECLEN*sizeof(char));
-      fscanf(dead_fp, "%s", h_spell.lines[i]);
+      ret = fscanf(dead_fp, "%s", h_spell.lines[i]);
     }
     add_h_spell(&dead_spells, &h_spell);
   }
@@ -241,9 +224,9 @@ void load_h_spells(Suser *up)
       done = 1;			/* useless? */
       break;
     }
-    fscanf(hang_fp, "%d", &h_spell.nat_id);
-    fscanf(hang_fp, "%d", &h_spell.thons_left);
-    fscanf(hang_fp, "%d", &h_spell.n_lines);
+    int ret = fscanf(hang_fp, "%d", &h_spell.nat_id);
+    ret = fscanf(hang_fp, "%d", &h_spell.thons_left);
+    ret = fscanf(hang_fp, "%d", &h_spell.n_lines);
     if (debug) {
       printf("nation id %d, spell <%s>, time_left = %d, n_lines = %d\n",
 	   h_spell.nat_id, h_spell.name, h_spell.thons_left, h_spell.n_lines);
@@ -252,7 +235,7 @@ void load_h_spells(Suser *up)
 
     for (i = 0; i < h_spell.n_lines; ++i) { /* read in the exec lines */
       h_spell.lines[i] = (char *)malloc(EXECLEN*sizeof(char));
-      fscanf(hang_fp, "%s", h_spell.lines[i]);
+      ret = fscanf(hang_fp, "%s", h_spell.lines[i]);
     }
     if (!is_dead_spell(&h_spell,1))
     {

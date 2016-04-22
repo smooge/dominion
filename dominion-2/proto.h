@@ -1,9 +1,13 @@
 /* prototype declarations for Dominion: I plan on switching to ANSI C */
 
-#include "dominion.h"
-
 #ifndef _PROTO_H___
 #define _PROTO_H___
+
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
+
+#include "dominion.h"
 
 char *contents(int money, int metal, int jewels, int food,
 	       int people, int army, Pt *title, int sp);
@@ -100,7 +104,7 @@ void show_nation(Snation *np);
 int get_n_civil(Snation *np);
 int free_nation_mark(Sworld *wp, Symbol c);
 int get_n_soldiers(Snation *np);
-void getline(char s[], int n);
+void dom_getline(char s[], int n);
 void get_crypt_pass(char prompt[], char pass[], WINDOW *w, char def_pass[]);
 void cpass(Snation *np, char pass[]);
 int which_mark(int x, int y, Suser *up);

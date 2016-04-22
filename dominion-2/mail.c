@@ -1,29 +1,13 @@
-  /* mail.c -- dominion mail system */
+/* mail.c -- dominion mail system */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <errno.h>
 #include <unistd.h>
+#include <string.h>
 
 #ifdef AMIGA
 # include <exec/types.h>
@@ -128,18 +112,27 @@ void edit(char *fname)
        the effective user id.
      */
   if ((child = fork()) == 0) {		/* child has fork() == 0 */
-    setuid(ruid);		/* so this user cannot poke around */
+    int ret = setuid(ruid);		/* so this user cannot poke around */
+    if (ret != 0) {
+      perror("setuid()");
+      exit(1);
+    }
     close(creat(fname, 0600));
     sprintf(edit_command, "%s %s", edit_prog, fname);
-    system(edit_command);
+    ret = system(edit_command);
+    if (ret != 0) {
+      fprintf(stderr, "could not execute <%s>\n", edit_command);
+      perror("system() failed");
+      exit(1);
+    }
     /* change owner so that it can be processed once the uid changes back */
-    chown(fname, euid, getgid()); /* use the system call to chown() */
-/*
-    printf("waiting; type a few returns\n");
-    fflush(stdout);
-    getchar();
-    getchar();
-*/
+    ret = chown(fname, euid, getgid()); /* use the system call to chown() */
+    if (ret != 0) {
+      fprintf(stderr, "could not chown file <%s> to <%d,%d>\n",
+              fname, euid, getgid());
+      perror("chown() failed");
+      exit(1);
+    }
     exit(0);
   }
 
@@ -230,6 +223,7 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
   char dest_fn[200], *now_chars;
   FILE *dest_fp;
   char *forward, fixed_name[NAMELEN], fixed_name2[NAMELEN];
+  int fd;
 
   if ((forward = world.nations[receiver].opts->mail_forward)) {
     FILE *temp_fp;
@@ -239,8 +233,12 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
 
 #endif
 
-      strcpy(tmp_fname, "/usr/tmp/domXXXXXX");
-      mktemp(tmp_fname);
+      strcpy(tmp_fname, "/tmp/domXXXXXX");
+      if ((fd = mkstemp(tmp_fname)) == -1) {
+        fprintf(stderr, "Error getting temp file name\n");
+        return 1;
+      }
+      close(fd);
       temp_fp = fopen(tmp_fname, "w");
       if (!temp_fp) {
 	perror("Could not open temp file");
@@ -255,7 +253,12 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
 
 #ifdef UID_SECURITY
       sprintf(command, "chmod +r %s", tmp_fname);
-      system(command);
+      int ret = system(command);
+      if (ret != 0) {
+        fprintf(stderr, "could not run <%s>\n", command);
+        perror("system() failed");
+        exit(1);
+      }
 #endif
 
       sprintf(command, "cat %s %s | %s '%s' ; sleep 3",
@@ -267,7 +270,12 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
       getchar();
       getchar();
 */
-      system(command);
+      ret = system(command);
+      if (ret != 0) {
+        fprintf(stderr, "could not run <%s>\n", command);
+        perror("system() failed");
+        exit(1);
+      }
       unlink(tmp_fname);
       unlink(mailfile);		/* remove the file the message was kept in */
       return 0;			/* we've forwarded, so that's all */

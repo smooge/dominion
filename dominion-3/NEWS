@@ -1,0 +1,13 @@
+* new in dominion 2.99+
+
+** took out some hard-coding (python path and server name, for
+   example)
+
+** put in a minimal README file so that a developer can get started
+
+* new in dominion 2.99
+
+** This release is the dominion-3 prototype which has been untouched
+   since 1997.  It had been moved to the savannah.gnu.org project
+   hosting site and barely massaged so that it builds correctly.  It
+   runs with some modifications of hard-coded things.

@@ -1,0 +1,102 @@
+2005-05-11  Mark Galassi  <mark@galassi.org>
+
+	* client.py: large overhaul -- now it somewhat works.
+
+	* client.py (represent_sector): fixes for new sector info.  Also
+	fixed sector canvas size to 120x120.
+
+2005-05-11  Cody VanRaden  <pixelatedragon@gmail.com>
+
+	* world.h, world.c, makeworld.c: introduced population.
+
+2005-05-11  Mark Galassi  <mark@galassi.org>
+
+	* world.c, world.h: introduced some relative/absolute coordinate
+	conversion code and added CAPITAL location info.
+
+	* server_commands.c: started implementing difference between
+	relative and absolute coordinates -- clients only see relative
+	coordinate information.
+
+	* makeworld.c: small changes to comments.
+
+	* client.py: sector information is now better integrated and
+	displayed -- interaction with the server is mostly complete.
+
+2005-05-10  Mark Galassi  <mark@galassi.org>
+
+	* world.c (point2rel_point, point_renorm, nation_name2id): new
+	routines to help abstraction a bit.
+
+	* world.c, makeworld.c, world.h: new file format -- some fields
+	added, per-nation sector lists introduced and written out/read in
+	to world file.
+
+	* server_commands.c (exe_get_point_list): implemented this
+	service.
+
+	* server.c (execute_request): started working on the command map
+	with Cody.
+	(execute_request): added get_point_list.
+
+	* client.py: more updates to work with the growing dom3-simple
+	server.
+
+2005-05-06  Mark Galassi  <mark@galassi.org>
+
+	* server_commands.c: applied Cody's latest code.  New commands:
+	GET_NATION_INFO is implemented, and GET_SECTOR_INFO is started.
+
+	* client.py: more work advancing hand in hand with the server.
+
+	* server.c, server_commands.c: more updates to work well with the
+	client.  In particular making sure that the server output
+	terminator is only printed once.
+
+2005-05-03  Mark Galassi  <mark@galassi.org>
+
+	* server.c (server_output): new routine to make the server's
+	output more uniform.  This helps coordinate with client.py.
+
+	* client.py: started dusting off client.py, from dominion-3, and
+	adapting it and the server to work together.
+
+2005-04-26  Cody VanRaden <pixelatedragon@gmail.com>
+
+	* server.c: some enhancements, started a loop for getting
+	commands.
+
+2005-04-29  Mark Galassi  <mark@galassi.org>
+
+	* server.c (execute_request): started implementing some command
+	parsing.
+
+	* server_commands.c, Makefile: new file with implementation of
+	server commands; one is implemented, two others are stubbed, and a
+	bit of infrastructure is given.
+
+2005-04-26  Cody VanRaden <pixelatedragon@gmail.com>
+
+	* server.c: some enhancements, started a loop for getting
+	commands.
+
+2005-04-14  Cody VanRaden <mark@galassi.org>
+
+	* server.c (Authenticate): new routine to start modularizing the
+	server code.
+
+2005-04-11  Mark Galassi  <mark@galassi.org>
+
+	* server.c (do_server_session): added examples of reading and
+	writing from/to the client.
+
+2005-04-03  Mark Galassi  <mark@galassi.org>
+
+	* world.c: fully implemented the writer and reader for the
+	simplified world model we have here.  Used ascii format for the
+	world file -- am thinking of changing it to use the same format
+	used by the networking protocol,s o the parsers and generators can
+	all be the same.
+
+	* server.c: introduced some of the dominion-3 networking code so
+	we now have a server skeleton.

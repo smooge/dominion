@@ -1,25 +1,8 @@
-  /* cinfo.c  --  curses-based info browsing utility/library */
+/* cinfo.c  --  curses-based info browsing utility/library */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by Mark Galassi.
- *
- * This file is part of cinfo.
- *
- * cinfo is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #include <curses.h>
@@ -314,7 +297,7 @@ void parse_info_line(FILE *fp)
   char *ptr;
   int n;
 
-  fgets(line, 2*LINE_LEN, fp);
+  char *ret = fgets(line, 2*LINE_LEN, fp);
     /* we can only parse it if it is really a node line */
   if (strncmp(line, "File:", strlen("File:")) != 0) {
     fseek(fp, old_pos, 0);
@@ -378,7 +361,7 @@ int show_page(FILE *fp, WINDOW *infow)
   update_info_page = 0;
   wclear(infow);
   for (n = 0; n < LINES-2; ++n) {
-    fgets(line, 2*LINE_LEN, fp);
+    char *ret = fgets(line, 2*LINE_LEN, fp);
     line[LINE_LEN-1] = '\0';	/* truncate it */
       /* stop if you get to a new info format entry */
     if (line[0] == INFO_CHAR) {
@@ -423,7 +406,7 @@ void find_tag_table(FILE *fp)
       break;
     }
     if (line[0] == INFO_CHAR) {
-      fgets(line, 2*LINE_LEN, fp);
+      char *ret = fgets(line, 2*LINE_LEN, fp);
       if (strncmp(line, "Tag table:", strlen("Tag table:")) == 0) {
 	tag_table_pos = ftell(fp); /* got it!!! */
 	break;

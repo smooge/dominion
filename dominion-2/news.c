@@ -1,23 +1,6 @@
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
 #ifdef AMIGA
@@ -28,6 +11,7 @@
 #endif
 #include <time.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "dominion.h"
 #include "news.h"
@@ -42,15 +26,15 @@ char *news_post()
     char *ptr;
 
     if ((file = fopen(NEWS_POST_FILE, "r"))) {
-	fgets(buffer, sizeof(buffer), file);
-	fclose(file);
-	ptr = buffer + strlen(buffer) - 1;
-	if (*ptr == '\n')
-	    *ptr = '\0';
-	return buffer;
+      char *ret = fgets(buffer, sizeof(buffer), file);
+      fclose(file);
+      ptr = buffer + strlen(buffer) - 1;
+      if (*ptr == '\n')
+        *ptr = '\0';
+      return buffer;
+    } else {
+      return NULL;
     }
-    else
-	return NULL;
 }
 
 int valid_group(name,posting)
@@ -224,9 +208,14 @@ void post_news_file(char *news_file, char *group_name, char *subject, int id)
 	    if (a_fp != NULL) { fclose(a_fp); }
 	    (g_temp->last)++;
 	  }
-	if ( (forward = news_post()) != NULL) {
+	if ((forward = news_post()) != NULL) {
 	  sprintf(cmd, "cat %s | %s '%s'", a_fn, MAILER, forward);
-	  system(cmd);
+	  int ret = system(cmd);
+          if (ret != 0) {
+            fprintf(stderr, "could not execute <%s>\n", cmd);
+            perror("system() failed");
+            exit(1);
+          }
 	}
         post_news_to_users(a_fn);
 	if ((g_fp = fopen(g_fn,"w")) != NULL) {
@@ -260,7 +249,12 @@ void post_news_to_users(char *filename)
   for (i = 0; i < world.n_nations; i++) {
     if ((forward = world.nations[i].opts->news_forward)) {
       sprintf(cmd, "cat %s | %s '%s'", filename, MAILER, forward);
-      system(cmd);
+      int ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
     }
   }
 }

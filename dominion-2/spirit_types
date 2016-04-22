@@ -1,3 +1,6 @@
+## Copyright (C) 1990-2016 Free Software Foundation, Inc.
+## this file is part of dominion
+## Please see top level file COPYRIGHT for copyright and license details.
 # format of file (similar to races and army types file):
 # number of spirit types defined
 # type:char:size:move_factor:bonus:spellpt_draft:jewel_draft:jewel_maint:flags

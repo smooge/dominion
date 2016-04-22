@@ -1,27 +1,12 @@
-  /* army.c -- generic, non-visual army stuff;  see also army.c */
+/* army.c -- generic, non-visual army stuff;  see also army.c */
 
-/*
- * Copyright (C) 1990 Free Software Foundation, Inc.
- * Written by the dominion project.
- *
- * This file is part of dominion.
- *
- * dominion is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License as published
- * by the Free Software Foundation; either version 1, or (at your option)
- * any later version.
- *
- * This software is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this software; see the file COPYING.  If not, write to
- * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
- */
+/* Copyright (C) 1990-2016 Free Software Foundation, Inc.
+   this file is part of dominion
+   Please see top level file COPYRIGHT for copyright and license details. */
 
 #include <stdio.h>
+#include <string.h>
+#include <assert.h>
 
 #include "dominion.h"
 #include "misc.h"
@@ -225,28 +210,28 @@ void delete_army_nation(Snation *np, Sarmy *ap)
     np->n_armies = 0;
     return;			/* blah, nothing to delete */
   }
-    /* see if the army to be deleted is the head of the list */
+  /* see if the army to be deleted is the head of the list */
   if ((alist->owner == ap->owner) && (alist->id == ap->id)) {
-      /* in this special case, copy the second army to
-	 the first, then free up the second. */
-    tmp = alist->next;		/* the next one must be saved for freeing */
+      /* in this special case (head of list), we can assign the
+         np->armies pointer to be the second in the list, and free up
+         the head of the list */
     if (alist->next != NULL) {
-      *alist = *(alist->next);
-      free(tmp);
+      np->armies = np->armies->next;
+      free(alist);              /* alist was still the head of the list */
     } else {
-      np->armies = NULL;
+      np->armies = NULL;        /* in this case we have no armies left */
       free(alist);
     }
     np->n_armies--;
     return;
   }
-    /* get hold of the army id we are looking for */
+  /* get hold of the army id we are looking for */
   while ( (tmp != NULL) &&
 	 !( (tmp->owner == ap->owner) && (tmp->id == ap->id) ) ) {
     prev = tmp;			/* remember the previous element */
     tmp = tmp->next;
   }
-    /* now we have the same army, so we can remove it */
+  /* now we have the same army, so we can remove it */
   if (tmp == NULL) {
     return;			/* blah, we didn't find it */
   }
@@ -462,7 +447,8 @@ void load_army_types()
   }
 
   do {
-    fgets(line, 200, fp);
+    char *ret = fgets(line, 200, fp);
+    assert(ret);
   } while (line[0] == '#');
     /* we should have the line with the number of army types in file */
   sscanf(line, "%d", &total_army_types);
@@ -471,7 +457,8 @@ void load_army_types()
     (struct army_type *)malloc(total_army_types*sizeof(struct army_type));
 
   for (i = 0; i < total_army_types; ) {
-    fgets(line, 200, fp);
+    char *ret = fgets(line, 200, fp);
+    assert(ret);
     line[strlen(line)-1] = '\0';
     if (line[0] != '#') {		/* ignore comments */
       sscanf(line,
@@ -647,7 +634,8 @@ void get_avail_armies(Suser *up, int skill)
       sscanf(line, "%s%d", name, &level); /* a new tech entry */
       if (level <= skill) {
 	do {
-	  fgets(line, EXECLEN, fp);
+	  char *ret = fgets(line, EXECLEN, fp);
+          assert(ret);
 	  if (strncmp(line+2,"NEW_ARMY_TYPE:",strlen("NEW_ARMY_TYPE:")) == 0) {
 	    add_army_type(up, line+2+strlen("NEW_ARMY_TYPE:"));
 	  }

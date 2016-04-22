@@ -1,0 +1,17 @@
+This is a simple model of how the dominion-3 client-server protocol
+might work.  It uses a simplified model of the dominion world and
+nations to experiment with client-server development.
+
+To compile and run the server you can type:
+
+make
+./dom_make
+./dom_server
+
+Then you can open another window and try to connect to the server
+with:
+
+telnet localhost 8980
+
+The server should print a message saying that it has received a
+connection.
