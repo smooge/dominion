@@ -5,7 +5,7 @@ dnl Process this file with autoconf to produce a configure script.
 ## this file is part of dominion
 ## Please see top level file COPYRIGHT for copyright and license details. */
 
-AC_INIT([dominion], [2.8.2plus])
+AC_INIT([dominion], [2.9.0~alpha.0])
 AM_INIT_AUTOMAKE
 
 dnl AM_MAINTAINER_MODE

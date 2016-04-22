@@ -1,5 +1,7 @@
 2016-04-22  Mark Galassi  <mark@galassi.org>
 
+	* configure.ac: releasing 2.9.0~alpha.0
+
 	* configure.ac: updated copyright dates.
 
 	* all_files: dealt with many compiler warnings; still need proper
