@@ -112,18 +112,27 @@ void edit(char *fname)
        the effective user id.
      */
   if ((child = fork()) == 0) {		/* child has fork() == 0 */
-    setuid(ruid);		/* so this user cannot poke around */
+    int ret = setuid(ruid);		/* so this user cannot poke around */
+    if (ret != 0) {
+      perror("setuid()");
+      exit(1);
+    }
     close(creat(fname, 0600));
     sprintf(edit_command, "%s %s", edit_prog, fname);
-    system(edit_command);
+    ret = system(edit_command);
+    if (ret != 0) {
+      fprintf(stderr, "could not execute <%s>\n", edit_command);
+      perror("system() failed");
+      exit(1);
+    }
     /* change owner so that it can be processed once the uid changes back */
-    chown(fname, euid, getgid()); /* use the system call to chown() */
-/*
-    printf("waiting; type a few returns\n");
-    fflush(stdout);
-    getchar();
-    getchar();
-*/
+    ret = chown(fname, euid, getgid()); /* use the system call to chown() */
+    if (ret != 0) {
+      fprintf(stderr, "could not chown file <%s> to <%d,%d>\n",
+              fname, euid, getgid());
+      perror("chown() failed");
+      exit(1);
+    }
     exit(0);
   }
 
@@ -244,7 +253,12 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
 
 #ifdef UID_SECURITY
       sprintf(command, "chmod +r %s", tmp_fname);
-      system(command);
+      int ret = system(command);
+      if (ret != 0) {
+        fprintf(stderr, "could not run <%s>\n", command);
+        perror("system() failed");
+        exit(1);
+      }
 #endif
 
       sprintf(command, "cat %s %s | %s '%s' ; sleep 3",
@@ -256,7 +270,12 @@ int mail_send(char mailfile[], int sender, int receiver, char subject[])
       getchar();
       getchar();
 */
-      (void) system(command);
+      ret = system(command);
+      if (ret != 0) {
+        fprintf(stderr, "could not run <%s>\n", command);
+        perror("system() failed");
+        exit(1);
+      }
       unlink(tmp_fname);
       unlink(mailfile);		/* remove the file the message was kept in */
       return 0;			/* we've forwarded, so that's all */

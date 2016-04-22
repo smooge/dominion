@@ -86,7 +86,12 @@ void init_diplo(int n)
   }
   fclose(fp);
   sprintf(cmd_str, "cp %s %s\n", DIPLO_FILE, INIT_DIPLO_FILE);
-  system(cmd_str);
+  int ret = system(cmd_str);
+  if (ret != 0) {
+    fprintf(stderr, "could not execute <%s>\n", cmd_str);
+    perror("system() failed");
+    exit(1);
+  }
   noncritical();
 }
 
@@ -248,7 +253,12 @@ void update_diplo()
   dump_diplo(NULL, dm, world.n_nations);
   free_diplo(dm, world.n_nations);
   sprintf(cmd_str, "cp %s %s\n", DIPLO_FILE, INIT_DIPLO_FILE);
-  system(cmd_str);
+  int ret = system(cmd_str);
+  if (ret != 0) {
+    fprintf(stderr, "could not execute <%s>\n", cmd_str);
+    perror("system() failed");
+    exit(1);
+  }
 /*    printf("done with diplomacy... too slow??\n"); */
 }
 
@@ -409,8 +419,16 @@ int diplo_is_locked()
     return 0;			/* there is no lock file */
   }
     /* now see if the lock file is outdated.  if so, remove it */
-  fscanf(lock_fp, "%s", line);
-  sscanf(line, "%ld", &lock_secs);
+  int ret = fscanf(lock_fp, "%s", line);
+  if (ret != 1) {
+    perror("error: fscanf() could not read line form diplo.lock\n");
+    exit(1);
+  }
+  ret = sscanf(line, "%ld", &lock_secs);
+  if (ret != 1) {
+    perror("error: malformed line form diplo.lock\n");
+    exit(1);
+  }
   now_secs = time(0L);
   if (abs(now_secs - lock_secs) > 2*30) { /* older than 2 minutes? */
     unlink("diplo.lock");

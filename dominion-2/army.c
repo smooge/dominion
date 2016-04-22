@@ -372,11 +372,8 @@ void army_merge(Sarmy *ap)
 void army_split(Sarmy *ap)
 {
   struct argument args[N_EXEC_ARGS];
-  Ssector * sp;
   char stmp [EXECLEN];
   int num_troops;
-
-  sp = &world.map[user.cursor.x][user.cursor.y];
 
   sprintf (stmp, "Split how many units from army %d? ", ap->id);
 
@@ -1177,7 +1174,6 @@ void zoom_armies(Suser *up, Ssector *sp)
   WINDOW *azlw, * azmw;
   Sarmy * armies;
   int army_count, maxlen_win;
-  int num_shown;
   int show_cargo = 0;
   int done = 0;
   int page = 1;
@@ -1199,7 +1195,6 @@ void zoom_armies(Suser *up, Ssector *sp)
 
   if (army_count <= maxlen_win - 4) { /* Don't use the entire window len? */
     maxlen_win = army_count + 4;
-    num_shown = army_count;
     if (user.xmode) {
       azlw = newwin (maxlen_win, COLS, LINES - (2 + maxlen_win), 0);
     }
@@ -1208,7 +1203,6 @@ void zoom_armies(Suser *up, Ssector *sp)
     }
   }
   else {
-    num_shown = maxlen_win - 4;
     azlw = newwin (maxlen_win, COLS, 1, 0);
   }
   maxpage = army_count / (maxlen_win - 4); 

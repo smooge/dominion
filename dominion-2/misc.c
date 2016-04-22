@@ -494,7 +494,7 @@ int subtsector(Snation *np, int x, int y)
 void destroy_nation(int id)
 {
   struct pt_list *ptlist, *pt_tmp;
-  Sarmy *army_list, *ap_tmp;
+  Sarmy *army_list;
   Snation *np = &world.nations[id];
   Ssector *sp;
 
@@ -518,12 +518,9 @@ void destroy_nation(int id)
   army_list = np->armies;
     /* delete armies while we still have armies in the nation */
   while (army_list) {
-    ap_tmp = army_list->next;
     sp = &world.map[army_list->pos.x][army_list->pos.y];
     delete_army_sector(sp, army_list);
     delete_army_nation(np, army_list);
-    /*    free(army_list); */
-    /*    army_list = ap_tmp; */
     army_list = np->armies;
   }
   np->armies = NULL;

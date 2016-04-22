@@ -128,7 +128,11 @@ int main(int argc, char *argv[])
   abs_ycenter = user.np->capital.y + rel_ycenter;
 
 #ifdef UID_SECURITY
-  setuid(ruid);
+  int ret = setuid(ruid);
+  if (ret != 0) {
+    perror("setuid()");
+    exit(1);
+  }
 #endif
 #ifdef ANDREW
   if (beroot == 1) {
@@ -355,19 +359,19 @@ void get_map_info(int *x, int *y, int *size, int *type1, int *type2)
   *size = 30;
   fprintf(stderr, "\nCenter the map around what sector?\n");
   fprintf(stderr, "       x coordinate [0]: ");
-  fgets(buff, NAMELEN-1, stdin);
+  char *ret = fgets(buff, NAMELEN-1, stdin);
   if (strlen(buff)) {
     sscanf(buff, "%d", &temp);
     *x = temp;
   }
   fprintf(stderr, "       y coordinate [0]: ");
-  fgets(buff, NAMELEN-1, stdin);
+  ret = fgets(buff, NAMELEN-1, stdin);
   if (strlen(buff)) {
     sscanf(buff, "%d", &temp);
     *y = temp;
   }
   fprintf(stderr, "\nHow many sectors across the map [30]: ");
-  fgets(buff, NAMELEN-1, stdin);
+  ret = fgets(buff, NAMELEN-1, stdin);
   if (strlen(buff)) {
     sscanf(buff, "%d", &temp);
     if ( (float)(temp) / 2.0 != (float)(temp / 2) ) /* even number */
@@ -388,7 +392,7 @@ void get_display_type(int *t1, int *t2)
   fprintf(stderr, "B: Both above and below water displayed");
   fprintf(stderr, "\nSelect sector shading from above list [None]: ");
 
-  fgets(buff, NAMELEN-1, stdin);
+  char *ret = fgets(buff, NAMELEN-1, stdin);
   a = buff[0];
 
   switch (a) {
@@ -427,7 +431,7 @@ void get_display_type(int *t1, int *t2)
   fprintf(stderr, "\nn: Nation Mark\t d: Designation\t N: None\n");
   fprintf(stderr, "\nSelect sector text from above list [designation]: ");
 
-  fgets(buff, NAMELEN-1, stdin);
+  ret = fgets(buff, NAMELEN-1, stdin);
   a = buff[0];
 
   switch (a) {
@@ -487,7 +491,11 @@ void get_user()
     user.visible_sectors[i] = (int *) malloc(world.ymax*sizeof(int));
   find_visible_sectors(user.visible_sectors);
 
-  chdir("..");
+  int ret = chdir("..");
+  if (ret != 0) {
+    perror("chdir(..)");
+    exit(1);
+  }
 }
 
 

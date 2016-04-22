@@ -26,15 +26,15 @@ char *news_post()
     char *ptr;
 
     if ((file = fopen(NEWS_POST_FILE, "r"))) {
-	fgets(buffer, sizeof(buffer), file);
-	fclose(file);
-	ptr = buffer + strlen(buffer) - 1;
-	if (*ptr == '\n')
-	    *ptr = '\0';
-	return buffer;
+      char *ret = fgets(buffer, sizeof(buffer), file);
+      fclose(file);
+      ptr = buffer + strlen(buffer) - 1;
+      if (*ptr == '\n')
+        *ptr = '\0';
+      return buffer;
+    } else {
+      return NULL;
     }
-    else
-	return NULL;
 }
 
 int valid_group(name,posting)
@@ -208,9 +208,14 @@ void post_news_file(char *news_file, char *group_name, char *subject, int id)
 	    if (a_fp != NULL) { fclose(a_fp); }
 	    (g_temp->last)++;
 	  }
-	if ( (forward = news_post()) != NULL) {
+	if ((forward = news_post()) != NULL) {
 	  sprintf(cmd, "cat %s | %s '%s'", a_fn, MAILER, forward);
-	  system(cmd);
+	  int ret = system(cmd);
+          if (ret != 0) {
+            fprintf(stderr, "could not execute <%s>\n", cmd);
+            perror("system() failed");
+            exit(1);
+          }
 	}
         post_news_to_users(a_fn);
 	if ((g_fp = fopen(g_fn,"w")) != NULL) {
@@ -244,7 +249,12 @@ void post_news_to_users(char *filename)
   for (i = 0; i < world.n_nations; i++) {
     if ((forward = world.nations[i].opts->news_forward)) {
       sprintf(cmd, "cat %s | %s '%s'", filename, MAILER, forward);
-      system(cmd);
+      int ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
     }
   }
 }

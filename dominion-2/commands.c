@@ -156,7 +156,6 @@ void zoom_sector()
   int x = user.cursor.x, y = user.cursor.y;
   Ssector *sp = &world.map[x][y];
   Snation *np;
-  double race_factor;
   int done = 0, old_desig = sp->designation;
   int new_desig = sp->designation, quantity, fraction, total;
   int visibility = user.visible_sectors[x][y];
@@ -328,8 +327,6 @@ void zoom_sector()
 	}
 	wclrtoeol(zoomw);
       }
-
-      race_factor = sqrt(world.nations[sp->owner].race.repro / 10.0);
 
       mvwprintw(zoomw, 10, 40, "Min Employed: %d",
 		desig_map[sp->designation].min_employed);

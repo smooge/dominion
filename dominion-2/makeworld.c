@@ -1169,12 +1169,10 @@ int  get_int(char *prompt, int help_num, int *value)
   while (rtvl == -100)
   {
     printf("%s",prompt);
-    fgets(tmp, 99,stdin);
-    if (sscanf(tmp,"%d",value) == 1)
-    {
+    char *ret = fgets(tmp, 99,stdin);
+    if (sscanf(tmp,"%d",value) == 1) {
       rtvl = 0;
-    } else if (tmp[0] == '?')
-    {
+    } else if (tmp[0] == '?') {
       explain(help_num);
     }
   }
@@ -1190,7 +1188,7 @@ int  get_double(char *prompt, int help_num, double *value)
   while (rtvl == -100)
   {
     printf("%s",prompt);
-    fgets(tmp, 99,stdin);
+    char *ret = fgets(tmp, 99,stdin);
     if (sscanf(tmp,"%lf",value) == 1)
     {
       rtvl = 0;
@@ -1207,7 +1205,7 @@ void set_compressed()
   char s[100];
 
   printf("\nDo you wish the world file to be compressed? ");
-  fgets(s,99,stdin);
+  char *ret = fgets(s,99,stdin);
   if ((s[0] == 'y') || (s[0] == 'Y'))
   {
     compressed_world = 1;

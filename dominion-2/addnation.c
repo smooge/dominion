@@ -669,7 +669,12 @@ int setup_new_nation(char nation_name[], char nation_pass[],
   dump_diplo(NULL, dm_new, world.n_nations);
     /* also make a copy of the initial diplomacy file */
   sprintf(cmd_str, "cp %s %s\n", DIPLO_FILE, INIT_DIPLO_FILE);
-  system(cmd_str);
+  int ret = system(cmd_str);
+  if (ret != 0) {
+    fprintf(stderr, "could not execute <%s>\n", cmd_str);
+    perror("system() failed");
+    exit(1);
+  }
   free_diplo(dm_old, world.n_nations-1);
   free_diplo(dm_new, world.n_nations);
 
@@ -688,18 +693,22 @@ void add_from_file(char *cn_fn, int cns_get_mail)
   int i;
 
   if ((fp = fopen(cn_fn, "r")) == NULL) {
-    printf("Cannot open cn file.\n");
+    printf("Cannot open cn file <%s>.\n", cn_fn);
     return;
   }
 
-  fgets(s, 100, fp);
+  char *ret = fgets(s, 100, fp);
   while (s[0] == '#') {		/* Ignoring the comments */
-    fgets(s, 100, fp);
+    ret = fgets(s, 100, fp);
   }
-  sscanf(s, "%d", &n_cns);
+  int narg = sscanf(s, "%d", &n_cns);
+  if (narg != 1) {
+    fprintf(stderr, "malformed line in file <%s>", cn_fn);
+    exit(1);
+  }
 
   for (i = 0; i < n_cns; i++) {
-    fgets(s, 100, fp);
+    char *ret = fgets(s, 100, fp);
     s[strlen(s)-1] = '\0';
     if (s[0] != '#') {
       sscanf(s, "%s : %s : %s : %c : %c : %s : %d : %d : %d : %d", nation_name,
@@ -798,7 +807,9 @@ void list_mag_orders()
   mvaddstr (2, 0, "Magical orders: ");
 
   for (i = 0; i < n_orders; ) {
-    fgets(line, NAMELEN, fp);
+    /* FIXME: must settle on how to handle this and all other fgets()
+       calls */
+    char *ret = fgets(line, NAMELEN, fp);
     if (line[0] != '#') {
       mvprintw(3 + mag_counter++, 4, "%s", line);
       order_list[i] = (char *) malloc(NAMELEN*sizeof(char));

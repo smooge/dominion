@@ -93,11 +93,26 @@ void write_newsrc(Sarticle **art_arr, Sgroup *g_choice)
       fclose(tmp_fp);
       fclose(nr_fp);
       sprintf(cmd,"rm -f %s",nr_fn);
-      system(cmd);
+      int ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
       sprintf(cmd,"cp %s %s",tmp_fn,nr_fn);
-      system(cmd);
+      ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
       sprintf(cmd,"rm -f %s",tmp_fn);
-      system(cmd);
+      ret = system(cmd);
+      if (ret != 0) {
+        fprintf(stderr, "could not execute <%s>\n", cmd);
+        perror("system() failed");
+        exit(1);
+      }
     } /* else */
 } /* write_newsrc */
 
@@ -243,20 +258,20 @@ void news_arts_menu(Sgroup *g_choice, int turn)
       if (a_fp!=NULL) {
 	strcpy(a_temp->subject,"");
 	while (!strcmp(a_temp->subject,"")) {
-	  fscanf(a_fp,"%s",type);
+	  int ret = fscanf(a_fp,"%s",type);
 	  if (!strcmp(type,"Date:")) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	    strcpy(a_temp->date,text);
 	  }
 	  if (!strcmp(type,"From:")) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	    strcpy(a_temp->sender,text);
 	  }
 	  if (!strcmp(type,"Author:")) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	  }
 	  if (strcmp(type,"Subj:") == 0 || strcmp(type, "Subject:") == 0) {
-	    fscanf(a_fp,"%[^\n]",text);
+	    ret = fscanf(a_fp,"%[^\n]",text);
 	    strcpy(a_temp->subject,text);
 	  }
 	}
@@ -667,8 +682,18 @@ void news()
         perror("chdir");
       }
       edit(tmp_fname);
-      chdir(current_dir);
-      chdir(libdir);
+      int ret = chdir(current_dir);
+      if (ret != 0) {
+        fprintf(stderr, "could not chdir to <%s>\n", current_dir);
+        perror("chdir() failed");
+        exit(1);
+      }
+      ret = chdir(libdir);
+      if (ret != 0) {
+        fprintf(stderr, "could not chdir to <%s>\n", libdir);
+        perror("chdir() failed");
+        exit(1);
+      }
       {
         refresh();
 /*	  init_screen(); */

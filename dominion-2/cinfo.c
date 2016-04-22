@@ -297,7 +297,7 @@ void parse_info_line(FILE *fp)
   char *ptr;
   int n;
 
-  fgets(line, 2*LINE_LEN, fp);
+  char *ret = fgets(line, 2*LINE_LEN, fp);
     /* we can only parse it if it is really a node line */
   if (strncmp(line, "File:", strlen("File:")) != 0) {
     fseek(fp, old_pos, 0);
@@ -361,7 +361,7 @@ int show_page(FILE *fp, WINDOW *infow)
   update_info_page = 0;
   wclear(infow);
   for (n = 0; n < LINES-2; ++n) {
-    fgets(line, 2*LINE_LEN, fp);
+    char *ret = fgets(line, 2*LINE_LEN, fp);
     line[LINE_LEN-1] = '\0';	/* truncate it */
       /* stop if you get to a new info format entry */
     if (line[0] == INFO_CHAR) {
@@ -406,7 +406,7 @@ void find_tag_table(FILE *fp)
       break;
     }
     if (line[0] == INFO_CHAR) {
-      fgets(line, 2*LINE_LEN, fp);
+      char *ret = fgets(line, 2*LINE_LEN, fp);
       if (strncmp(line, "Tag table:", strlen("Tag table:")) == 0) {
 	tag_table_pos = ftell(fp); /* got it!!! */
 	break;

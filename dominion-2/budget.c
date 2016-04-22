@@ -46,7 +46,7 @@ char budget_report(np)
   WINDOW *w;
   char s[EXECLEN];
   char c;
-  int new_value, done = 0, ret, got=0, bad_number;
+  int new_value, done = 0, ret, bad_number;
   int semidone = 0;
 
   strcpy(help_tag, "Budget Report");
@@ -63,7 +63,6 @@ char budget_report(np)
 
     draw_budget_screen(w, np);
 
-    got = 0;
     do {
       c = to_getch();
     } while (strchr(" stTMSFipndB?", c) == NULL && c != CTL('L'));

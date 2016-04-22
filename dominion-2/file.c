@@ -1058,10 +1058,11 @@ int write_army(FILE *fp, Sarmy *ap)
 /* This reads an army structure in from file */
 int read_army(FILE *fp, Sarmy *ap)
 {
-  int rtvl;
-
   int n = fread(ap, sizeof(Sarmy), 1, fp);
-  assert(n == 1);
+  if (n != 1) {
+    fprintf(stderr, "Could not read full army structure from file\n");
+    exit(1);
+  }
   ap->n_soldiers = ntohl(ap->n_soldiers);
   ap->status = ntohl(ap->status);
   ap->id = ntohl(ap->id);
@@ -1076,7 +1077,7 @@ int read_army(FILE *fp, Sarmy *ap)
   ap->spell_pts_maint = ntohl(ap->spell_pts_maint);
   convert_point_to_host(&(ap->pos), &(ap->pos));
   convert_cargo_to_host(&(ap->cargo),&(ap->cargo));
-  return rtvl;
+  return 1;
 }
 
 /* This writes a cargo out to file */
@@ -1326,6 +1327,10 @@ void read_nation_struct(FILE *fp, Snation *np)
   int rtvl;
 
   rtvl = fread(np, sizeof(Snation), 1, fp);
+  if (rtvl != 1) {
+    fprintf(stderr, "Could not read full nation from nation file\n");
+    exit(1);
+  }
   convert_point_to_host(&np->capital, &np->capital);
   convert_race_to_host(&np->race, &np->race);
   convert_const_to_host(&np->consts, &np->consts);

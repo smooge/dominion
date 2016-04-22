@@ -350,7 +350,7 @@ void load_spirit_types()
   }
 
   do {
-    fgets(line, 200, fp);
+    char *ret = fgets(line, 200, fp);
   } while (line[0] == '#');
     /* we should have the line with the number of spirit types in file */
   sscanf(line, "%d", &user.n_spirit_types);
@@ -359,7 +359,7 @@ void load_spirit_types()
  (struct spirit_type *) malloc(user.n_spirit_types*sizeof(struct spirit_type));
 
   for (i = 0; i < user.n_spirit_types; ) {
-    fgets(line, 100, fp);
+    char *ret = fgets(line, 100, fp);
     line[strlen(line)-1] = '\0';
     if (line[0] != '#') {		/* ignore comments */
       sscanf(line,"%s : %1s : %d : %f : %d : %d : %d : %d : %d",

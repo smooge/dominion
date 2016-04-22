@@ -223,7 +223,13 @@ int main(int argc, char *argv[])
   fflush(stdout);
   write_world(&world, WORLD_FILE);
 
-  system("rm -f exec/exec*");
+  char *cmd = "rm -f exec/exec*";
+  int ret = system(cmd);
+  if (ret != 0) {
+    fprintf(stderr, "could not execute <%s>\n", cmd);
+    perror("system() failed");
+    exit(1);
+  }
 
   printf("\n DOMINION UPDATE FINISHED\n\n");
     /* at the end, remove the cargo file */
