@@ -23,7 +23,7 @@
 
 @ifinfo
 Dominion User Manual
-Copyright (C) 1990-2005 The Dominion Project
+Copyright (C) 1990-2016 The Dominion Project
 
 Permission is granted to make and distribute verbatim copies of
 this manual provided the copyright notice and this permission notice
@@ -64,7 +64,7 @@ by the Free Software Foundation.
 @page
 @vskip 0pt plus 1filll
 @vskip 0pt plus 1filll
-Copyright @copyright{} 1990-2005 The Dominion Project
+Copyright @copyright{} 1990-2016 The Dominion Project
 
 Permission is granted to make and distribute verbatim copies of
 this manual provided the copyright notice and this permission notice

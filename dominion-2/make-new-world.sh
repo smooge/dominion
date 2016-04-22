@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Copyright (C) 1990-2003 Free Software Foundation, Inc.
+# Copyright (C) 1990-2016 Free Software Foundation, Inc.
 # Written by the Dominion project.
 #
 # This file is part of Dominion.
