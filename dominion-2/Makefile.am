@@ -99,4 +99,4 @@ new-world: all install
 	@echo 'newsgroup ' News ' created automatically'
 	-mkdir $(libdir)/dominion/news/News
 	@echo News ' 1 0 0' > $(libdir)/dominion/news/groups
-	/bin/sh ./addnews.sh $(libdir)/dominion/news groups
+	/bin/sh $(top_srcdir)/addnews.sh $(libdir)/dominion/news groups

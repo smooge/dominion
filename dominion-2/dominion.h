@@ -71,9 +71,10 @@
   /* now a macro that allows us to quickly see if an CN should get mail */
 #define gets_mail(np) ((np)->cn_flag == NOT_CN || (np)->cn_flag == CN_MAIL)
 
-#define NAMELEN 20		/* length of most names */
+#define TYPELEN 160                 /* length of most names */
+#define NAMELEN (TYPELEN+40)        /* length of most names */
 #define PASSLEN 15
-#define PATHLEN 200		/* length of directory paths */
+#define PATHLEN 2000		/* length of directory paths */
 
 /* should typedef mark for X and other windows...; some day if ever...  */
 typedef char Symbol;		/* just a char for curses */
@@ -100,7 +101,7 @@ struct scargo {
 typedef struct scargo Scargo;
 
 struct sarmy {
-  char type[NAMELEN],		/* string (i.e. "Infantry","ent")   */
+  char type[TYPELEN],		/* string (i.e. "Infantry","ent")   */
        name[NAMELEN];		/* the army's name */
   int  n_soldiers,		/* number of soldiers in the army   */
        status,			/* ATACK|DEFEND|OCCUPY|...          */
@@ -223,7 +224,7 @@ typedef struct snation Snation;
   /* the following prepare the ground for the exec list array */
 #define N_EXEC_ARGS 12		/* for now, exec has 8 args */
 #define N_EXECS     2		/* # of exec commands before we save to file */
-#define EXECLEN     100		/* max length of exec string */
+#define EXECLEN     1000        /* max length of exec string */
 
   /* spell structure, used for describing a spell, and also
      for giving each user a list of available spells

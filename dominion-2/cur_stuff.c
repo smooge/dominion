@@ -100,7 +100,7 @@ void draw_map()
   /* draw the map with a space between adjacent sectors */
 void draw_map_regular()
 {
-  char s[80];
+  char s[3*NAMELEN];
   int x = user.cursor.x, y = user.cursor.y /*,
          xoff = user.center.x-(COLS-2)/4, yoff = user.center.y - (LINES-2)/2*/;
   int i, j, iw, jw;
@@ -138,7 +138,7 @@ void draw_map_regular()
     }
   }
   show_armies(&world.map[x][y]);
-  sprintf(s, "Nation %s; money %d; Thon %d;   type %c for help",
+  snprintf(s, 3*NAMELEN, "Nation %s; money %d; Thon %d;   type %c for help",
 	  user.np->name, user.np->money, world.turn, user.help_char);
   statline(s, "draw_map_regular");
   show_sector(x, y);
@@ -148,7 +148,7 @@ void draw_map_regular()
 
 void draw_map_compact()		/* compact drawing of map */
 {
-  char s[80];
+  char s[3*NAMELEN];
   int x = user.cursor.x, y = user.cursor.y;
   int i, j;
   int mark;	/* what to draw in that sector, negative if highlight */
@@ -181,8 +181,8 @@ void draw_map_compact()		/* compact drawing of map */
     }
   }
   show_armies(&world.map[x][y]);
-  sprintf(s, "Nation %s; money %d; Thon %d;   type %c for help",
-	  user.np->name, user.np->money, world.turn, user.help_char);
+  snprintf(s, 3*NAMELEN, "Nation %s; money %d; Thon %d;   type %c for help",
+           user.np->name, user.np->money, world.turn, user.help_char);
   statline(s, "draw_map_compact");
   show_sector(user.cursor.x, user.cursor.y);
   move((*wrapy)(x-xoff_compact(),y-yoff()), (*wrapx)(x-xoff_compact(),y-yoff()));

@@ -687,7 +687,7 @@ void cmd_asplit(Snation *np, struct argument args[])
   army2.metal_maint = ap->metal_maint;
   army2.jewel_maint = ap->jewel_maint;
   army2.spell_pts_maint = ap->spell_pts_maint;
-  sprintf(army2.name, "%s %d", army2.type, army2.id);
+  snprintf(army2.name, NAMELEN, "%s %d", army2.type, army2.id);
   np->n_armies++;
   insert_army_nation(np, &army2, -1);
   insert_army_sector(&world.map[army2.pos.x][army2.pos.y], &army2);

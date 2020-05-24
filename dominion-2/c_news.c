@@ -218,11 +218,11 @@ void news_arts_menu(Sgroup *g_choice, int turn)
     /* g_choice:       This is the group to read from */
     /* turn:           What thon is this? For positioning the cursor. */
 {
-  char news_dir[100], g_dir[100], a_fn[100];
+  char news_dir[3*NAMELEN], g_dir[3*NAMELEN], a_fn[3*NAMELEN];
     /* news_dir: the main news directory. g_dir: this group's directory.
        a_fn: The file name of an article.
      */
-  char text[100],type[10];
+  char text[3*NAMELEN],type[10];
     /* , date, from: The header of the articles. 
      type what type line of the header? */
   char this_thon[20]; /* What thon it is in string format. */
@@ -239,15 +239,16 @@ void news_arts_menu(Sgroup *g_choice, int turn)
        cur_pos: Where on the screen is the cursor.
        cur_point: What article is it pointing to.
        done: Can we leave news? */
-  if((g_choice->first)<=(g_choice->last))
+  if ((g_choice->first)<=(g_choice->last)) {
     art_arr=(Sarticle **)malloc(sizeof(Sarticle *)*(g_choice->last-
-						      g_choice->first+1));
+                                                    g_choice->first+1));
        /* Allocate space for the array. */
-  else
+  } else {
     art_arr=NULL;
-  sprintf(this_thon,"Thon %d",turn);  
-  sprintf(news_dir,"%s",NEWS_DIR);
-  sprintf(g_dir,"%s/%s",news_dir,g_choice->name);
+  }
+  snprintf(this_thon, 20, "Thon %d", turn);  
+  snprintf(news_dir, 3*NAMELEN, "%s", NEWS_DIR);
+  snprintf(g_dir, 3*NAMELEN, "%s/%s", news_dir, g_choice->name);
   clear();
   for(loop=g_choice->first;loop<=g_choice->last;loop++)
     {
@@ -498,11 +499,11 @@ Sgroup *news_groups_menu(int human, int reading)
     /* human:               a flag to say if a human is posting. */
     /* reading:             a flag to say if we're only reading. */
 {
-  char news_dir[100],g_fn[100];
+  char news_dir[3*NAMELEN],g_fn[3*NAMELEN];
   FILE *g_fp;
-  char g_name_in[100],post_in;
+  char g_name_in[3*NAMELEN],post_in;
   int first_in,last_in,g_index,total_groups,cur_pos,done,loop;
-  char s_in[100],c;
+  char s_in[3*NAMELEN],c;
   Sgroup *g_first, *g_temp, *g_ret;
 
   g_first=NULL;
@@ -515,7 +516,7 @@ Sgroup *news_groups_menu(int human, int reading)
   if (g_fp!=NULL)
 /*    while ((fscanf(g_fp,"%[^:]: %d %d %c",g_name_in,&first_in,&last_in,
 		   &post_in))>0) */
-    while ((fgets(s_in,100,g_fp))!=NULL)
+    while ((fgets(s_in,3*NAMELEN,g_fp))!=NULL)
       {
 	s_in[strlen(s_in)-1] = '\0';
 	sscanf(s_in,"%s %d %d %c",g_name_in,&first_in,&last_in,&post_in);
@@ -634,8 +635,8 @@ void news()
 {
   int not_done;
   char tmp_fname[PATHLEN];
-  char date[80];
-  char from[80];
+  char date[3*NAMELEN];
+  char from[3*NAMELEN];
   char subj[80];
   Sgroup *g_temp;
   statline("do you want to (r)ead news or (p)ost news","news");
@@ -652,8 +653,8 @@ void news()
     clear(); refresh();
     break;
   case 'p':
-    sprintf(date,"Thon %d",world.turn);
-    sprintf(from,"%s of %s",user.np->leader,user.np->name);
+    snprintf(date, 3*NAMELEN, "Thon %d", world.turn);
+    snprintf(from, 3*NAMELEN, "%s of %s", user.np->leader, user.np->name);
     clear();
     g_temp=news_groups_menu(1,0); /* 1=human, 0=posting(!reading) */
     clear();

@@ -185,11 +185,12 @@ void init()
 void main_loop()
 {
   char c;
-  char s[80];
+  const int line_len = 300;
+  char s[line_len];
 
   for ( ; ; ) {
-    sprintf(s, "Nation %s; money %d; Thon %d;   type %c for help",
-	    user.np->name, user.np->money, world.turn, user.help_char);
+    snprintf(s, line_len, "Nation %s; money %d; Thon %d;   type %c for help",
+             user.np->name, user.np->money, world.turn, user.help_char);
     statline(s, "draw_map_regular");
     if (user.just_moved) {
       draw_map();
